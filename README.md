@@ -1,4 +1,4 @@
-# Canchas de Padel - PadelAPI
+# XAcademy - PadelAPI
 
 ## Pasos para correr
 
@@ -10,7 +10,7 @@
    ```
 3. Navegar a la carpeta del proyecto:
     ```bash
-    cd football-api
+    cd padel-api
    ```
 4. Copiar las variable de entorno del archivo de ejemplo al de ambiente
     ```bash
