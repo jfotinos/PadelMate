@@ -1,4 +1,4 @@
-# Santex Academy - FootballAPI
+# Canchas de Padel - PadelAPI
 
 ## Pasos para correr
 
