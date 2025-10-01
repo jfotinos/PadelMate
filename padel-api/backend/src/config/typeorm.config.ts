@@ -8,7 +8,7 @@ const typeOrmConfig: TypeOrmModuleOptions = {
   username: 'nestjs_user',
   password: 'nestjs_password',
   database: 'nestjs_database',
-  entities: [PlayerDto],
+  entities: [],
   synchronize: true,
 };
 

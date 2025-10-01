@@ -1,7 +1,7 @@
 services:
   mysql_db:
     image: mysql:8.0
-    container_name: santex_academy_football_api_db
+    container_name: padel_api_db
     env_file:
       - .env
     environment:
@@ -20,7 +20,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: santex_academy_backend
+    container_name: padel_backend
     depends_on:
       - mysql_db
     env_file:
@@ -42,7 +42,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: santex_academy_frontend
+    container_name: padel_frontend
     ports:
       - "4200:4200"
     volumes:
