@@ -3,7 +3,17 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import typeOrmConfig from './config/typeorm.config';
+
 import { AppController } from './app.controller';
+
+// Importing feature modules
+import { UsuarioModule } from './modules/usuario/usuario.module';
+import { JugadorModule } from './modules/jugador/jugador.module';
+import { ClubModule } from './modules/club/club.module';
+import { CanchaModule } from './modules/cancha/cancha.module';
+import { TurnoModule } from './modules/turno/turno.module';
+import { ReservaModule } from './modules/reserva/reserva.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -11,7 +21,16 @@ import { AppController } from './app.controller';
       isGlobal: true,
       envFilePath: '.env',
     }),
-    TypeOrmModule.forRoot(typeOrmConfig),    
+    TypeOrmModule.forRoot(typeOrmConfig),  
+
+    HealthModule,
+    
+    UsuarioModule,
+    JugadorModule,
+    ClubModule,
+    CanchaModule,
+    TurnoModule,
+    ReservaModule,
   ],
   controllers: [AppController],
   providers: [],
