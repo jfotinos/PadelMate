@@ -1,0 +1,77 @@
+<div class="register-page">
+  <div class="register-container">
+    <button class="back-button" (click)="goBack()">
+      ←
+    </button>
+    <h2>Regístrate</h2>
+    <p class="subtitle">Crea tu cuenta para empezar a jugar.</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <input type="text" id="nombre" formControlName="nombre" placeholder="Nombre" required />
+      @if (registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched) {
+        <div class="error">
+          Nombre es requerido.
+        </div>
+      }
+
+      <input type="email" id="email" formControlName="email" placeholder="Correo electrónico" required />
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <div class="error">
+          Email inválido.
+        </div>
+      }
+
+      <input type="password" id="contrasena" formControlName="contrasena" placeholder="Contraseña" required />
+      @if (registerForm.get('contrasena')?.invalid && registerForm.get('contrasena')?.touched) {
+        <div class="error">
+          Contraseña debe tener al menos 6 caracteres.
+        </div>
+      }
+
+      <input type="password" id="confirmarContrasena" formControlName="confirmarContrasena"
+        placeholder="Confirmar Contraseña" required />
+      @if (registerForm.get('confirmarContrasena')?.invalid && registerForm.get('confirmarContrasena')?.touched) {
+        <div class="error">
+          Las contraseñas no coinciden.
+        </div>
+      }
+
+      <button type="submit" class="btn-register" [disabled]="registerForm.invalid || isLoading">
+        {{ isLoading ? 'Registrando...' : 'Registrarse' }}
+      </button>
+
+      @if (errorMessage) {
+        <div class="error">{{ errorMessage }}</div>
+      }
+
+      <label class="role-label">Selecciona tu rol</label>
+      <div class="role-buttons">
+        <button type="button" class="btn-role"
+          [ngClass]="{
+            'active': registerForm.get('rol')?.value === 'jugador',
+            'default-jugador': !registerForm.get('rol')?.value
+          }"
+          (click)="registerForm.get('rol')?.setValue('jugador')">
+          Jugador
+        </button>
+
+        <button type="button" class="btn-role"
+          [ngClass]="{'active': registerForm.get('rol')?.value === 'club'}"
+          (click)="registerForm.get('rol')?.setValue('club')">
+          Club
+        </button>
+      </div>
+
+      @if (registerForm.get('rol')?.invalid && registerForm.get('rol')?.touched) {
+        <div class="error">
+          Selecciona un rol.
+        </div>
+      }
+    </form>
+  </div>
+
+  <footer>
+    PadelMate<br />
+    Desarrollado por xAcademy - grupo 3
+  </footer>
+</div>

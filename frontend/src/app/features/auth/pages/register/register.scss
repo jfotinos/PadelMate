@@ -1,0 +1,192 @@
+.register-container {
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background-color: var(--bg-card);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--text);
+}
+
+h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #666;
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  color: var(--text);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.btn-register {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  background-color: var(--green);
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-register:disabled {
+  background-color: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn-register:not(:disabled):hover {
+  background-color: #a4ff00;
+  transform: translateY(-1px);
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+  text-align: left;
+  padding-left: 0.5rem;
+}
+
+.role-label {
+  display: block;
+  text-align: center;
+  margin: 0.5rem 0 1rem;
+  color: var(--muted);
+  font-weight: 500;
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.role-label::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 1px;
+  background-color: #666;
+  opacity: 1;
+}
+
+.role-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid #666666;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2px;
+}
+
+.btn-role {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.4s ease;
+  font-size: 0.9rem;
+  min-width: 120px;
+  flex: 1;
+  text-align: center;
+}
+
+.btn-role.default-jugador {
+  background: var(--green);
+  color: #000000;
+}
+
+.btn-role.active {
+  background-color: var(--green);
+  color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-role:not(.active):not(.default-jugador) {
+  background: #000000;
+  color: #ffffff;
+}
+
+.btn-role:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+footer {
+  text-align: center;
+  margin: 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+footer br {
+  display: block;
+  content: "";
+  margin: 0.5rem 0;
+}
