@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root {
+  --bg: #111111;
+  --green: #8be000;
+  --text: #ffffff;
+  --muted: rgba(230, 230, 230, 0.7);
+  --radius: 20px;
+  --max-width: 1200px;
+}
