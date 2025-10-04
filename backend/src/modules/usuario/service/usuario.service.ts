@@ -15,7 +15,7 @@ export class UsuarioService {
     async register(dto: RegisterUsuarioDto): Promise<Usuario> {
         const exists = await this.usuarioRepo.findOne({ where: { email: dto.email } });
         if (exists) throw new Error('Email ya registrado');
-        const hashedPassword = await bcrypt.hash(dto.password, 10); // 10 = salt rounds
+        const hashedPassword = await bcrypt.hash(dto.password, 10); // 10 = salt rounds (+ seguro, + lento)
         const usuario = this.usuarioRepo.create({
             email: dto.email,
             contrasena: hashedPassword,
