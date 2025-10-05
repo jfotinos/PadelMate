@@ -1,11 +1,11 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { UsuarioService } from '../service/usuario.service';
 import { RegisterUsuarioDto } from '../dto/register-usuario.dto';
-import { Usuario } from '../entities/usuario.entity';
+import { Usuario } from '../entity/usuario.entity';
 
-@Controller('usuario')
+@Controller('api/usuario')
 export class UsuarioController {
-    constructor(private readonly usuarioService: UsuarioService) {}
+    constructor(private readonly usuarioService: UsuarioService) { }
 
     @Post('register')
     async register(@Body() dto: RegisterUsuarioDto): Promise<Usuario> {

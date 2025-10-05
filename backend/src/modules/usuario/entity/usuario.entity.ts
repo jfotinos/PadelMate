@@ -2,12 +2,13 @@ import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
-  OneToOne,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToOne,
 } from 'typeorm';
-import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
+import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator';
 import { Club } from 'src/modules/club/entities/club.entity';
+import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 
 export enum UserRole {
   JUGADOR = 'jugador',
@@ -20,22 +21,30 @@ export class Usuario {
   @PrimaryGeneratedColumn({ name: 'id_usuario' })
   id: number;
 
-  @Column({ type: 'varchar', length: 255 })
-  nombre: string;
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  @IsOptional()
+  @IsString()
+  nombre?: string;
 
-  @Column({ type: 'varchar', length: 100, unique: true })
-  usuario: string;
+  @Column({ type: 'varchar', length: 100, unique: false, nullable: true })
+  @IsOptional()
+  @IsString()
+  usuario?: string;
 
   @Column({ type: 'varchar', length: 255, unique: true })
+  @IsEmail()
   email: string;
 
   @Column({ type: 'varchar', length: 255, name: 'contrasena' })
+  @IsString()
   password: string;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
-  refreshToken: string | null;
+  @IsOptional()
+  refreshToken?: string | null;
 
   @Column({ type: 'enum', enum: UserRole, name: 'rol' })
+  @IsEnum(UserRole)
   rol: UserRole;
 
   @CreateDateColumn({ name: 'created_at', type: 'datetime' })
@@ -44,13 +53,7 @@ export class Usuario {
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime' })
   updatedAt: Date;
 
-  @Column({
-    type: 'datetime',
-    name: 'fecha_registro',
-    default: () => 'CURRENT_TIMESTAMP',
-  })
-  fechaRegistro: Date;
-
+  // Relaciones 1:1
   @OneToOne(() => Jugador, (jugador) => jugador.usuario)
   jugador?: Jugador;
 

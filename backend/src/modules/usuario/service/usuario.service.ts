@@ -1,28 +1,69 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { Usuario, UserRole } from '../entities/usuario.entity';
-import { RegisterUsuarioDto } from '../dto/register-usuario.dto';
+import { BadRequestException, Inject, Injectable, InternalServerErrorException } from '@nestjs/common';
+import { IUsuarioRepository } from '../interface/usuario-repository.interface';
+import { Usuario } from '../entity/usuario.entity';
 import * as bcrypt from 'bcrypt';
+import { ConfigService } from '@nestjs/config';
+import { RegisterUsuarioDto } from '../dto/register-usuario.dto';
 
 @Injectable()
 export class UsuarioService {
     constructor(
-        @InjectRepository(Usuario)
-        private readonly usuarioRepo: Repository<Usuario>,
+        @Inject('IUsuarioRepository')
+        private readonly usuarioRepository: IUsuarioRepository,
+        private readonly configService: ConfigService,
+
     ) { }
 
+    async findByUsuario(usuario: string): Promise<Usuario | null> {
+        return this.usuarioRepository.findOne(usuario);
+    }
+
+    async updateRefreshToken(userId: number, refreshToken: string): Promise<void> {
+        await this.usuarioRepository.updateRefreshToken(userId, refreshToken);
+    }
+
+    async findById(id: number): Promise<Usuario | undefined> {
+        return this.usuarioRepository.findOneById(id);
+    }
+
+    async removeRefreshToken(userId: number): Promise<void> {
+        await this.usuarioRepository.removeRefreshToken(userId);
+    }
+
+    async findByRefreshToken(refreshToken: string): Promise<Usuario | null> {
+        return this.usuarioRepository.findByRefreshToken(refreshToken);
+    }
+
+    async findByEmail(email: string): Promise<Usuario | null> {
+        return this.usuarioRepository.findByEmail(email);
+    }
+
     async register(dto: RegisterUsuarioDto): Promise<Usuario> {
-        const exists = await this.usuarioRepo.findOne({ where: { email: dto.email } });
-        if (exists) throw new Error('Email ya registrado');
-        const hashedPassword = await bcrypt.hash(dto.password, 10); // 10 = salt rounds (+ seguro, + lento)
-        const usuario = this.usuarioRepo.create({
-            email: dto.email,
-            password: hashedPassword,
-            rol: dto.rol,
-            nombre: dto.nombre || '',
-            usuario: dto.usuario || '',
-        });
-        return this.usuarioRepo.save(usuario);
+        // Validación previa: si el email ya existe, lanza excepción directamente
+        const exists = await this.usuarioRepository.findByEmail(dto.email);
+        if (exists) {
+            throw new BadRequestException('El email ya está registrado');
+        }
+
+        try {
+            // Hashea la contraseña
+            const hashedPassword = await bcrypt.hash(dto.password, 10); // salt rounds
+
+            // Crea el usuario
+            const usuario = await this.usuarioRepository.create({
+                email: dto.email,
+                password: hashedPassword,
+                rol: dto.rol,
+                nombre: dto.nombre || '',
+                usuario: dto.usuario || '', // si es opcional
+            });
+
+            // Guarda en DB
+            return await this.usuarioRepository.save(usuario);
+
+        } catch (error: any) {
+            // Manejo de errores inesperados
+            throw new InternalServerErrorException('Error inesperado al registrar el usuario');
+        }
     }
 }

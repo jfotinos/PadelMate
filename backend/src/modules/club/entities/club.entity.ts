@@ -1,7 +1,13 @@
 import {
-  Entity, PrimaryGeneratedColumn, Column, OneToOne, JoinColumn, OneToMany, Unique,
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToOne,
+  JoinColumn,
+  OneToMany,
+  Unique,
 } from 'typeorm';
-import { Usuario } from 'src/modules/usuario/entities/usuario.entity';
+import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
 import { Cancha } from 'src/modules/cancha/entities/cancha.entity';
 import { ClubHorario } from './club.schedule.entity';
 
@@ -11,7 +17,7 @@ export class Club {
   @PrimaryGeneratedColumn({ name: 'id_club' })
   id: number;
 
-  @Column({ name: 'id_usuario' })
+  @Column({ name: 'id_usuario', unique: true })
   idUsuario: number;
 
   @OneToOne(() => Usuario, (usuario) => usuario.club, { onDelete: 'CASCADE' })
@@ -28,7 +34,7 @@ export class Club {
   telefonoContacto?: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2, name: 'precio_hora', nullable: true })
-  precioHora?: string; // DECIMAL => string en TypeORM
+  precioHora?: number;
 
   @Column({ type: 'text', name: 'reglas_basicas', nullable: true })
   reglasBasicas?: string;

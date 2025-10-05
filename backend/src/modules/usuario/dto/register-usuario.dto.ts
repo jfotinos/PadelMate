@@ -1,5 +1,5 @@
 import { IsString, IsOptional, IsEmail, IsEnum } from 'class-validator';
-import { UserRole } from '../entities/usuario.entity';
+import { UserRole } from '../entity/usuario.entity';
 
 export class RegisterUsuarioDto {
     @IsOptional()

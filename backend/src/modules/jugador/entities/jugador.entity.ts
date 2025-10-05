@@ -1,7 +1,13 @@
 import {
-  Entity, PrimaryGeneratedColumn, Column, OneToOne, JoinColumn, OneToMany, Unique,
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToOne,
+  JoinColumn,
+  OneToMany,
+  Unique,
 } from 'typeorm';
-import { Usuario } from 'src/modules/usuario/entities/usuario.entity';
+import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
 import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
 
 @Entity({ name: 'Jugador' })
@@ -10,7 +16,7 @@ export class Jugador {
   @PrimaryGeneratedColumn({ name: 'id_jugador' })
   id: number;
 
-  @Column({ name: 'id_usuario' })
+  @Column({ name: 'id_usuario', unique: true })
   idUsuario: number;
 
   @OneToOne(() => Usuario, (usuario) => usuario.jugador, { onDelete: 'CASCADE' })
