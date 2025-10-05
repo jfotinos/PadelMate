@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, Validators, AbstractControl } from '@angular/forms';
 import { RegisterService, RegisterRequest } from '../../services/register.service';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -15,7 +16,7 @@ export class RegisterComponent {
   errorMessage = '';
   registerForm;
 
-  constructor(private fb: FormBuilder, private registerService: RegisterService) {
+  constructor(private fb: FormBuilder, private registerService: RegisterService, private router: Router, private cdr: ChangeDetectorRef) {
     this.registerForm = this.fb.group(
       {
         nombre: ['', Validators.required],
@@ -57,11 +58,14 @@ export class RegisterComponent {
     this.registerService.register(registerData).subscribe({
       next: () => {
         this.isLoading = false;
+        this.cdr.detectChanges();
         alert('Registro exitoso. Por favor, inicia sesión.');
+        this.router.navigate(['/home']);
       },
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = err.error?.message || 'Error al registrar usuario';
+        this.cdr.detectChanges();
       }
     });
   }
