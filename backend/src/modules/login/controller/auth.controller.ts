@@ -63,10 +63,9 @@ export class AuthController {
         @Res({ passthrough: true }) res: Response,
     ) {
         const user = req.user as any; // payload del token
-        const refreshToken = req.cookies['refresh_token']; // si usas refresh token en cookie
-        // return { message: refreshToken };
+        const refreshToken = req.cookies['refresh_token'];
         const tokens = await this.authService.refresh(user.sub, refreshToken);
-        // return { message: tokens };
+
         // Actualizar cookies con tokens nuevos
         res.cookie('access_token', tokens.accessToken, {
             httpOnly: true,
@@ -88,7 +87,7 @@ export class AuthController {
     @Post('logout')
     @UseGuards(JwtAuthGuard)
     async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-        console.log("Cookies recibidas:", req.cookies); // <--- Aquí ves access_token y refresh_token
+        console.log("Cookies recibidas:", req.cookies);
 
         const user = req.user as any;
         console.log("Usuario identificado:", user.sub);

@@ -1,5 +1,6 @@
 import { IsString, IsOptional, IsEmail, IsEnum } from 'class-validator';
 import { UserRole } from '../entity/usuario.entity';
+import { Expose } from 'class-transformer';
 
 export class RegisterUsuarioDto {
     @IsOptional()
@@ -18,4 +19,22 @@ export class RegisterUsuarioDto {
 
     @IsEmail()
     email: string;
+}
+
+
+export class ResponseUsuarioDto {
+    @Expose()
+    id: number;
+
+    @Expose()
+    nombre?: string;
+
+    @Expose()
+    usuario?: string;
+
+    @Expose()
+    email: string;
+
+    @Expose()
+    rol: UserRole;
 }

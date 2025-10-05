@@ -3,7 +3,8 @@ import { IUsuarioRepository } from '../interface/usuario-repository.interface';
 import { Usuario } from '../entity/usuario.entity';
 import * as bcrypt from 'bcrypt';
 import { ConfigService } from '@nestjs/config';
-import { RegisterUsuarioDto } from '../dto/register-usuario.dto';
+import { RegisterUsuarioDto, ResponseUsuarioDto } from '../dto/usuario.dto';
+import { plainToInstance } from 'class-transformer';
 
 @Injectable()
 export class UsuarioService {
@@ -13,6 +14,18 @@ export class UsuarioService {
         private readonly configService: ConfigService,
 
     ) { }
+
+    async getUser(userId: number): Promise<ResponseUsuarioDto> {
+        const usuario = await this.usuarioRepository.findOneById(userId);
+
+        if (!usuario) {
+            throw new BadRequestException('Usuario no encontrado');
+        }
+
+        return plainToInstance(ResponseUsuarioDto, usuario, {
+            excludeExtraneousValues: true,
+        });
+    }
 
     async findByUsuario(usuario: string): Promise<Usuario | null> {
         return this.usuarioRepository.findOne(usuario);
