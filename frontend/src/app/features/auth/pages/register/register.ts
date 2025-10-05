@@ -20,8 +20,8 @@ export class RegisterComponent {
       {
         nombre: ['', Validators.required],
         email: ['', [Validators.required, Validators.email]],
-        contrasena: ['', [Validators.required, Validators.minLength(6)]],
-        confirmarContrasena: ['', Validators.required],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        confirmarPassword: ['', Validators.required],
         rol: ['', Validators.required],
       },
       { validators: this.passwordMatchValidator }
@@ -29,8 +29,8 @@ export class RegisterComponent {
   }
 
   passwordMatchValidator(group: AbstractControl) {
-    const password = group.get('contrasena')?.value;
-    const confirm = group.get('confirmarContrasena')?.value;
+    const password = group.get('password')?.value;
+    const confirm = group.get('confirmarPassword')?.value;
     return password === confirm ? null : { notMatching: true };
   }
 
@@ -50,7 +50,7 @@ export class RegisterComponent {
     const registerData: RegisterRequest = {
       nombre: formValue.nombre || '',
       email: formValue.email || '',
-      contrasena: formValue.contrasena || '',
+      password: formValue.password || '',
       rol: formValue.rol as 'jugador' | 'club',
     };
 
