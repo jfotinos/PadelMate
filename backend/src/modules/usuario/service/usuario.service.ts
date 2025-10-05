@@ -10,7 +10,7 @@ export class UsuarioService {
     constructor(
         @InjectRepository(Usuario)
         private readonly usuarioRepo: Repository<Usuario>,
-    ) {}
+    ) { }
 
     async register(dto: RegisterUsuarioDto): Promise<Usuario> {
         const exists = await this.usuarioRepo.findOne({ where: { email: dto.email } });
@@ -18,8 +18,10 @@ export class UsuarioService {
         const hashedPassword = await bcrypt.hash(dto.password, 10); // 10 = salt rounds (+ seguro, + lento)
         const usuario = this.usuarioRepo.create({
             email: dto.email,
-            contrasena: hashedPassword,
+            password: hashedPassword,
             rol: dto.rol,
+            nombre: dto.nombre || '',
+            usuario: dto.usuario || '',
         });
         return this.usuarioRepo.save(usuario);
     }
