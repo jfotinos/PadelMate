@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 export interface RegisterRequest {
   nombre: string;
   email: string;
-  contrasena: string;
+  password: string;
   rol: 'jugador' | 'club';
 }
 
@@ -19,6 +19,6 @@ export class RegisterService {
   constructor(private http: HttpClient) { }
 
   register(data: RegisterRequest): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, data);
+    return this.http.post(`${this.apiUrl}/usuario/register`, data);
   }
 }
