@@ -1,0 +1,97 @@
+<div class="perfil-container">
+  <h1>Perfil del Jugador</h1>
+
+ <div class="player-header">
+  <div class="profile-avatar">
+    <fa-icon [icon]="faUserCircle"></fa-icon> 
+    <span class="edit-icon">
+      <fa-icon [icon]="faPencilAlt"></fa-icon>
+    </span>
+  </div>
+    <div class="profile-info">
+      <h2>{{ jugadorPerfil.nombreCompleto || 'Cargando...' }}</h2>
+      
+      <app-calificacion-estrellas 
+        [puntuacion]="jugadorPerfil.puntuacion" 
+        [maxPuntuacion]="5"
+        [editable]="false">
+      </app-calificacion-estrellas>
+    </div>
+  </div>
+  
+  <form #playerForm="ngForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-section">
+      <h3>Información Personal</h3>
+      
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <label for="nombreCompleto">Nombre Completo</label>
+          <input type="text" id="nombreCompleto" name="nombreCompleto" 
+                 [(ngModel)]="jugadorPerfil.nombreCompleto" placeholder="Juan Pérez" 
+                 required minlength="3" maxlength="100" 
+                 #nombreCompleto="ngModel" />
+          <div *ngIf="nombreCompleto.invalid && (nombreCompleto.dirty || nombreCompleto.touched)" class="validation-message">
+              <div *ngIf="nombreCompleto.errors?.['required']">El nombre es obligatorio.</div>
+              <div *ngIf="nombreCompleto.errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</div>
+          </div>
+        </div>
+
+        <div class="form-group form-group-half">
+          <label for="correoElectronico">Correo electrónico</label>
+          <input type="email" id="correoElectronico" name="correoElectronico" 
+                 [(ngModel)]="jugadorPerfil.mail" placeholder="juan.perez@email.com" 
+                 required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
+                 #correo="ngModel" />
+          <div *ngIf="correo.invalid && (correo.dirty || correo.touched)" class="validation-message">
+              <div *ngIf="correo.errors?.['required']">El correo es obligatorio.</div>
+              <div *ngIf="correo.errors?.['pattern']">El formato del correo electrónico no es válido.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" 
+               [(ngModel)]="jugadorPerfil.telefono" placeholder="+54 600 123 456" 
+               pattern="[0-9+\-()\s]+"
+               #telefono="ngModel" />
+        <div *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)" class="validation-message">
+            <div *ngIf="telefono.errors?.['pattern']">El formato del teléfono no es válido (solo números y signos básicos).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Información de Juego</h3>
+      
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <label>Puntuación</label>
+          <app-calificacion-estrellas 
+            [puntuacion]="jugadorPerfil.puntuacion" 
+            [maxPuntuacion]="5"
+            [editable]="true"
+            (puntuacionChange)="onPuntuacionChange($event)">
+          </app-calificacion-estrellas>
+        </div>
+        
+        <div class="form-group form-group-half">
+          <label for="posicionPreferida">Posición Preferida</label>
+          <select id="posicionPreferida" name="posicionPreferida" 
+                  [(ngModel)]="jugadorPerfil.posicionPreferida" 
+                  required #posicion="ngModel">
+            <option *ngFor="let pos of posiciones" [value]="pos">{{ pos }}</option>
+          </select>
+          <div *ngIf="posicion.invalid && (posicion.dirty || posicion.touched)" class="validation-message">
+              <div *ngIf="posicion.errors?.['required']">Debe seleccionar una posición.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <button type="submit" class="submit-btn" [disabled]="!playerForm.valid">
+      Guardar Perfil
+    </button>
+  </form>
+</div>

@@ -1,0 +1,16 @@
+<nav class="sidebar">
+  <div class="logo">PadelMate</div>
+  <ul class="nav-list">
+    <li class="nav-item" *ngFor="let link of getLinks()">
+      <a 
+        [routerLink]="link.path" 
+        routerLinkActive="active-link"
+        
+        [routerLinkActiveOptions]="{ exact: link.path === '/inicio' }"
+      >
+        <fa-icon [icon]="link.icon"></fa-icon>
+        {{ link.label }}
+      </a>
+    </li>
+  </ul>
+</nav>

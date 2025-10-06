@@ -1,0 +1,185 @@
+:root {
+  --primary-green: #a3ff12;
+  --dark-bg: #1e1e1e;
+  --input-bg: #2d2d2d;
+  --text-color: #ffffff;
+  --placeholder-color: #8a8a8a;
+  --sidebar-width-compensation: 16.25rem;
+}
+
+/* Contenedor principal del perfil (ajuste para espaciado con sidebar) */
+.perfil-container {
+  width: 100%;
+  max-width: 56.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  margin-left: 16.25rem; 
+  padding: 0 1.5rem; 
+  color: var(--text-color);
+}
+
+.perfil-container h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* SECCIÓN DE CABECERA DEL PERFIL */
+.player-header {
+  background-color: var(--input-bg);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 1.25rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2); 
+}
+
+.profile-avatar {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  font-size: 3rem; 
+}
+
+.profile-avatar .edit-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--primary-green);
+  color: #000;
+  border-radius: 50%;
+  padding: 0.3125rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+}
+
+.profile-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.profile-info p {
+  margin: 0.3125rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+/* SECCIONES DEL FORMULARIO */
+.form-section {
+  background-color: var(--input-bg);
+  padding: 1.5rem; 
+  border-radius: 0.75rem; 
+  margin-bottom: 1.5rem; 
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.form-section h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 1.5rem; 
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: var(--placeholder-color);
+}
+
+/* Estilo para los inputs y selects */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  background-color: #242424; 
+  border: 0.0625rem solid #444;
+  border-radius: 0.5rem; 
+  color: var(--text-color);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form-group select {
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.8em;
+  padding-right: 2.5rem; 
+}
+
+
+/* PARA LAYOUT DE DOS COLUMNAS */
+.form-row {
+  display: flex;
+  gap: 1.25rem; 
+  margin-bottom: 1rem; 
+}
+
+.form-group-half {
+  flex: 1; 
+}
+
+/* Estilo del botón de enviar */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: #a3ff12;
+  color: #000000;
+  border: none;
+  border-radius: 0.75rem; 
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.form-group input.ng-invalid.ng-touched,
+.form-group select.ng-invalid.ng-touched {
+    border-color: #ff4d4d;
+    box-shadow: 0 0 0.5rem rgba(255, 77, 77, 0.3);
+}
+
+/* Estilo para los mensajes de error */
+.validation-message {
+    color: #ff4d4d;
+    font-size: 0.8125rem;
+    margin-top: 0.5rem;
+    padding-left: 0.2rem;
+}
+
+/* RESPONSIVE: Adaptación a Móviles */
+@media (max-width: 768px) {
+  .perfil-container {
+    margin-left: 0; 
+    padding: 1rem;
+  }
+  
+  .player-header {
+    flex-direction: column; 
+    text-align: center;
+  }
+  
+  .profile-avatar {
+    margin-bottom: 0.5rem;
+  }
+
+  .form-row {
+    flex-direction: column; 
+    gap: 0; 
+  }
+}

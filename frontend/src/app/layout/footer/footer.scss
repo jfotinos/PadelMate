@@ -1,0 +1,17 @@
+:root {
+    --dark-bg: #1e1e1e;
+    --muted-color: #b3b3b3;
+}
+
+.footer-padelmate {
+    
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--dark-bg);
+    color: var(--muted-color);
+    text-align: center;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    z-index: 90;
+}
