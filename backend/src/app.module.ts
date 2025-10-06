@@ -14,6 +14,7 @@ import { CanchaModule } from './modules/cancha/cancha.module';
 import { TurnoModule } from './modules/turno/turno.module';
 import { ReservaModule } from './modules/reserva/reserva.module';
 import { HealthModule } from './health/health.module';
+import { AuthModule } from './modules/login/auth.module';
 
 @Module({
   imports: [
@@ -21,22 +22,23 @@ import { HealthModule } from './health/health.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
-    TypeOrmModule.forRoot(typeOrmConfig),  
+    TypeOrmModule.forRoot(typeOrmConfig),
 
     HealthModule,
-    
+
     UsuarioModule,
     JugadorModule,
     ClubModule,
     CanchaModule,
     TurnoModule,
     ReservaModule,
+    AuthModule
   ],
   controllers: [AppController],
   providers: [],
 })
 export class AppModule {
   constructor() {
-    
+
   }
 }

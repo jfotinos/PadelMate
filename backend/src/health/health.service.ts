@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DataSource, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 
-import { Usuario } from 'src/modules/usuario/entities/usuario.entity';
+import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 import { Club } from 'src/modules/club/entities/club.entity';
 import { ClubHorario } from 'src/modules/club/entities/club.schedule.entity';

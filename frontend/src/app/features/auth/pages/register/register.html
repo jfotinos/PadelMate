@@ -21,16 +21,16 @@
         </div>
       }
 
-      <input type="password" id="contrasena" formControlName="contrasena" placeholder="Contraseña" required />
-      @if (registerForm.get('contrasena')?.invalid && registerForm.get('contrasena')?.touched) {
+      <input type="password" id="password" formControlName="password" placeholder="Contraseña" required />
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
         <div class="error">
           Contraseña debe tener al menos 6 caracteres.
         </div>
       }
 
-      <input type="password" id="confirmarContrasena" formControlName="confirmarContrasena"
+      <input type="password" id="confirmarPassword" formControlName="confirmarPassword"
         placeholder="Confirmar Contraseña" required />
-      @if (registerForm.get('confirmarContrasena')?.invalid && registerForm.get('confirmarContrasena')?.touched) {
+      @if (registerForm.get('confirmarPassword')?.invalid && registerForm.get('confirmarPassword')?.touched) {
         <div class="error">
           Las contraseñas no coinciden.
         </div>

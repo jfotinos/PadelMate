@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, Validators, AbstractControl } from '@angular/forms';
 import { RegisterService, RegisterRequest } from '../../services/register.service';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -15,13 +16,13 @@ export class RegisterComponent {
   errorMessage = '';
   registerForm;
 
-  constructor(private fb: FormBuilder, private registerService: RegisterService) {
+  constructor(private fb: FormBuilder, private registerService: RegisterService, private router: Router, private cdr: ChangeDetectorRef) {
     this.registerForm = this.fb.group(
       {
         nombre: ['', Validators.required],
         email: ['', [Validators.required, Validators.email]],
-        contrasena: ['', [Validators.required, Validators.minLength(6)]],
-        confirmarContrasena: ['', Validators.required],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        confirmarPassword: ['', Validators.required],
         rol: ['', Validators.required],
       },
       { validators: this.passwordMatchValidator }
@@ -29,8 +30,8 @@ export class RegisterComponent {
   }
 
   passwordMatchValidator(group: AbstractControl) {
-    const password = group.get('contrasena')?.value;
-    const confirm = group.get('confirmarContrasena')?.value;
+    const password = group.get('password')?.value;
+    const confirm = group.get('confirmarPassword')?.value;
     return password === confirm ? null : { notMatching: true };
   }
 
@@ -50,18 +51,21 @@ export class RegisterComponent {
     const registerData: RegisterRequest = {
       nombre: formValue.nombre || '',
       email: formValue.email || '',
-      contrasena: formValue.contrasena || '',
+      password: formValue.password || '',
       rol: formValue.rol as 'jugador' | 'club',
     };
 
     this.registerService.register(registerData).subscribe({
       next: () => {
         this.isLoading = false;
+        this.cdr.detectChanges();
         alert('Registro exitoso. Por favor, inicia sesión.');
+        this.router.navigate(['/home']);
       },
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = err.error?.message || 'Error al registrar usuario';
+        this.cdr.detectChanges();
       }
     });
   }
