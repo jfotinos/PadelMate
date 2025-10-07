@@ -31,18 +31,13 @@ import { LoginService } from '../../services/login.service';
         this.loading = true;
         this.error = null;
 
-        this.auth.login(this.loginForm.value).subscribe({
-        next: (res) => {
-            if (res?.token) {
-            localStorage.setItem('token', res.token);
-            }
-            this.router.navigate(['/home']);
-        },
+    this.auth.login(this.loginForm.value).subscribe({
+        next: () => this.router.navigate(['/home']),
         error: (err) => {
             this.error = err?.error?.message || 'Credenciales inválidas';
             this.loading = false;
         },
         complete: () => (this.loading = false)
-        });
+    });
     }
 }

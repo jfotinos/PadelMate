@@ -9,11 +9,11 @@ export interface LoginResponse { token?: string; user?: any; }
     providedIn: 'root'
 })
 export class LoginService {
-    private apiUrl = 'http://localhost:3000';
+    private apiUrl = 'http://localhost:3000/api/auth';
 
     constructor(private http: HttpClient) {}
 
     login(data: LoginRequest): Observable<LoginResponse> {
-        return this.http.post<LoginResponse>(`${this.apiUrl}/login`, data);
+        return this.http.post<LoginResponse>(`${this.apiUrl}/login`, data, { withCredentials: true });
     }
 }
