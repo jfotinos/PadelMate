@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface LoginRequest { email: string; password: string; }
-export interface LoginResponse { token?: string; user?: any; }
+export interface LoginResponse { token?: string; user?: any; message?: string; }
 
 @Injectable({
     providedIn: 'root'

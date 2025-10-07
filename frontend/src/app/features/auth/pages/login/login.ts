@@ -31,8 +31,15 @@ import { LoginService } from '../../services/login.service';
         this.loading = true;
         this.error = null;
 
+<<<<<<< Updated upstream
     this.auth.login(this.loginForm.value).subscribe({
         next: () => this.router.navigate(['/home']),
+=======
+        this.auth.login(this.loginForm.value).subscribe({
+        next: (res) => {
+            this.router.navigate(['/home']);
+        },
+>>>>>>> Stashed changes
         error: (err) => {
             this.error = err?.error?.message || 'Credenciales inválidas';
             this.loading = false;
