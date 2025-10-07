@@ -15,6 +15,7 @@ import { TurnoModule } from './modules/turno/turno.module';
 import { ReservaModule } from './modules/reserva/reserva.module';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './modules/login/auth.module';
+import { SeedModule } from './modules/seed/seed.module';
 
 @Module({
   imports: [
@@ -32,7 +33,8 @@ import { AuthModule } from './modules/login/auth.module';
     CanchaModule,
     TurnoModule,
     ReservaModule,
-    AuthModule
+    AuthModule,
+    SeedModule
   ],
   controllers: [AppController],
   providers: [],

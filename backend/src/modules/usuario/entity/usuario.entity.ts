@@ -7,7 +7,7 @@ import {
   OneToOne,
 } from 'typeorm';
 import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator';
-import { Club } from 'src/modules/club/entities/club.entity';
+import { Club } from 'src/modules/club/entity/club.entity';
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 
 export enum UserRole {

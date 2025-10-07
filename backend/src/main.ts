@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DataSource } from 'typeorm';
 import * as cookieParser from 'cookie-parser';
+import { RunSeedsService } from './modules/seed/run-seeds.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -23,6 +24,16 @@ async function bootstrap() {
     relations: m.relations.length,
   }));
   console.table(metas);
+
+  if (process.env.NODE_ENV === 'production') {
+    console.log('⚠️ Modo producción: No se ejecutarán los seeds')
+  }
+  else {
+    console.log('⚠️ Modo desarrollo: Se ejecutarán los seeds');
+    const seedService = app.get(RunSeedsService);
+    await seedService.run(); // ejecuta los seeds
+
+  }
 
   await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }

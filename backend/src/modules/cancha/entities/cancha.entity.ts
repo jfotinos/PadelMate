@@ -1,7 +1,7 @@
 import {
   Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMany, Unique,
 } from 'typeorm';
-import { Club } from 'src/modules/club/entities/club.entity';
+import { Club } from 'src/modules/club/entity/club.entity';
 import { Turno } from 'src/modules/turno/entities/turno.entity';
 
 @Entity({ name: 'Cancha' })

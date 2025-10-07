@@ -1,0 +1,19 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { DataSource } from 'typeorm';
+import { UsuarioSeed } from './usuario/usuario.seed';
+import { ClubSeed } from './club/club.seed';
+
+
+@Injectable()
+export class RunSeedsService {
+    private readonly logger = new Logger(RunSeedsService.name);
+
+    constructor(private readonly dataSource: DataSource) { }
+
+    async run() {
+        this.logger.log('🚀 Ejecutando seeds...');
+        await UsuarioSeed.run(this.dataSource);
+        await ClubSeed.run(this.dataSource);
+        this.logger.log('🎉 Seeds completados');
+    }
+}
