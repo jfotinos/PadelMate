@@ -11,7 +11,7 @@ export class UsuarioSeed {
                 id: 1,
                 nombre: 'jugador1',
                 email: 'jugador1@email.com',
-                password: '$2b$10$OytajN5cZ6Hr5erad4p7vOILYrbIh4Aah1.YcGprfxNI.pYn1oNsS',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
                 refreshToken: '$2b$10$sX150A14rn2wySGoFpWWC.rozVBiQkfy9Tdx2eyO4oWGU/e/sglrm',
                 rol: UserRole.JUGADOR,
                 createdAt: new Date('2025-10-05T18:46:33.742Z'),
@@ -21,7 +21,7 @@ export class UsuarioSeed {
                 id: 2,
                 nombre: 'club1',
                 email: 'club1@email.com',
-                password: '$2b$10$lVR.f8l73wsdFSxt5V1vKekdqaAN1V8pkhmyHVI.cYiFRMhYbklCK',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
                 refreshToken: '$2b$10$lGQ0YOkwm14ydS2ETdP2lukST69perPpIYpjF.bl/cyDLwOASMrY2',
                 rol: UserRole.CLUB,
                 createdAt: new Date('2025-10-05T20:17:25.668Z'),
@@ -31,7 +31,7 @@ export class UsuarioSeed {
                 id: 3,
                 nombre: 'admin',
                 email: 'admin@email.com',
-                password: '$2b$10$snM/5v9..x1MN8XZrdk0puzRYB.t1Z.uYC1zF6J0OV7i7XjWXGIOm',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
                 refreshToken: null,
                 rol: UserRole.ADMIN,
                 createdAt: new Date('2025-10-05T20:18:11.694Z'),

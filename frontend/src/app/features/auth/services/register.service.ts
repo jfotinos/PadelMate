@@ -14,11 +14,12 @@ export interface RegisterRequest {
 })
 export class RegisterService {
 
-  private apiUrl = 'http://localhost:3000';
+  private apiUrl = 'http://localhost:3000/api';
 
   constructor(private http: HttpClient) { }
 
   register(data: RegisterRequest): Observable<any> {
-    return this.http.post(`${this.apiUrl}/usuario/register`, data);
+    console.log('RegisterService: Sending registration data', data);
+    return this.http.post(`${this.apiUrl}/user/register`, data);
   }
 }

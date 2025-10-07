@@ -28,8 +28,8 @@ describe('RegisterComponent', () => {
     component.registerForm.setValue({
       nombre: 'Juan',
       email: 'test@example.com',
-      contrasena: 'password123',
-      confirmarContrasena: 'password123',
+      password: 'password123',
+      confirmarPassword: 'password123',
       rol: 'jugador'
     });
     expect(component.registerForm.valid).toBeTruthy();
