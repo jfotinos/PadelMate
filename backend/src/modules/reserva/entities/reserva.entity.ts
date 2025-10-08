@@ -2,7 +2,7 @@ import {
   Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, Unique,
 } from 'typeorm';
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
-import { Turno } from 'src/modules/turno/entities/turno.entity';
+import { Turno } from 'src/modules/turno/entity/turno.entity';
 
 export enum EstadoReserva {
   ACTIVA = 'activa',

@@ -7,8 +7,8 @@ import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 import { Club } from 'src/modules/club/entity/club.entity';
 import { ClubHorario } from 'src/modules/club/entity/club.schedule.entity';
-import { Cancha } from 'src/modules/cancha/entities/cancha.entity';
-import { Turno } from 'src/modules/turno/entities/turno.entity';
+import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
+import { Turno } from 'src/modules/turno/entity/turno.entity';
 import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
 
 @Module({
@@ -18,4 +18,4 @@ import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
   controllers: [HealthController],
   providers: [HealthService],
 })
-export class HealthModule {}
+export class HealthModule { }
