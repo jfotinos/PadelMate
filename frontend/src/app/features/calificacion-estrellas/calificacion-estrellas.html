@@ -1,0 +1,10 @@
+<div class="rating-stars">
+
+   <ng-container *ngFor="let star of starsArray">
+
+      <fa-icon [icon]="faStar" [class.filled]="isStarFilled(star)" [class.editable]="editable" (click)="rate(star)">
+      </fa-icon>
+
+   </ng-container>
+
+</div>

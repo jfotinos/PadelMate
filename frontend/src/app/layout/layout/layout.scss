@@ -1,0 +1,41 @@
+:root {
+  --sidebar-width: 15.625rem;
+  --content-padding: 1.5rem;
+}
+.app-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-left: var(--sidebar-width); 
+  background-color: var(--dark-bg);
+}
+
+.content-and-footer {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+// Contenedor principal de la página (MAIN)
+.main-content {
+  flex-grow: 1;
+  padding: var(--content-padding);
+  padding-bottom: 3.5rem;
+  width: 100%;
+}
+
+
+// =========================================================================
+// RESPONSIVE: Adaptación a Móviles (Menor a 768px)
+// =========================================================================
+@media (max-width: 768px) {
+  .app-layout-wrapper {
+    padding-left: 0;
+    padding-top: 4rem;
+  }
+
+  .main-content {
+    padding-top: 1rem;
+    padding-bottom: 5rem;
+  }
+}
