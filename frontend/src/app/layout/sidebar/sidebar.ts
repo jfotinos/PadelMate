@@ -40,7 +40,7 @@ export class SidebarComponent {
       return [
         { path: '/home', label: 'Inicio', icon: this.faHome },
         { path: '/canchas', label: 'Canchas', icon: this.faSearch },
-        { path: '/reservas', label: 'Reservas', icon: this.faCalendarAlt },
+        { path: '/player/mis-reservas', label: 'Reservas', icon: this.faCalendarAlt },
         { path: '/player/me', label: 'Perfil', icon: this.faUser },
       ];
     }
