@@ -5,6 +5,7 @@ import { Usuario } from '../usuario/entity/usuario.entity';
 import { RunSeedsService } from './run-seeds.service';
 import { UsuarioRepository } from '../usuario/repository/usuario.repository';
 import { UsuarioService } from '../usuario/service/usuario.service';
+import { Cancha } from '../cancha/entity/cancha.entity';
 
 @Module({
     imports: [
@@ -13,6 +14,8 @@ import { UsuarioService } from '../usuario/service/usuario.service';
     providers: [
         RunSeedsService,
         UsuarioService,
+        // CanchaService,
+
         {
             provide: 'IUsuarioRepository',
             useClass: UsuarioRepository,

@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { UsuarioSeed } from './usuario/usuario.seed';
 import { ClubSeed } from './club/club.seed';
+import { CanchaSeed } from './cancha/cancha.seed';
 
 
 @Injectable()
@@ -14,6 +15,7 @@ export class RunSeedsService {
         this.logger.log('🚀 Ejecutando seeds...');
         await UsuarioSeed.run(this.dataSource);
         await ClubSeed.run(this.dataSource);
+        await CanchaSeed.run(this.dataSource);
         this.logger.log('🎉 Seeds completados');
     }
 }

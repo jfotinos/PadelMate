@@ -1,7 +1,7 @@
 import {
   Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMany, Unique,
 } from 'typeorm';
-import { Cancha } from 'src/modules/cancha/entities/cancha.entity';
+import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
 import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
 
 export enum TipoTurno {
@@ -36,6 +36,9 @@ export class Turno {
 
   @Column({ type: 'int', name: 'slots_total', default: 2 })
   slotsTotal: number;
+
+  @Column({ type: 'int', name: 'id_usuario' })
+  idUsuario: number;
 
   @OneToMany(() => Reserva, (reserva) => reserva.turno)
   reservas: Reserva[];

@@ -8,7 +8,7 @@ import {
   Unique,
 } from 'typeorm';
 import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
-import { Cancha } from 'src/modules/cancha/entities/cancha.entity';
+import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
 import { ClubHorario } from './club.schedule.entity';
 
 @Entity({ name: 'Club' })

@@ -1,0 +1,91 @@
+import {
+    Controller,
+    Get,
+    Post,
+    Delete,
+    Param,
+    Body,
+    Query,
+    ParseIntPipe,
+    UseGuards,
+    InternalServerErrorException,
+    Request
+} from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import { TurnoService } from '../service/turno.service';
+import { CreateTurnoDto, ResponseTurnoDto } from '../dto/turno.dto';
+import { TipoTurno } from '../entity/turno.entity';
+import { Turno } from '../entity/turno.entity';
+
+@Controller('api/turnos')
+export class TurnoController {
+    constructor(private readonly turnoService: TurnoService) { }
+
+    /**
+     * Obtener todos los turnos
+     */
+    @Get('all')
+    async getAllTurnos(): Promise<ResponseTurnoDto[]> {
+        const turnos = await this.turnoService.getAll();
+        return turnos.map((t) => ResponseTurnoDto.fromEntity(t));
+    }
+
+    /**
+     * Obtener un turno por ID
+     */
+    @Get(':id')
+    async getTurnoById(@Param('id', ParseIntPipe) id: number): Promise<ResponseTurnoDto> {
+        const turno = await this.turnoService.getById(id);
+        return ResponseTurnoDto.fromEntity(turno);
+    }
+
+    /**
+     * Obtener turnos por cancha y fecha
+     * Ejemplo: GET /api/turnos?cancha=1&fecha=2025-10-10
+     */
+    @Get()
+    async getTurnosByCanchaYFecha(
+        @Query('cancha', ParseIntPipe) idCancha: number,
+        @Query('fecha') fecha: string,
+    ): Promise<ResponseTurnoDto[]> {
+        try {
+            const turnos = await this.turnoService.getByCanchaAndFecha(idCancha, fecha);
+            return turnos.map((t) => ResponseTurnoDto.fromEntity(t));
+        } catch (error) {
+            throw new InternalServerErrorException('Error al obtener los turnos por cancha y fecha');
+        }
+    }
+
+    /**
+     * Obtener turnos por tipo (abierto / cerrado)
+     * Ejemplo: GET /api/turnos/tipo/abierto
+     */
+    @Get('tipo/:tipo')
+    async getTurnosByTipo(@Param('tipo') tipo: TipoTurno): Promise<ResponseTurnoDto[]> {
+        const turnos = await this.turnoService.getByTipo(tipo);
+        return turnos.map((t) => ResponseTurnoDto.fromEntity(t));
+    }
+
+    /**
+     * Crear un nuevo turno (solo usuarios autenticados)
+     */
+    @Post('create')
+    @UseGuards(AuthGuard('jwt'))
+    async createTurno(
+        @Request() req,
+        @Body() dto: CreateTurnoDto
+    ): Promise<any> {
+        const userId = req.user.sub;
+        return this.turnoService.createTurno(userId, dto);
+    }
+
+    /**
+     * Eliminar un turno por ID
+     */
+    @Delete(':id')
+    @UseGuards(AuthGuard('jwt'))
+    async deleteTurno(@Param('id', ParseIntPipe) id: number): Promise<{ message: string }> {
+        await this.turnoService.deleteById(id);
+        return { message: `Turno con ID ${id} eliminado correctamente` };
+    }
+}

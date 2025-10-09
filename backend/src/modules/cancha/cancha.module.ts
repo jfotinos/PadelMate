@@ -1,9 +1,17 @@
+// src/modules/cancha/cancha.module.ts
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Cancha } from './entities/cancha.entity';
+import { ConfigModule } from '@nestjs/config';
+import { Cancha } from './entity/cancha.entity';
+import { Turno } from '../turno/entity/turno.entity';
+import { CanchaRepository } from './repository/cancha.repository';
+import { CanchaService } from './service/cancha.service';
+import { CanchaController } from './controller/cancha.controller';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Cancha])],
-  exports: [TypeOrmModule],
+  imports: [TypeOrmModule.forFeature([Cancha, Turno]), ConfigModule],
+  providers: [CanchaService, CanchaRepository],
+  controllers: [CanchaController],
+  exports: [CanchaService], // <-- solo exporta el servicio
 })
-export class CanchaModule {}
+export class CanchaModule { }
