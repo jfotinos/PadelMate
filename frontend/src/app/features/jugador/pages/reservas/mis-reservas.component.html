@@ -1,0 +1,28 @@
+<div class="main-content">
+  <div class="mis-reservas-container">
+    <h1>Mis Reservas</h1>
+
+    <section class="proximas">
+      <h2>Próximas</h2>
+    <div class="reserva" *ngFor="let reserva of proximasReservas">
+      <div class="info">
+        <span class="status confirmada">Confirmada</span>
+        <h4>{{ reserva.club }}</h4>
+        <p>{{ reserva.cancha }} · {{ reserva.fecha | date:'d \'de\' MMMM, HH:mm' }}</p>
+      </div>
+      <button class="btn-cancelar">Cancelar Reserva</button>
+    </div>
+    </section>
+
+    <section class="pasadas">
+      <h2>Pasadas</h2>
+      <div class="reserva" *ngFor="let reserva of pasadasReservas">
+        <div class="info">
+          <span class="status cancelada">Cancelada</span>
+          <h4>{{ reserva.club }}</h4>
+          <p>{{ reserva.cancha }} · {{ reserva.fecha | date:'d \'de\' MMMM, HH:mm' }}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,5 +1,9 @@
 <nav class="sidebar">
-  <div class="logo">PadelMate</div>
+  <div class="logo">
+    <img src="/logo.png" alt="PadelMate Logo" class="logo-img" />
+    PadelMate
+  </div>
+  
   <ul class="nav-list">
     <li class="nav-item" *ngFor="let link of getLinks()">
       <a 
@@ -13,4 +17,12 @@
       </a>
     </li>
   </ul>
+
+  <div class="user-info bottom">
+    <div class="user-name">{{ userName }}</div>
+    <div class="user-email">{{ userEmail }}</div>
+    <button class="btn-logout" (click)="logout()">
+      <fa-icon [icon]="faSignOutAlt"></fa-icon> Cerrar sesión
+    </button>
+  </div>
 </nav>

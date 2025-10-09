@@ -8,6 +8,16 @@
   min-height: 100vh;
   padding-left: var(--sidebar-width); 
   background-color: var(--dark-bg);
+  /* Flex para que el footer quede al final */
+  justify-content: space-between;
+}
+
+.content-and-footer {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  /* Flex para que el footer quede al final */
+  justify-content: space-between;
 }
 
 .content-and-footer {

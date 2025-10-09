@@ -2,7 +2,7 @@ import { Component, Input  } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faHome, faCalendarAlt, faSearch, faUser } from '@fortawesome/free-solid-svg-icons'; 
+import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawesome/free-solid-svg-icons'; 
 
 interface SidebarLink {
   path: string;
@@ -20,10 +20,14 @@ interface SidebarLink {
 export class SidebarComponent {
   @Input() rol: 'club' | 'jugador' | undefined;
 
-   faHome = faHome;
+  userName: string = 'Juan Perez';
+  userEmail: string = 'juan.perez@gmail.com';
+
+  faHome = faHome;
   faCalendarAlt = faCalendarAlt;
   faSearch = faSearch;
   faUser = faUser;
+  faSignOutAlt = faSignOutAlt;
   
   getLinks() {
     if (this.rol === 'club') {
@@ -40,5 +44,10 @@ export class SidebarComponent {
         { path: '/player/me', label: 'Perfil', icon: this.faUser },
       ];
     }
+  }
+
+  logout() {
+    // Aquí se puede agregar la lógica para cerrar sesión
+    console.log('Cerrar sesión');
   }
 }
