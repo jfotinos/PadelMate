@@ -9,10 +9,6 @@ export enum EstadoReserva {
   CANCELADA = 'cancelada',
 }
 
-export enum OrigenReserva {
-  MANUAL = 'manual',
-  JUGADOR = 'jugador',
-}
 
 @Entity({ name: 'Reserva' })
 @Unique('uq_reserva_turno_slot', ['idTurno', 'slot'])
@@ -27,11 +23,13 @@ export class Reserva {
   @JoinColumn({ name: 'id_turno' })
   turno: Turno;
 
-  @Column({ name: 'id_jugador', nullable: true })
-  idJugador?: number;
+
+  @Column({ type: 'int', name: 'id_usuario' })
+  idUsuario: number;
+
 
   @ManyToOne(() => Jugador, (jugador) => jugador.reservas, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'id_jugador' })
+  @JoinColumn({ name: 'id_usuario' })
   jugador?: Jugador;
 
   @Column({ type: 'int', nullable: true })
@@ -47,6 +45,4 @@ export class Reserva {
   @Column({ type: 'enum', enum: EstadoReserva, default: EstadoReserva.ACTIVA })
   estado: EstadoReserva;
 
-  @Column({ type: 'enum', enum: OrigenReserva })
-  origen: OrigenReserva;
 }

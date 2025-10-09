@@ -5,7 +5,7 @@ import { Turno, TipoTurno } from '../entity/turno.entity';
 import { CanchaService } from 'src/modules/cancha/service/cancha.service';
 import { ReservaService } from 'src/modules/reserva/service/reserva.service';
 import { CreateReservaDto } from 'src/modules/reserva/dto/reserva.dto';
-import { EstadoReserva, OrigenReserva } from 'src/modules/reserva/entities/reserva.entity';
+import { EstadoReserva } from 'src/modules/reserva/entities/reserva.entity';
 
 
 @Injectable()
@@ -55,7 +55,7 @@ export class TurnoService {
         return this.turnoRepository.findByTipo(tipo);
     }
 
-    async createTurno(userId, dto: CreateTurnoDto): Promise<any> {
+    async createTurno(idUsuario: number, dto: CreateTurnoDto): Promise<any> {
         const { idCancha, fecha, horaInicio } = dto;
 
         const cancha = await this.canchaService.getById(idCancha);
@@ -74,27 +74,26 @@ export class TurnoService {
         }
 
         // Crear el nuevo turno con valores por defecto si no se envían
-        const nuevoTurno = await this.turnoRepository.create({
+        const turno = await this.turnoRepository.create({
             idCancha: dto.idCancha,
             fecha: dto.fecha,
             horaInicio: dto.horaInicio,
             horaFin: dto.horaFin,
             tipo: dto.tipo,
             slotsTotal: dto.slotsTotal,
-            idUsuario: userId
+            idUsuario: idUsuario
         });
 
-        const asd: CreateReservaDto = {
-            idTurno: 1,          // ID del turno existente en la base
-            idJugador: 1,        // ID del jugador existente
-            slot: 1,             // slot si el turno es abierto
-            estado: EstadoReserva.ACTIVA,    // EstadoReserva.ACTIVA
-            origen: OrigenReserva.JUGADOR  // OrigenReserva.SISTEMA
+        const reserva: CreateReservaDto = {
+            idTurno: turno.id,
+            idUsuario: idUsuario,
+            slot: 1,
+            estado: EstadoReserva.ACTIVA,
         };
 
-        const nuevaReserva = await this.reservaService.createReserva(asd);
+        await this.reservaService.createReserva(reserva);
 
-        return nuevoTurno;
+        return turno;
     }
 
     /**

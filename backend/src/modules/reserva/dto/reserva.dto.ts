@@ -1,6 +1,6 @@
 // src/modules/reserva/dto/reserva.dto.ts
 import { IsNotEmpty, IsNumber, IsOptional, IsEnum } from 'class-validator';
-import { EstadoReserva, OrigenReserva } from '../entities/reserva.entity';
+import { EstadoReserva } from '../entities/reserva.entity';
 
 export class CreateReservaDto {
     @IsNotEmpty()
@@ -9,7 +9,7 @@ export class CreateReservaDto {
 
     @IsOptional()
     @IsNumber()
-    idJugador?: number;
+    idUsuario: number;
 
     @IsOptional()
     @IsNumber()
@@ -19,29 +19,24 @@ export class CreateReservaDto {
     @IsEnum(EstadoReserva)
     estado?: EstadoReserva;
 
-    @IsNotEmpty()
-    @IsEnum(OrigenReserva)
-    origen: OrigenReserva;
 }
 
 export class ResponseReservaDto {
     id: number;
     idTurno: number;
-    idJugador?: number;
+    idUsuario: number;
     slot?: number;
     fechaReserva: Date;
     estado: EstadoReserva;
-    origen: OrigenReserva;
 
     static fromEntity(reserva: any): ResponseReservaDto {
         return {
             id: reserva.id,
             idTurno: reserva.idTurno,
-            idJugador: reserva.idJugador,
+            idUsuario: reserva.idUsuario,
             slot: reserva.slot,
             fechaReserva: reserva.fechaReserva,
             estado: reserva.estado,
-            origen: reserva.origen,
         };
     }
 }
