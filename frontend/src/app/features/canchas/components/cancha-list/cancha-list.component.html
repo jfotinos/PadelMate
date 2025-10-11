@@ -1,1 +1,14 @@
-<p>cancha-list works!</p>
+<div class="container py-4 px-4">
+    <!-- Título -->
+    <div class="cancha-title fs-4 fw-bold mb-4">
+        Canchas Disponibles
+    </div>
+
+    <!-- Lista de canchas adaptativa -->
+    <div class="cancha-list d-flex flex-column gap-4 w-100">
+        <app-cancha-card *ngFor="let cancha of canchas" [id]="cancha.id" [nombre]="cancha.nombre"
+            [direccion]="cancha.direccion" [tipo]="cancha.tipo" [imagen]="cancha.imagen"
+            (reservar)="onReservarCancha($event)">
+        </app-cancha-card>
+    </div>
+</div>

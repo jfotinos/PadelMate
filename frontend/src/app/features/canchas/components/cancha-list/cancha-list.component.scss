@@ -1,1 +1,12 @@
-/* Estilos para la lista de canchas */
+.cancha-title {
+    margin-left: 0.4em;
+    color: #f8f9fa;
+}
+
+.cancha-list {
+    display: flex;
+    flex-direction: column; // apila tarjetas verticalmente
+    gap: 15px; // espacio entre tarjetas
+    width: 80%; // ocupa todo el ancho del contenedor
+    box-sizing: border-box;
+}

@@ -15,7 +15,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   {
     path: '',
-    // component: LayoutComponent,
+    component: LayoutComponent,
     children: [
       { path: 'player/me', component: PlayerProfileComponent },
       { path: 'club/me', component: ProfileClubComponent },

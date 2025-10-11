@@ -1,7 +1,66 @@
-/* Estilos para la tarjeta de una cancha */
-.cancha-card-container {
-    border: 1px solid #ccc;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 8px;
+.cancha-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0; // elimina espacio entre tarjetas
+    width: 100%; // ocupa todo el ancho del contenedor padre
+    padding: 0; // sin padding interno
+    box-sizing: border-box;
+}
+
+.cancha-card {
+    display: flex;
+    align-items: flex-start;
+    background-color: #2c2c2c;
+    padding: 25px 25px; // padding interno mínimo
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    color: #f0f0f0;
+    width: 100%; // ocupa todo el ancho del contenedor padre
+    margin: 0; // sin margen externo
+    box-sizing: border-box;
+}
+
+.cancha-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-right: 15px;
+}
+
+.cancha-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.cancha-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.cancha-info .direccion {
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+    color: #b0b0b0;
+}
+
+.reservar-btn {
+    background-color: #a0ff00;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.75em;
+    transition: background-color 0.3s;
+    align-self: flex-start;
+}
+
+.reservar-btn:hover {
+    background-color: #c0ff40;
 }

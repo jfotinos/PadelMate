@@ -1,3 +1,14 @@
-<div class="cancha-card-container">
-    <p>cancha-card works!</p>
+<div class="cancha-card">
+    <img [src]="imagenUrl" alt="{{ nombre }}" class="cancha-img" />
+
+    <div class="cancha-content">
+        <div class="cancha-info">
+            <h3>{{ nombre }}</h3>
+            <p class="direccion">{{ direccion }}</p>
+        </div>
+
+        <button (click)="onReservar()" class="reservar-btn">
+            Reservar
+        </button>
+    </div>
 </div>

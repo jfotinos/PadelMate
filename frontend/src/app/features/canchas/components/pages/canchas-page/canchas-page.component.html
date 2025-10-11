@@ -1,5 +1,19 @@
-<h1>Página de Canchas</h1>
+<div class="canchas-page container py-4 px-4">
+    <div class="row justify-content-center gx-0">
+        <div class="col-12 col-md-10">
 
-<app-club-search></app-club-search>
+            <!-- Buscador de clubes/canchas con margen top y borde -->
+            <div class="mb-4 mt-3">
+                <app-club-search (clubSelected)="onClubSelected($event)" class="component-border w-100">
+                </app-club-search>
+            </div>
 
-<app-cancha-list></app-cancha-list>
+            <!-- Lista de canchas filtradas con padding reducido y borde -->
+            <div class="py-2">
+                <app-cancha-list [canchas]="filteredCanchas" class="component-border w-100">
+                </app-cancha-list>
+            </div>
+
+        </div>
+    </div>
+</div>

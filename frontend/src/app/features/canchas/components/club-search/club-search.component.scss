@@ -1,68 +1,80 @@
-/* Contenedor principal para la distribución */
-.club-search-container {
-    padding: 10px 20px;
-    background-color: #1e1e1e;
-    /* Color de fondo de la aplicación */
-}
-
-/* Distribución de los filtros */
-.filters-row {
+.club-search {
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.filter-input {
-    flex: 1 1 50%;
-    /* Asegura que cada uno tome la mitad del espacio */
+.input-icon,
+.select-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 
-/* Estilo para Angular Material (Dark Mode y apariencia del input) */
-.club-search-container ::ng-deep .mat-form-field-wrapper {
-    /* El diseño de la imagen no tiene el borde superior flotante, lo simplificamos a un rectángulo */
-    padding-bottom: 0 !important;
+.input-icon i,
+.select-icon i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f8f9fa;
+    /* íconos blancos */
+    pointer-events: none;
 }
 
-.club-search-container ::ng-deep .mat-form-field-flex {
-    background-color: #333333;
-    /* Fondo oscuro de los inputs */
+.search-input,
+.city-select {
+    width: 100%;
+    padding: 10px 12px 10px 35px;
+    /* espacio para el ícono */
     border-radius: 8px;
-    padding-top: 0 !important;
+    border: none;
+    background-color: #2c2c2c;
+    color: #f8f9fa;
+    font-size: 14px;
+    box-sizing: border-box;
+    appearance: none;
 }
 
-.club-search-container ::ng-deep .mat-form-field-outline {
-    background-color: transparent !important;
-    /* Quita el fondo blanco */
-    border-radius: 8px !important;
-    border: none !important;
-    /* Elimina el borde de outline si no lo quieres */
+.search-input::placeholder {
+    color: #aaa;
 }
 
-/* Color del texto y placeholders */
-.club-search-container ::ng-deep .mat-form-field-label,
-.club-search-container ::ng-deep .mat-input-element {
-    color: #f0f0f0 !important;
-    /* Texto claro */
+.city-select:invalid {
+    color: #aaa;
+    /* gris si no hay valor */
 }
 
-/* Placeholder */
-.club-search-container ::ng-deep .mat-form-field-label {
-    color: #888888 !important;
-    /* Color gris para labels/placeholders */
+.filters {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    /* mantiene el botón alineado verticalmente */
 }
 
-/* Iconos */
-.club-search-container ::ng-deep .mat-icon {
-    color: #888888 !important;
-    /* Color gris para los iconos */
+.search-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4caf50;
+    color: #f8f9fa;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
 }
 
-/* Ajuste de altura para que se vea como en la imagen */
-.club-search-container ::ng-deep .mat-form-field-infix {
-    padding: 12px 0;
-    border-top-width: 0 !important;
+.search-btn:hover {
+    background-color: #43a047;
 }
 
-/* Ajuste específico para el select, si es necesario */
-.filter-input.city-filter ::ng-deep .mat-select-value {
-    color: #f0f0f0;
+/* Responsive */
+@media (max-width: 576px) {
+    .filters {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
 }
