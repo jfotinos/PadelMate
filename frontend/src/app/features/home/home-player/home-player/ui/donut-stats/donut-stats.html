@@ -1,0 +1,17 @@
+<div class="donut" [style.width.px]="size" [style.height.px]="size"
+     role="img" [attr.aria-label]="percent() + '% ' + label">
+  <svg [attr.width]="size" [attr.height]="size" [attr.viewBox]="'0 0 ' + size + ' ' + size" aria-hidden="true">
+    <circle class="track"
+            [attr.cx]="r()" [attr.cy]="r()" [attr.r]="innerR()"
+            [attr.stroke-width]="stroke" fill="none" />
+    <circle class="bar"
+            [attr.cx]="r()" [attr.cy]="r()" [attr.r]="innerR()"
+            [attr.stroke-width]="stroke" fill="none"
+            [attr.stroke-dasharray]="dash()" stroke-linecap="round" />
+  </svg>
+
+  <div class="center">
+    <h3>{{ percent() }}%</h3>
+    <span>{{ label }}</span>
+  </div>
+</div>

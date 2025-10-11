@@ -1,0 +1,44 @@
+:host {
+    display: block
+}
+
+.donut {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.center h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.center span {
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+svg {
+    transform: rotate(-90deg);
+}
+
+.track {
+    stroke: #3a3a3a;
+}
+
+.bar {
+    stroke: var(--accent);
+    transition: stroke-dasharray .45s ease;
+}

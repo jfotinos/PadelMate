@@ -1,0 +1,113 @@
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">PadelMate</div>
+
+        <nav class="menu">
+            <a class="item active" (click)="goInicio()">
+                <span class="ic">🏠</span>
+                <span>Inicio</span>
+            </a>
+            <a class="item" (click)="goCancha()">
+                <span class="ic">🎾</span>
+                <span>Canchas</span>
+            </a>
+            <a class="item" (click)="goReservas()">
+                <span class="ic">📅</span>
+                <span>Reservas</span>
+            </a>
+            <a class="item" (click)="goPerfil()">
+                <span class="ic">👤</span>
+                <span>Perfil</span>
+            </a>
+            <a class="item" (click)="logout()">
+                <span class="ic">🚪</span>
+                <span>Salir</span>
+            </a>
+
+            <div class="spacer"></div>
+        </nav>
+
+        @if (me()) {
+            <div class="userbox">
+                <div class="avatar" aria-hidden="true">
+                    {{ getInitials(me()?.nombre) }}
+                </div>
+                <div class="info">
+                    <div class="name"> {{ me()?.nombre }}</div>
+                    <div class="email"> {{ me()?.email }} </div>
+                </div>
+                <button class="logout" (click)="logout()" aria-label="Cerrar sesion">⟲</button>
+            </div>
+        }
+    </aside>
+
+    <main class="main">
+        @if (cargando()) {
+            <section class="loading">
+                <div class="spinner"></div>
+                Cargando...
+            </section>
+        } @else {
+            <section class="welcome">
+                <h1>{{ saludo() }}</h1>
+                <p>Bienvenido a PadelMate, {{ me()?.nombre }}!</p>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <h3>Mi Próxima Reserva</h3>
+
+                    @if (prox()) {
+                        <p><strong>Club: </strong> {{ prox()!.club }}</p>
+                        <p><strong>Cancha: </strong> {{ prox()!.cancha }}</p>
+                        <p><strong>Fecha: </strong> {{ fFechaHora(prox()!.fecha, prox()!.hora) }}</p>
+                        <button class="btn-accent" (click)="verDetailsReserva()">Ver Detalles</button>
+                    } @else {
+                        <p>No tienes reservas próximas.</p>
+                        <button class="btn-accent" (click)="createReserva()">Hacer una Reserva</button>
+                    }
+                </div>
+                
+                @if (stats()) {
+                    <div class="card">
+                        <h3>Estadisticas</h3>
+
+                        <div class="stats">
+                            <app-donut-stats [value]="stats()!.winrate" [size]="220" [stroke]="20" label="Victorias"></app-donut-stats>
+
+                            <ul class="list">
+                                <li><span>Jugados </span> {{ stats()!.jugados }} </li>
+                                <li><span>Ganados </span> {{ stats()!.ganados }} </li>
+                                <li><span>Perdidos </span> {{ stats()!.perdidos }} </li>
+                                <li>
+                                    <span>Racha</span>
+                                    <b class="streak"> {{stats()!.racha.join(' · ')}} </b>
+                                </li>
+                                <li><span>Winrate </span><b> {{ stats()!.winrate }} % </b></li>
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </section>
+
+            @if (turnos().length) {
+                <section class="list-block">
+                    <h3>Turnos Abiertos</h3>
+                    <div class="list">
+                        @for (t of turnos(); track t.id) {
+                            <div class="row">
+                                <div class="title"> {{t.club}} </div>
+                                <div class="sub"> {{t.nivel || 'Mixto' }} · {{t.hora}}</div>
+                                <button class="btn-join" (click)="unirme(t.id)">Unirme</button>
+                            </div>
+                        }
+                    </div>
+                </section>
+            }
+
+            @if (error()) {
+                <div class="toast">{{ error() }}</div>
+            }
+        }
+    </main>
+</div>

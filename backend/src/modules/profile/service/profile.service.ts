@@ -1,0 +1,90 @@
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+import { Usuario, UserRole } from "../../usuario/entity/usuario.entity";
+import { Jugador } from "../../jugador/entities/jugador.entity";
+import { Club } from "../../club/entity/club.entity";
+import { ProfileResponseDto } from "../dto/profile-response.dto";
+import { UpdateProfileDto } from "../dto/update-profile.dto";
+
+@Injectable()
+export class ProfileService {
+    constructor(
+        @InjectRepository(Usuario) private readonly usuarioRepo: Repository<Usuario>,
+        @InjectRepository(Jugador) private readonly jugadorRepo: Repository<Jugador>,
+        @InjectRepository(Club) private readonly clubRepo: Repository<Club>,
+    ) {}
+
+    async getMe(userId: number): Promise<ProfileResponseDto> {
+        const usuario = await this.usuarioRepo.findOne({
+            where: { id: userId },
+            relations: ["jugador", "club"],
+        });
+        if (!usuario) throw new NotFoundException("Usuario no encontrado");
+
+        if (usuario.rol === UserRole.JUGADOR) {
+            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } } );
+            if (!jug) throw new NotFoundException("Jugador no encontrado");
+            return {
+                rol: UserRole.JUGADOR,
+                email: usuario.email,
+                idJugador: jug.id,
+                nombreJugador: jug.nombre,
+                categoria: jug.categoria ?? null,
+                posicion: jug.posicion ?? null,
+                fotoPerfil: jug.fotoPerfil ?? null,
+            };
+        }
+
+        if (usuario.rol === UserRole.CLUB) {
+            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } } );
+            if (!club) throw new NotFoundException("Club no encontrado");
+            return {
+                rol: UserRole.CLUB,
+                email: usuario.email,
+                idClub: club.id,
+                nombreClub: club.nombreClub,
+                direccion: club.direccion,
+                telefono: club.telefonoContacto,
+                precioHora: club.precioHora ?? null,
+                reglasBasicas: club.reglasBasicas ?? null,
+            };
+        }
+
+        return { rol: UserRole.ADMIN, email: usuario.email };
+    }
+
+    async updateMe(userId: number, dto: UpdateProfileDto): Promise<ProfileResponseDto> {
+        const usuario = await this.usuarioRepo.findOne({ where: { id: userId } });
+        if (!usuario) throw new NotFoundException("Usuario no encontrado");
+
+        if (usuario.rol === UserRole.JUGADOR) {
+            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } } );
+            if (!jug) throw new NotFoundException("Jugador no encontrado");
+
+            if (dto.nombre !== undefined) jug.nombre = dto.nombre;
+            if (dto.categoria !== undefined) jug.categoria = dto.categoria;
+            if (dto.posicion !== undefined) jug.posicion = dto.posicion;
+            if (dto.fotoPerfil !== undefined) jug.fotoPerfil = dto.fotoPerfil;
+
+            await this.jugadorRepo.save(jug);
+            return this.getMe(userId);
+        }
+
+        if (usuario.rol === UserRole.CLUB) {
+            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } } );
+            if (!club) throw new NotFoundException("Club no encontrado");
+
+            if (dto.nombre !== undefined) club.nombreClub = dto.nombre;
+            if (dto.direccion !== undefined) club.direccion = dto.direccion;
+            if (dto.telefono !== undefined) club.telefonoContacto = dto.telefono;
+            if (dto.precioHora !== undefined) club.precioHora = dto.precioHora;
+            if (dto.reglasBasicas !== undefined) club.reglasBasicas = dto.reglasBasicas;
+
+            await this.clubRepo.save(club);
+            return this.getMe(userId);
+        }
+
+        return { rol: UserRole.ADMIN, email: usuario.email};
+    }
+}
