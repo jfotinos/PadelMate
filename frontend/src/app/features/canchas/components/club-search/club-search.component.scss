@@ -1,0 +1,68 @@
+/* Contenedor principal para la distribución */
+.club-search-container {
+    padding: 10px 20px;
+    background-color: #1e1e1e;
+    /* Color de fondo de la aplicación */
+}
+
+/* Distribución de los filtros */
+.filters-row {
+    display: flex;
+    gap: 20px;
+}
+
+.filter-input {
+    flex: 1 1 50%;
+    /* Asegura que cada uno tome la mitad del espacio */
+}
+
+/* Estilo para Angular Material (Dark Mode y apariencia del input) */
+.club-search-container ::ng-deep .mat-form-field-wrapper {
+    /* El diseño de la imagen no tiene el borde superior flotante, lo simplificamos a un rectángulo */
+    padding-bottom: 0 !important;
+}
+
+.club-search-container ::ng-deep .mat-form-field-flex {
+    background-color: #333333;
+    /* Fondo oscuro de los inputs */
+    border-radius: 8px;
+    padding-top: 0 !important;
+}
+
+.club-search-container ::ng-deep .mat-form-field-outline {
+    background-color: transparent !important;
+    /* Quita el fondo blanco */
+    border-radius: 8px !important;
+    border: none !important;
+    /* Elimina el borde de outline si no lo quieres */
+}
+
+/* Color del texto y placeholders */
+.club-search-container ::ng-deep .mat-form-field-label,
+.club-search-container ::ng-deep .mat-input-element {
+    color: #f0f0f0 !important;
+    /* Texto claro */
+}
+
+/* Placeholder */
+.club-search-container ::ng-deep .mat-form-field-label {
+    color: #888888 !important;
+    /* Color gris para labels/placeholders */
+}
+
+/* Iconos */
+.club-search-container ::ng-deep .mat-icon {
+    color: #888888 !important;
+    /* Color gris para los iconos */
+}
+
+/* Ajuste de altura para que se vea como en la imagen */
+.club-search-container ::ng-deep .mat-form-field-infix {
+    padding: 12px 0;
+    border-top-width: 0 !important;
+}
+
+/* Ajuste específico para el select, si es necesario */
+.filter-input.city-filter ::ng-deep .mat-select-value {
+    color: #f0f0f0;
+}

@@ -6,19 +6,21 @@ import { LayoutComponent } from './layout/layout/layout';
 import { PlayerProfileComponent } from './features/profile-player/profile-player';
 import { ProfileClubComponent } from './features/profile-club/profile-club';
 import { MisReservasComponent } from './features/jugador/pages/reservas/mis-reservas.component';
+import { CanchasPageComponent } from './features/canchas/components/pages/canchas-page';
 
 export const routes: Routes = [
-    { path: '', redirectTo: '/home', pathMatch: 'full' },
-    { path: 'home', component: Home},
-    { path: 'register', component: RegisterComponent },
-    { path: 'login', component: LoginComponent },
-    {
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: Home },
+  { path: 'register', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  {
     path: '',
-    component: LayoutComponent,
+    // component: LayoutComponent,
     children: [
       { path: 'player/me', component: PlayerProfileComponent },
       { path: 'club/me', component: ProfileClubComponent },
       { path: 'player/mis-reservas', component: MisReservasComponent },
+      { path: 'canchas', component: CanchasPageComponent }
     ],
   },
 ];
