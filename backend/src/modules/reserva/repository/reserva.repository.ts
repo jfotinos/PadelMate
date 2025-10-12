@@ -1,8 +1,8 @@
 // src/modules/reserva/repository/reserva.repository.ts
 import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { Repository } from 'typeorm';
+import { Repository, Between } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Reserva } from '../entities/reserva.entity';
+import { Reserva, EstadoReserva } from '../entities/reserva.entity';
 
 
 @Injectable()
@@ -47,6 +47,34 @@ export class ReservaRepository {
     } catch (error) {
       if (error instanceof NotFoundException) throw error;
       throw new InternalServerErrorException('Error al eliminar la reserva');
+    }
+  }
+
+  async countActiveReservationsByUserAndDay(userId: number, startDate: Date, endDate: Date): Promise<number> {
+    try {
+      return await this.reservaRepo.count({
+        where: {
+          idUsuario: userId,
+          estado: EstadoReserva.ACTIVA,
+          fechaReserva: Between(startDate, endDate),
+        },
+      });
+    } catch (error) {
+      throw new InternalServerErrorException('Error al contar reservas activas');
+    }
+  }
+
+  async findByUserAndDateRange(userId: number, startDate: Date, endDate: Date): Promise<Reserva[]> {
+    try {
+      return await this.reservaRepo.find({
+        where: {
+          idUsuario: userId,
+          fechaReserva: Between(startDate, endDate),
+        },
+        relations: ['turno', 'jugador'],
+      });
+    } catch (error) {
+      throw new InternalServerErrorException('Error al obtener reservas por usuario y rango de fechas');
     }
   }
 }

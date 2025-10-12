@@ -1,0 +1,97 @@
+<div class="main-content">
+  <div class="calendario-container">
+    <h1>Calendario y Reserva de Turnos</h1>
+
+    <!-- Calendario Superior -->
+    <div class="calendario-section">
+      <full-calendar #calendar [options]="calendarOptions"></full-calendar>
+    </div>
+
+    <!-- Panel Canchas Inferior -->
+    <h2>Canchas</h2>
+    <div class="canchas-section">
+      @for (cancha of canchas; track cancha.id) {
+        <div class="canchas-list">
+          <div class="cancha-header" (click)="toggleCourt(cancha.id)">
+            <h3>{{ cancha.name }}</h3>
+            <span class="precio">${{ cancha.price }} / hora</span>
+          </div>
+
+          <!-- Tabla de horarios -->
+          @if (expandedCourts.has(cancha.id)) {
+            <table class="tabla-horarios">
+              <thead>
+                <tr>
+                  <th>Hora</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (slot of cancha.slots; track slot.time) {
+                  <tr
+                    [class.reserved]="slot.reserved"
+                    [class.selected]="isSelected(cancha, slot)"
+                  >
+                    <td class="hora">{{ slot.time }}</td>
+                    <td class="estado">
+                      @if (selectedDate) {
+                        <button
+                          (click)="onSlotClick(cancha, slot)"
+                          class="btn-reservar"
+                          [disabled]="slot.reserved"
+                        >
+                          {{ slot.reserved
+                            ? 'Ocupado'
+                            : isSelected(cancha, slot)
+                              ? 'Seleccionado'
+                              : 'Disponible' }}
+                        </button>
+                      } @else {
+                        <span class="select-date-message">Selecciona una fecha en el calendario</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Resumen de Reserva -->
+    <div class="formulario-reserva">
+      <h3>Resumen de la Reserva</h3>
+      @if (selectedReservations.length > 0) {
+        @for (res of selectedReservations; track res) {
+          <div class="resumen-item">
+            <label>Cancha:</label>
+            <span>{{ res.court.name }}</span>
+          </div>
+          <div class="resumen-item">
+            <label>Fecha:</label>
+            <span>{{ res.date | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="resumen-item">
+            <label>Hora:</label>
+            <span>{{ res.time }}</span>
+          </div>
+          <div class="resumen-item">
+            <label>Precio:</label>
+            <span>${{ res.court.price }}.00</span>
+          </div>
+          <hr>
+        }
+        <div class="resumen-item total">
+          <label>Precio Total:</label>
+          <span>${{ getTotalPrice() }}.00</span>
+        </div>
+        <button (click)="confirmarReserva()" class="btn-confirmar">
+          Confirmar Reservas
+        </button>
+      } @else {
+        <p>Selecciona una fecha y horarios disponibles para ver el resumen.</p>
+      }
+    </div>
+  </div>
+</div>
