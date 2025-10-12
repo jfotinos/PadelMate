@@ -21,7 +21,7 @@ export const routes: Routes = [
       { path: 'player/me', component: PlayerProfileComponent },
       { path: 'club/me', component: ProfileClubComponent },
       { path: 'player/mis-reservas', component: MisReservasComponent },
-      { path: 'canchas', component: CanchasPageComponent }
+      { path: 'canchas', component: CanchasPageComponent },
       { path: 'club/calendario', component: Calendario },
     ],
   },
