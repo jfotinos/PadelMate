@@ -15,44 +15,41 @@ export class CanchasPageComponent {
     allCanchas: Cancha[] = [
         {
             id: 1,
-            nombre: 'Cancha Central',
-            tipo: 'Padel',
-
+            nombre: 'Club Central',
+            tipo: 'Club de Padel',
             direccion: 'Av. Libertador 123, Buenos Aires',
-            imagen: 'https://media.istockphoto.com/id/1473484607/photo/young-people-playing-padel-tennis.jpg?s=2048x2048&w=is&k=20&c=ppAr-LdRDNdjRVgcZolD9m83y_nVC37oiw5ctVLsWVw='
+            imagen: 'https://tse2.mm.bing.net/th/id/OIP.IHTU8bsU1qYPPldx3bwW2wHaHa?pid=Api'
         },
         {
             id: 2,
-            nombre: 'Cancha Norte',
-            tipo: 'Padel',
+            nombre: 'Club Norte',
+            tipo: 'Club de Tenis y Padel',
             direccion: 'Calle Falsa 456, Buenos Aires',
-            imagen: 'https://media.istockphoto.com/id/1473484607/photo/young-people-playing-padel-tennis.jpg?s=2048x2048&w=is&k=20&c=ppAr-LdRDNdjRVgcZolD9m83y_nVC37oiw5ctVLsWVw='
+            imagen: 'https://tse3.mm.bing.net/th/id/OIP.7lJJYVQKkNkejdctuoj31gHaEa?pid=Api'
         },
         {
             id: 3,
-            nombre: 'Cancha Sur',
-            tipo: 'Padel 2',
-
+            nombre: 'Club del Sur',
+            tipo: 'Club Deportivo',
             direccion: 'Boulevard España 789, Buenos Aires',
-            imagen: 'https://media.istockphoto.com/id/1473484607/photo/young-people-playing-padel-tennis.jpg?s=2048x2048&w=is&k=20&c=ppAr-LdRDNdjRVgcZolD9m83y_nVC37oiw5ctVLsWVw='
+            imagen: 'https://tse4.mm.bing.net/th/id/OIP.xlkD2LhgNKOuZ0mtRAR2jwHaFj?pid=Api'
         },
         {
             id: 4,
-            nombre: 'Cancha Este',
-            tipo: 'Padel 3',
-
+            nombre: 'Club Este',
+            tipo: 'Centro Deportivo',
             direccion: 'Av. Córdoba 321, Buenos Aires',
-            imagen: 'https://media.istockphoto.com/id/1473484607/photo/young-people-playing-padel-tennis.jpg?s=2048x2048&w=is&k=20&c=ppAr-LdRDNdjRVgcZolD9m83y_nVC37oiw5ctVLsWVw='
+            imagen: 'https://tse3.mm.bing.net/th/id/OIP.QbmUaDXRa4pd87UH5yIxDQHaDv?pid=Api'
         },
         {
             id: 5,
-            nombre: 'Cancha Oeste',
-            tipo: 'Padel',
-
+            nombre: 'Club Oeste',
+            tipo: 'Club Social y Deportivo',
             direccion: 'Calle San Martín 555, Buenos Aires',
-            imagen: 'https://media.istockphoto.com/id/1473484607/photo/young-people-playing-padel-tennis.jpg?s=2048x2048&w=is&k=20&c=ppAr-LdRDNdjRVgcZolD9m83y_nVC37oiw5ctVLsWVw='
+            imagen: 'https://tse2.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api'
         }
     ];
+
 
 
 
