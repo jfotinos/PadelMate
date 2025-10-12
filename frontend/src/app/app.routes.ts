@@ -7,6 +7,7 @@ import { PlayerProfileComponent } from './features/profile-player/profile-player
 import { ProfileClubComponent } from './features/profile-club/profile-club';
 import { MisReservasComponent } from './features/jugador/pages/reservas/mis-reservas.component';
 import { CanchasPageComponent } from './features/canchas/components/pages/canchas-page';
+import { Calendario } from './features/club/pages/calendario/calendario';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: 'club/me', component: ProfileClubComponent },
       { path: 'player/mis-reservas', component: MisReservasComponent },
       { path: 'canchas', component: CanchasPageComponent }
+      { path: 'club/calendario', component: Calendario },
     ],
   },
 ];

@@ -1,0 +1,323 @@
+.main-content {
+  padding: 20px 20px 20px 260px;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+.calendario-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+h1, h2 {
+  margin-bottom: 1.5rem;
+}
+
+/* Estilos para el calendario */
+.calendario-section {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- NUEVO ESTILO TABLA DE HORARIOS ---- */
+.tabla-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tabla-horarios th,
+.tabla-horarios td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: var(--text);
+}
+
+.tabla-horarios tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tabla-horarios thead {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tabla-horarios tr:hover:not(.reserved) {
+  background: rgba(139, 224, 0, 0.05);
+}
+
+.tabla-horarios tr.reserved {
+  background: rgba(255, 0, 0, 0.08);
+}
+
+.tabla-horarios tr.selected {
+  background: rgba(139, 224, 0, 0.15);
+  border-left: 3px solid var(--green);
+}
+
+.tabla-horarios .hora {
+  width: 60%;
+  font-weight: 500;
+}
+
+.tabla-horarios .estado {
+  text-align: right;
+}
+
+.tabla-horarios .btn-reservar {
+  background: none;
+  color: var(--green);
+  border: none;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.tabla-horarios .btn-reservar:hover:not(:disabled) {
+  color: #5e8d00;
+  transform: translateY(-1px);
+}
+
+.tabla-horarios .btn-reservar:disabled {
+  color: red;
+  cursor: not-allowed;
+}
+
+/* Sección de canchas */
+.canchas-section {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.canchas-list {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cancha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  cursor: pointer;
+}
+
+.cancha-header h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.cancha-header .precio {
+  background: var(--green);
+  color: #000;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.select-date-message {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.25rem 0;
+}
+
+/* Estilos para el calendario (FullCalendar) */
+:host ::ng-deep .fc-scrollgrid-section,
+:host ::ng-deep th,
+:host ::ng-deep .fc-scroller-harness {
+  background: transparent !important;
+}
+
+:host ::ng-deep .fc-toolbar {
+  background: transparent !important;
+  border: none !important;
+}
+
+:host ::ng-deep .fc {
+  border: none !important;
+}
+
+:host ::ng-deep .fc .fc-daygrid table,
+:host ::ng-deep .fc .fc-daygrid td,
+:host ::ng-deep .fc .fc-daygrid th,
+:host ::ng-deep .fc .fc-col-header-cell,
+:host ::ng-deep .fc .fc-scrollgrid {
+  border: none !important;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day {
+  border: none !important;
+  cursor: pointer;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day.fc-day-today {
+  background-color: transparent;
+}
+
+:host ::ng-deep .fc-highlight {
+  background-color: transparent !important;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-number {
+  color: var(--text);
+  font-weight: 500;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell-cushion {
+  color: var(--text);
+  text-decoration: none;
+}
+
+:host ::ng-deep .fc .fc-button {
+  background: var(--bg);
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+:host ::ng-deep .fc .fc-button:hover {
+  background: var(--muted);
+}
+
+:host ::ng-deep .fc .fc-button.fc-button-active {
+  background: var(--green);
+  color: #000;
+  border-color: var(--green);
+}
+
+/* Estilos para el resumen de reserva */
+.formulario-reserva {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.formulario-reserva h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-size: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.formulario-reserva p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.resumen-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resumen-item label {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.resumen-item span {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.resumen-item.total {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.resumen-item.total label,
+.resumen-item.total span {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.resumen-item.total span {
+  color: var(--green);
+}
+
+.btn-confirmar {
+  width: 20%;
+  background: var(--green);
+  color: #000;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 1.5rem 0 0 auto;
+  display: block;
+  transition: all 0.2s ease;
+}
+
+.btn-confirmar:hover {
+  background: #7ab800;
+  transform: translateY(-1px);
+}
+
+.btn-confirmar:disabled {
+  background: var(--muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Estilos para el día seleccionado en el calendario */
+:host ::ng-deep .fc-daygrid-day.selected-day {
+  background-color: transparent !important;
+  border: 2px solid var(--green) !important;
+  border-radius: 4px !important;
+}
+
+:host ::ng-deep .fc-daygrid-day.selected-day .fc-daygrid-day-number {
+  color: var(--green) !important;
+}
+
+/* Ajustes de responsividad */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 20px 15px 20px 15px;
+  }
+
+  .tabla-horarios th, .tabla-horarios td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .cancha-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .cancha-header .precio {
+    margin-top: 0.25rem;
+  }
+
+  .btn-confirmar {
+    width: 100%;
+  }
+}
