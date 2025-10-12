@@ -1,16 +1,17 @@
 <ng-container *ngIf="shouldShowLayout(); else noLayout">
   <div class="app-layout-wrapper">
-    
+    <app-header (logout)="onLogout()"></app-header>
     <div class="content-wrapper">
       <app-sidebar [rol]="user?.rol"></app-sidebar>
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>
     </div>
-    
     <app-footer></app-footer>
   </div>
 </ng-container>
+
+
 
 <ng-template #noLayout>
   <router-outlet></router-outlet>
