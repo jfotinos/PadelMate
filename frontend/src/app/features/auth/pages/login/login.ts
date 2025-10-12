@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { LoginService } from '../../services/login.service';
+import { NotificationService } from '../../../../core/services/notification.service'; 
 
 @Component({
     standalone: true,
@@ -16,7 +17,7 @@ export class LoginComponent {
     loading = false;
     error: string | null = null;
 
-    constructor(private fb: FormBuilder, private auth: LoginService, private router: Router) {
+    constructor(private fb: FormBuilder, private auth: LoginService, private router: Router, private notif: NotificationService) { // <-- inyectado
         this.loginForm = this.fb.group({
             email: ['', [Validators.required, Validators.email]],
             password: ['', [Validators.required]]
@@ -32,9 +33,13 @@ export class LoginComponent {
         this.error = null;
 
         this.auth.login(this.loginForm.value).subscribe({
-            next: () => this.router.navigate(['/home']),
+            next: (res) => {
+                this.notif.success('Bienvenido de nuevo', res?.message || 'Login exitoso');
+                this.router.navigate(['/home']);
+            },
             error: (err) => {
                 this.error = err?.error?.message || 'Credenciales inválidas';
+                this.notif.error(this.error ?? 'Credenciales inválidas', 'Login fallido');
                 this.loading = false;
             },
             complete: () => (this.loading = false)

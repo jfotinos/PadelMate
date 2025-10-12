@@ -5,6 +5,7 @@ import { Club } from '../../shared/models/club.models';
 import { ClubService } from '../../core/services/club.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faUserCircle, faPencilAlt, faBuilding, faStar } from '@fortawesome/free-solid-svg-icons'; 
+import { NotificationService } from '../../core/services/notification.service';
 
 @Component({
   selector: 'app-perfil-club',
@@ -30,7 +31,7 @@ export class ProfileClubComponent implements OnInit {
   faBuilding = faBuilding;
   faStar = faStar;
 
-  constructor(private clubService: ClubService) {}
+  constructor(private clubService: ClubService, private notif: NotificationService) {}
 
   ngOnInit(): void {
     this.clubService.getClubPerfil().subscribe({
@@ -46,12 +47,12 @@ export class ProfileClubComponent implements OnInit {
   onSubmit(): void {
     this.clubService.updateClubProfile(this.clubData).subscribe({
       next: () => {
-        alert('Perfil de club actualizado con éxito.');
+        this.notif.success('Perfil de club actualizado con éxito.', 'Perfil Club'); 
       },
       error: (err) => {
         console.error('Error al actualizar el perfil del club:', err);
-        alert('Hubo un error al guardar los cambios.');
-      }
+        this.notif.error('Hubo un error al guardar los cambios.', 'Perfil Club'); 
+      } // Checkear mensajes de error
     });
   }
 }

@@ -5,7 +5,8 @@ import { Jugador } from '../../shared/models/jugador.model';
 import { JugadorService } from '../../core/services/jugador.service';
 import { CalificacionEstrellas  } from '../calificacion-estrellas/calificacion-estrellas';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faUserCircle, faPencilAlt, faBuilding, faStar } from '@fortawesome/free-solid-svg-icons'; 
+import { faUserCircle, faPencilAlt, faBuilding, faStar } from '@fortawesome/free-solid-svg-icons';
+import { NotificationService } from '../../core/services/notification.service';
 
 @Component({
   selector: 'app-perfil-jugador',
@@ -34,7 +35,7 @@ export class PlayerProfileComponent implements OnInit {
   posiciones: string[] = ['Drive', 'Revés', 'Ambos']; 
   maxPuntuacion: number = 5; 
 
-  constructor(private jugadorService: JugadorService) {}
+constructor(private jugadorService: JugadorService, private notif: NotificationService) {}
 
   ngOnInit(): void {
     this.jugadorService.getPerfilJugador().subscribe({
@@ -54,12 +55,12 @@ export class PlayerProfileComponent implements OnInit {
   onSubmit(): void {
     this.jugadorService.updatePlayerProfile(this.jugadorPerfil).subscribe({
       next: () => {
-        alert('Perfil de jugador actualizado con éxito.');
+        this.notif.success('Perfil de jugador actualizado con éxito.', 'Perfil Jugador');
       },
       error: (err) => {
         console.error('Error al actualizar el perfil del jugador:', err);
-        alert('Hubo un error al guardar los cambios.');
-      }
+        this.notif.error('Hubo un error al guardar los cambios.', 'Perfil Jugador');
+      } // Checkear mensajes de error
     });
   }
 }

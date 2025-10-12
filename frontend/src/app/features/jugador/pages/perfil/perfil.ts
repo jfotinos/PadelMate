@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { NotificationService } from '../../../../core/services/notification.service';
 
 @Component({
   selector: 'app-perfil-jugador',
@@ -16,7 +17,7 @@ export class PerfilJugadorComponent implements OnInit {
 
   perfilForm!: FormGroup; 
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder, private notif: NotificationService) { }
 
   ngOnInit(): void {
     this.perfilForm = this.fb.group({
@@ -29,9 +30,9 @@ export class PerfilJugadorComponent implements OnInit {
   guardarPerfil(): void {
     if (this.perfilForm.valid) {
       console.log('Datos a guardar:', this.perfilForm.value);
-      alert('Perfil guardado exitosamente!');
+      this.notif.success('Perfil actualizado exitosamente!', 'Guardado'); 
     } else {
-      alert('Por favor, revisa los campos del formulario.');
+      this.notif.error('Por favor, revisa todos los campos.', 'Error al guardar'); 
     }
   }
 
