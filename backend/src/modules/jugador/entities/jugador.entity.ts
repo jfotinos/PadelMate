@@ -8,7 +8,7 @@ import {
   Unique,
 } from 'typeorm';
 import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
-import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
+import { DetalleTurno } from 'src/modules/reserva/entities/reserva.entity';
 
 @Entity({ name: 'Jugador' })
 @Unique('uq_jugador_usuario', ['idUsuario'])
@@ -35,6 +35,6 @@ export class Jugador {
   @Column({ type: 'varchar', length: 255, name: 'foto_perfil', nullable: true })
   fotoPerfil?: string;
 
-  @OneToMany(() => Reserva, (reserva) => reserva.jugador)
-  reservas: Reserva[];
+  @OneToMany(() => DetalleTurno, (detalle) => detalle.jugador)
+  detalles: DetalleTurno[];
 }

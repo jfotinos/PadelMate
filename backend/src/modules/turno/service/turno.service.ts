@@ -3,16 +3,12 @@ import { TurnoRepository } from '../repository/turno.repository';
 import { CreateTurnoDto } from '../dto/turno.dto';
 import { Turno, TipoTurno } from '../entity/turno.entity';
 import { CanchaService } from 'src/modules/cancha/service/cancha.service';
-import { ReservaService } from 'src/modules/reserva/service/reserva.service';
-import { CreateReservaDto } from 'src/modules/reserva/dto/reserva.dto';
-import { EstadoReserva } from 'src/modules/reserva/entities/reserva.entity';
-
 
 @Injectable()
 export class TurnoService {
-    constructor(private readonly turnoRepository: TurnoRepository,
-        private readonly canchaService: CanchaService,
-        private readonly reservaService: ReservaService
+    constructor(
+        private readonly turnoRepository: TurnoRepository,
+        private readonly canchaService: CanchaService
     ) { }
 
     /**
@@ -55,7 +51,10 @@ export class TurnoService {
         return this.turnoRepository.findByTipo(tipo);
     }
 
-    async createTurno(idUsuario: number, dto: CreateTurnoDto): Promise<any> {
+    /**
+     * Crear un nuevo turno
+     */
+    async createTurno(idUsuario: number, dto: CreateTurnoDto): Promise<Turno> {
         const { idCancha, fecha, horaInicio } = dto;
 
         const cancha = await this.canchaService.getById(idCancha);
@@ -63,8 +62,7 @@ export class TurnoService {
             throw new BadRequestException(`La cancha con ID ${idCancha} no existe`);
         }
 
-
-        //Verificar si ya existe un turno con la misma combinación (cancha, fecha y horaInicio)
+        // Verificar si ya existe un turno con la misma combinación (cancha, fecha y horaInicio)
         const turnosExistentes = await this.turnoRepository.findByCanchaAndFecha(idCancha, fecha);
         const duplicado = turnosExistentes.find((t) => t.horaInicio === horaInicio);
         if (duplicado) {
@@ -73,25 +71,16 @@ export class TurnoService {
             );
         }
 
-        // Crear el nuevo turno con valores por defecto si no se envían
+        // Crear el nuevo turno
         const turno = await this.turnoRepository.create({
             idCancha: dto.idCancha,
             fecha: dto.fecha,
             horaInicio: dto.horaInicio,
             horaFin: dto.horaFin,
-            tipo: dto.tipo,
-            slotsTotal: dto.slotsTotal,
+            tipo: dto.tipo || TipoTurno.CERRADO,
+            slotsTotal: dto.slotsTotal || 4,
             idUsuario: idUsuario
         });
-
-        const reserva: CreateReservaDto = {
-            idTurno: turno.id,
-            idUsuario: idUsuario,
-            slot: 1,
-            estado: EstadoReserva.ACTIVA,
-        };
-
-        await this.reservaService.createReserva(reserva);
 
         return turno;
     }

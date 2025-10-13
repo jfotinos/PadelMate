@@ -1,21 +1,21 @@
 // src/modules/reserva/reserva.module.ts
 import { Module, forwardRef } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Reserva } from './entities/reserva.entity';
-import { ReservaService } from './service/reserva.service';
-import { ReservaRepository } from './repository/reserva.repository';
-import { ReservaController } from './controller/reserva.controller';
+import { DetalleTurno } from './entities/reserva.entity';
+import { DetalleTurnoService } from './service/detalle-turno.service';
+import { DetalleTurnoRepository } from './repository/detalle-turno.repository';
+import { DetalleTurnoController } from './controller/detalle-turno.controller';
 import { TurnoModule } from '../turno/turno.module';
 import { JugadorModule } from '../jugador/jugador.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Reserva]),
-    forwardRef(() => TurnoModule), // evita circular dependency
+    TypeOrmModule.forFeature([DetalleTurno]),
+    forwardRef(() => TurnoModule),
     JugadorModule,
   ],
-  providers: [ReservaService, ReservaRepository],
-  controllers: [ReservaController],
-  exports: [ReservaService], // <-- solo exporta el servicio
+  providers: [DetalleTurnoService, DetalleTurnoRepository],
+  controllers: [DetalleTurnoController],
+  exports: [DetalleTurnoService],
 })
 export class ReservaModule { }

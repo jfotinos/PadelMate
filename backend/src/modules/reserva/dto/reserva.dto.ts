@@ -1,42 +1,51 @@
 // src/modules/reserva/dto/reserva.dto.ts
 import { IsNotEmpty, IsNumber, IsOptional, IsEnum } from 'class-validator';
-import { EstadoReserva } from '../entities/reserva.entity';
+import { EstadoDetalle } from '../entities/reserva.entity';
 
-export class CreateReservaDto {
+export class CreateDetalleTurnoDto {
     @IsNotEmpty()
     @IsNumber()
     idTurno: number;
 
-    @IsOptional()
+    @IsNotEmpty()
     @IsNumber()
-    idUsuario: number;
+    idJugador: number;
 
     @IsOptional()
-    @IsNumber()
-    slot?: number;
-
-    @IsOptional()
-    @IsEnum(EstadoReserva)
-    estado?: EstadoReserva;
-
+    @IsEnum(EstadoDetalle)
+    estado?: EstadoDetalle;
 }
 
-export class ResponseReservaDto {
+export class UpdateEstadoDetalleDto {
+    @IsNotEmpty()
+    @IsEnum(EstadoDetalle)
+    estado: EstadoDetalle;
+}
+
+export class ResponseDetalleTurnoDto {
     id: number;
     idTurno: number;
-    idUsuario: number;
-    slot?: number;
-    fechaReserva: Date;
-    estado: EstadoReserva;
+    idJugador: number;
+    fechaSolicitud: Date;
+    estado: EstadoDetalle;
+    jugador?: {
+        id: number;
+        nombre: string;
+        categoria?: string;
+    };
 
-    static fromEntity(reserva: any): ResponseReservaDto {
+    static fromEntity(detalle: any): ResponseDetalleTurnoDto {
         return {
-            id: reserva.id,
-            idTurno: reserva.idTurno,
-            idUsuario: reserva.idUsuario,
-            slot: reserva.slot,
-            fechaReserva: reserva.fechaReserva,
-            estado: reserva.estado,
+            id: detalle.id,
+            idTurno: detalle.idTurno,
+            idJugador: detalle.idJugador,
+            fechaSolicitud: detalle.fechaSolicitud,
+            estado: detalle.estado,
+            jugador: detalle.jugador ? {
+                id: detalle.jugador.id,
+                nombre: detalle.jugador.nombre,
+                categoria: detalle.jugador.categoria,
+            } : undefined,
         };
     }
 }
