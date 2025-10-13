@@ -1,86 +1,60 @@
-<div class="layout" [class.is-loading]="cargando()">
+<div class="layout">
+    <main class="main">
+        <section class="hero card">
+            <div class="hero-title">
+                <h1>{{ clubNombre }}</h1>
+                <p class="muted">Resumen del día</p>
+            </div>
 
-  @if (cargando()) {
-    <div class="skeleton-page">
-      <div class="skeleton header"></div>
-      <div class="skeleton kpi"></div>
-      <div class="skeleton kpi"></div>
-      <div class="skeleton list"></div>
-      <div class="skeleton side"></div>
-    </div>
-  } @else if (error()) {
-    <div class="error">
-      <p>{{ error() }}</p>
-      <button class="btn" (click)="load()">Reintentar</button>
-    </div>
-  } @else {
-    <header class="top">
-      <h1>¡Hola, {{ nombreClub() }}!</h1>
-      <p class="sub">Resumen del día</p>
-    </header>
-
-    <section class="kpis">
-      <article class="kpi">
-        <p class="label">Reservas de Hoy</p>
-        <p class="value">{{ reservasHoy() }}</p>
-      </article>
-
-      <article class="kpi">
-        <p class="label">Canchas Disponibles</p>
-        <p class="value">{{ canchasDisponibles() }}</p>
-      </article>
-    </section>
-
-    <section class="content">
-      <div class="left">
-        <div class="list-header">
-          <h2>Próximas Reservas</h2>
-          <button class="link" (click)="verTodas()">Ver Todas las Reservas</button>
-        </div>
-
-        @if (proximaReserva().length === 0) {
-          <div class="empty">
-            <p>No hay reservas próximas.</p>
-            <button class="btn" (click)="nuevoTurno()">Cargar Turno</button>
-          </div>
-        } @else {
-          <ul class="res-list">
-            @for (r of proximaReserva(); track r.id) {
-              <li class="res-item" (click)="irReservas(r.id)">
-                <div class="info">
-                  <div class="hora">{{ r.hora }}</div>
-                  <div class="who">{{ r.jugador }}</div>
-                  <div class="cancha">{{ r.cancha }}</div>
+            <div class="hero-stats">
+                <div class="stat card elev">
+                    <span class="stat-label">Reservas de Hoy</span>
+                    <span class="stat-value">{{ reservasHoy }}</span>
                 </div>
-                <div class="go">➜</div>
-              </li>
-            }
-          </ul>
-        }
-      </div>
 
-      <aside class="right">
-        <h3>Acciones Rápidas</h3>
+                <div class="stat card elev">
+                    <span class="stat-label">Canchas Disponibles</span>
+                    <span class="stat-value">{{ canchasDisponibles }}</span>
+                </div>
+            </div>
+        </section>
 
-        <button class="cta" (click)="nuevoTurno()">
-          <span class="ic">＋</span>
-          <div>
-            <div class="t">Cargar Nuevo Turno</div>
-            <div class="d">Manualmente</div>
-          </div>
-        </button>
+        <section class="grid">
+            <div class="panel card">
+                <div class="panel-head">
+                    <h2>Próximas Reservas</h2>
+                    <button class="link" (click)="verTodas()">Ver Todas las Reservas</button>
+                </div>
 
-        <button class="cta ghost" (click)="cargaMasiva()">
-          <span class="ic">🗓️</span>
-          <div>
-            <div class="t">Carga de Turnos Masiva</div>
-          </div>
-        </button>
-      </aside>
-    </section>
+                <div class="list">
+                    <button class="list-item" *ngFor="let r of proximasReservas">
+                        <div class="li-left">
+                            <div class="li-title">{{ r.hora }} - {{ r.nombre }}</div>
+                            <div class="li-sub"> {{ r.cancha }} </div>
+                        </div>
+                        <div class="li-right">
+                            <span class="arrow">➜</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
 
-    <footer class="foot">
-      <small>PadelMate. Desarrollado por xAcademy - grupo 3</small>
-    </footer>
-  }
+            <aside class="quick card">
+                <h3>Acciones Rápidas</h3>
+
+                <button class="btn-primary" (click)="cargarTurnoManual()">
+                    <span class="plus">＋</span>
+                    <span class="btn-text">
+                        Cargar Nuevo Turno <br />
+                        Manualmente
+                    </span>
+                </button>
+
+                <button class="btn-secondary" (click)="cargaMasiva()">
+                    <span class="cal">🗓️</span>
+                    <span class="btn-text">Carga de Turnos Masiva</span>
+                </button>
+            </aside>
+        </section>
+    </main>
 </div>

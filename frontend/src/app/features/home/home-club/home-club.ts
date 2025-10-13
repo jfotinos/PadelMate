@@ -1,59 +1,33 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
-type NextReserva = {
-  id: number;
-  fecha: string;
-  hora: string;
-  jugador: string;
-  cancha: string;
-};
-
-type ClubDashboard = {
-  nombreClub: string;
-  reservasHoy: number;
-  canchasDisponibles: number;
-  proximaReserva: NextReserva[];
-};
+type Reserva = { hora: string; nombre: string; cancha: string };
 
 @Component({
   selector: 'app-home-club',
   standalone: true,
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './home-club.html',
-  styleUrl: './home-club.scss'
+  styleUrls: ['./home-club.scss']
 })
 export class HomeClub {
-  private http = inject(HttpClient);
-  private router = inject(Router);
+  clubNombre = 'PadelPoint';
+  reservasHoy = 12;
+  canchasDisponibles = 4;
 
-  cargando = signal(true);
-  error = signal<string | null>(null);
-  data = signal<ClubDashboard | null>(null);
+  // Datos simulados de próximas reservas. Reemplazar con datos reales desde un service
+  proximasReservas: Reserva[] = [
+    { hora: '10:00', nombre: 'Juan Pérez',  cancha: 'Cancha 1' },
+    { hora: '11:00', nombre: 'María García', cancha: 'Cancha 2' },
+    { hora: '12:00', nombre: 'Carlos Rodríguez', cancha: 'Cancha 1' },
+  ];
 
-  nombreClub = computed(() => this.data()?.nombreClub ?? 'Club');
-  reservasHoy = computed(() => this.data()?.reservasHoy ?? 0);
-  canchasDisponibles = computed(() => this.data()?.canchasDisponibles ?? 0);
-  proximaReserva = computed(() => this.data()?.proximaReserva ?? []);
 
-  constructor () {
-    this.load();
-  }
-
-  load () {
-    this.cargando.set(true);
-    this.error.set(null);
-
-    this.http.get<ClubDashboard>('http://localhost:3000/club/dashboard').subscribe({
-      next: (res) => this.data.set(res),
-      error: (err) => this.error.set(err.message || 'Error al cargar los datos'),
-      complete: () => this.cargando.set(false)
-    });
-  }
-
-  verTodas() { this.router.navigate(['/club/reservas']); }
-  nuevoTurno() { this.router.navigate(['/club/reservas/nuevo']); }
-  cargaMasiva() { this.router.navigate(['/club/canchas/carga-masiva']); }
-  irReservas(id: number) { this.router.navigate(['/club/reservas', id]) };
+  goInicio() {}
+  goReservas() {}
+  goPerfil() {}
+  verTodas() {}
+  cargarTurnoManual() {}
+  cargaMasiva() {}
+  cerrarSesion() {}
 }
