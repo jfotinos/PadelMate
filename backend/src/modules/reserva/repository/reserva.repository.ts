@@ -54,7 +54,7 @@ export class ReservaRepository {
     try {
       return await this.reservaRepo.count({
         where: {
-          idUsuario: userId,
+          jugador: { usuario: {id: userId } },
           estado: EstadoReserva.ACTIVA,
           fechaReserva: Between(startDate, endDate),
         },
@@ -68,7 +68,7 @@ export class ReservaRepository {
     try {
       return await this.reservaRepo.find({
         where: {
-          idUsuario: userId,
+          jugador: { usuario: {id: userId } },
           fechaReserva: Between(startDate, endDate),
         },
         relations: ['turno', 'jugador'],
