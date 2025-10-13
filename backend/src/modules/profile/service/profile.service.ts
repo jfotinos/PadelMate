@@ -13,7 +13,7 @@ export class ProfileService {
         @InjectRepository(Usuario) private readonly usuarioRepo: Repository<Usuario>,
         @InjectRepository(Jugador) private readonly jugadorRepo: Repository<Jugador>,
         @InjectRepository(Club) private readonly clubRepo: Repository<Club>,
-    ) {}
+    ) { }
 
     async getMe(userId: number): Promise<ProfileResponseDto> {
         const usuario = await this.usuarioRepo.findOne({
@@ -23,7 +23,7 @@ export class ProfileService {
         if (!usuario) throw new NotFoundException("Usuario no encontrado");
 
         if (usuario.rol === UserRole.JUGADOR) {
-            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } } );
+            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } });
             if (!jug) throw new NotFoundException("Jugador no encontrado");
             return {
                 rol: UserRole.JUGADOR,
@@ -37,7 +37,7 @@ export class ProfileService {
         }
 
         if (usuario.rol === UserRole.CLUB) {
-            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } } );
+            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } });
             if (!club) throw new NotFoundException("Club no encontrado");
             return {
                 rol: UserRole.CLUB,
@@ -46,7 +46,6 @@ export class ProfileService {
                 nombreClub: club.nombreClub,
                 direccion: club.direccion,
                 telefono: club.telefonoContacto,
-                precioHora: club.precioHora ?? null,
                 reglasBasicas: club.reglasBasicas ?? null,
             };
         }
@@ -59,7 +58,7 @@ export class ProfileService {
         if (!usuario) throw new NotFoundException("Usuario no encontrado");
 
         if (usuario.rol === UserRole.JUGADOR) {
-            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } } );
+            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } });
             if (!jug) throw new NotFoundException("Jugador no encontrado");
 
             if (dto.nombre !== undefined) jug.nombre = dto.nombre;
@@ -72,19 +71,18 @@ export class ProfileService {
         }
 
         if (usuario.rol === UserRole.CLUB) {
-            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } } );
+            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } });
             if (!club) throw new NotFoundException("Club no encontrado");
 
             if (dto.nombre !== undefined) club.nombreClub = dto.nombre;
             if (dto.direccion !== undefined) club.direccion = dto.direccion;
             if (dto.telefono !== undefined) club.telefonoContacto = dto.telefono;
-            if (dto.precioHora !== undefined) club.precioHora = dto.precioHora;
             if (dto.reglasBasicas !== undefined) club.reglasBasicas = dto.reglasBasicas;
 
             await this.clubRepo.save(club);
             return this.getMe(userId);
         }
 
-        return { rol: UserRole.ADMIN, email: usuario.email};
+        return { rol: UserRole.ADMIN, email: usuario.email };
     }
 }

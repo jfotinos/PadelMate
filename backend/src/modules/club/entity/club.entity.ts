@@ -33,8 +33,12 @@ export class Club {
   @Column({ type: 'varchar', length: 50, name: 'telefono_contacto', nullable: true })
   telefonoContacto?: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, name: 'precio_hora', nullable: true })
-  precioHora?: number;
+  @Column({ type: 'varchar', length: 100, name: 'imagen', default: 'https://tse2.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api', nullable: true })
+  imgen?: string;
+
+  @Column({ type: 'varchar', length: 255, name: 'ciudad', nullable: false })
+  ciudad: string;
+
 
   @Column({ type: 'text', name: 'reglas_basicas', nullable: true })
   reglasBasicas?: string;

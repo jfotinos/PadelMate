@@ -37,7 +37,6 @@ export class ResponseClubDto {
             nombreClub: club.nombreClub,
             direccion: club.direccion,
             telefonoContacto: club.telefonoContacto,
-            precioHora: club.precioHora,
             reglasBasicas: club.reglasBasicas,
         };
     }
