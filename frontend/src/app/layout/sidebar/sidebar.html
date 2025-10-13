@@ -5,17 +5,19 @@
   </div>
   
   <ul class="nav-list">
-    <li class="nav-item" *ngFor="let link of getLinks()">
-      <a 
-        [routerLink]="link.path" 
-        routerLinkActive="active-link"
-        
-        [routerLinkActiveOptions]="{ exact: link.path === '/home' }"
-      >
-        <fa-icon [icon]="link.icon"></fa-icon>
-        {{ link.label }}
-      </a>
-    </li>
+    @for (link of getLinks(); track link.path) {
+      <li class="nav-item">
+        <a 
+          [routerLink]="link.path" 
+          routerLinkActive="active-link"
+          
+          [routerLinkActiveOptions]="{ exact: link.path === '/home' }"
+        >
+          <fa-icon [icon]="link.icon"></fa-icon>
+          {{ link.label }}
+        </a>
+      </li>
+    }
   </ul>
 
   <div class="user-info bottom">

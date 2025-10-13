@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { LoginService } from '../../services/login.service';
 import { NotificationService } from '../../../../core/services/notification.service'; 
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
     standalone: true,
@@ -17,7 +18,14 @@ export class LoginComponent {
     loading = false;
     error: string | null = null;
 
-    constructor(private fb: FormBuilder, private auth: LoginService, private router: Router, private notif: NotificationService) { // <-- inyectado
+    constructor(
+        private fb: FormBuilder,
+        private loginService: LoginService, 
+        private router: Router,
+        private route: ActivatedRoute,
+        private notif: NotificationService,
+        private authService: AuthService, 
+    ) { 
         this.loginForm = this.fb.group({
             email: ['', [Validators.required, Validators.email]],
             password: ['', [Validators.required]]
@@ -32,10 +40,14 @@ export class LoginComponent {
         this.loading = true;
         this.error = null;
 
-        this.auth.login(this.loginForm.value).subscribe({
+        this.loginService.login(this.loginForm.value).subscribe({
             next: (res) => {
+                this.authService.markAuthenticated();
                 this.notif.success('Bienvenido de nuevo', res?.message || 'Login exitoso');
-                this.router.navigate(['/home']);
+
+                const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/player/me';
+                this.router.navigateByUrl(returnUrl);
+                this.loading = false;
             },
             error: (err) => {
                 this.error = err?.error?.message || 'Credenciales inválidas';

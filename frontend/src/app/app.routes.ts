@@ -7,8 +7,8 @@ import { PlayerProfileComponent } from './features/profile-player/profile-player
 import { ProfileClubComponent } from './features/profile-club/profile-club';
 import { MisReservasComponent } from './features/jugador/pages/reservas/mis-reservas.component';
 import { CanchasPageComponent } from './features/canchas/components/pages/canchas-page';
+import { AuthGuard } from './core/guards/AuthGuard';
 import { Calendario } from './features/club/pages/calendario/calendario';
-import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -18,7 +18,7 @@ export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    canActivate: [authGuard],
+    canActivateChild: [AuthGuard],
     children: [
       { path: 'player/me', component: PlayerProfileComponent },
       { path: 'club/me', component: ProfileClubComponent },
@@ -28,4 +28,3 @@ export const routes: Routes = [
     ],
   },
 ];
-
