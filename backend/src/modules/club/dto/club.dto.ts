@@ -30,6 +30,8 @@ export class ResponseClubDto {
     telefonoContacto?: string;
     precioHora?: number;
     reglasBasicas?: string;
+    imagen?: string;
+    ciudad?: string;
 
     static fromEntity(club: Club): ResponseClubDto {
         return {
@@ -38,6 +40,9 @@ export class ResponseClubDto {
             direccion: club.direccion,
             telefonoContacto: club.telefonoContacto,
             reglasBasicas: club.reglasBasicas,
+            imagen: club.imagen,
+            ciudad: club.ciudad,
+
         };
     }
 }

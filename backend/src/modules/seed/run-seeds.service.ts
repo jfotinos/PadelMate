@@ -3,6 +3,7 @@ import { DataSource } from 'typeorm';
 import { UsuarioSeed } from './usuario/usuario.seed';
 import { ClubSeed } from './club/club.seed';
 import { CanchaSeed } from './cancha/cancha.seed';
+import { CiudadSeed } from './ciudad/ciudad.seed';
 
 
 @Injectable()
@@ -16,6 +17,7 @@ export class RunSeedsService {
         await UsuarioSeed.run(this.dataSource);
         await ClubSeed.run(this.dataSource);
         await CanchaSeed.run(this.dataSource);
+        await CiudadSeed.run(this.dataSource);
         this.logger.log('🎉 Seeds completados');
     }
 }

@@ -16,6 +16,7 @@ import { ReservaModule } from './modules/reserva/reserva.module';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './modules/login/auth.module';
 import { SeedModule } from './modules/seed/seed.module';
+import { CiudadModule } from './modules/ciudad/ciudad.module';
 
 @Module({
   imports: [
@@ -34,7 +35,8 @@ import { SeedModule } from './modules/seed/seed.module';
     TurnoModule,
     ReservaModule,
     AuthModule,
-    SeedModule
+    SeedModule,
+    CiudadModule
   ],
   controllers: [AppController],
   providers: [],

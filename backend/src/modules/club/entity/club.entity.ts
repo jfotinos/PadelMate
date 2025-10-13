@@ -34,7 +34,7 @@ export class Club {
   telefonoContacto?: string;
 
   @Column({ type: 'varchar', length: 100, name: 'imagen', default: 'https://tse2.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api', nullable: true })
-  imgen?: string;
+  imagen?: string;
 
   @Column({ type: 'varchar', length: 255, name: 'ciudad', nullable: false })
   ciudad: string;
