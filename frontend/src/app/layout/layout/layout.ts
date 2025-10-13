@@ -5,7 +5,7 @@ import { SidebarComponent } from '../sidebar/sidebar';
 import { FooterComponent } from '../footer/footer';
 import { NotificationService } from '../../core/services/notification.service';
 import { AuthService } from '../../core/services/auth.service';
-import { HeaderComponent } from '../header/header';
+
 
 @Component({
   selector: 'app-layout',
@@ -13,12 +13,11 @@ import { HeaderComponent } from '../header/header';
   imports: [
     CommonModule,
     RouterOutlet,
-    HeaderComponent,
     SidebarComponent,
     FooterComponent
   ],
   templateUrl: './layout.html',
-  styleUrl: './layout.scss'
+  styleUrls: ['./layout.scss']
 })
 export class LayoutComponent {
   @Input() user: any;

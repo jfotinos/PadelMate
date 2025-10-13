@@ -2,7 +2,10 @@ import { Component, Input  } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawesome/free-solid-svg-icons'; 
+import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import { AuthService } from '../../core/services/auth.service';
+import { NotificationService } from '../../core/services/notification.service';
+import { Router } from '@angular/router';
 
 interface SidebarLink {
   path: string;
@@ -29,6 +32,12 @@ export class SidebarComponent {
   faUser = faUser;
   faSignOutAlt = faSignOutAlt;
   
+  constructor(
+    private auth: AuthService,
+    private notif: NotificationService,
+    private router: Router
+  ) {}
+
   getLinks() {
     if (this.rol === 'club') {
       return [
@@ -47,7 +56,18 @@ export class SidebarComponent {
   }
 
   logout() {
-    // Aquí se puede agregar la lógica para cerrar sesión
-    console.log('Cerrar sesión');
+    const ok = confirm('¿Querés cerrar sesión?');
+    if (!ok) return;
+
+    this.auth.logout().subscribe({
+      next: () => {
+        this.notif.success('Sesión cerrada', 'Hasta luego');
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.notif.error('No se pudo cerrar sesión en el servidor');
+        this.router.navigate(['/login']);
+      }
+    });
   }
 }

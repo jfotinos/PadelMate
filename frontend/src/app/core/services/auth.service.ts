@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, of, map, catchError, tap } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { map, catchError, tap, switchMap } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { UserRole } from '../../shared/models/role.enum';
@@ -8,7 +9,6 @@ import { NotificationService } from './notification.service';
 @Injectable({
     providedIn: 'root'
 })
-
 export class AuthService {
     //El rol jugador por defecto
     private userRoleSubject = new BehaviorSubject<UserRole>(UserRole.Jugador);
@@ -16,16 +16,17 @@ export class AuthService {
     //Para que los componentes se suscriban
     public UserRole$ = this.userRoleSubject.asObservable();
 
+    private authState = new BehaviorSubject<boolean>(false);
+    public isAuthenticated$ = this.authState.asObservable();
+
     private loggedIn = false;
     
     constructor(
         private http: HttpClient,
         private router: Router,
         private notif: NotificationService,
-        ){}
+    ){}
 
-    
-    
     login(role: UserRole) {
         this.userRoleSubject.next(role);
         console.log(`Usuario logueado como: ${role}`);
@@ -36,16 +37,43 @@ export class AuthService {
         return this.userRoleSubject.value;
     }
 
+    markAuthenticated() {
+        this.loggedIn = true;
+        this.authState.next(true);
+    }
+
     checkAuth(): Observable<boolean> {
+        if (this.authState.getValue()) {
+            return of(true);
+        }
+
         return this.http.get('/api/auth/me', { withCredentials: true }).pipe(
             map(() => {
                 this.loggedIn = true;
+                this.authState.next(true);
                 return true;
             }),
-            catchError(() => {
-                this.loggedIn = false;
-                return of(false);
-            })
+            catchError(() =>
+                this.http.post('/api/auth/refresh', {}, { withCredentials: true }).pipe(
+                    switchMap(() => this.http.get('/api/auth/me', { withCredentials: true }).pipe(
+                        map(() => {
+                            this.loggedIn = true;
+                            this.authState.next(true);
+                            return true;
+                        }),
+                        catchError(() => {
+                            this.loggedIn = false;
+                            this.authState.next(false);
+                            return of(false);
+                        })
+                    )),
+                    catchError(() => {
+                        this.loggedIn = false;
+                        this.authState.next(false);
+                        return of(false);
+                    })
+                )
+            )
         );
     }
 
@@ -61,6 +89,7 @@ export class AuthService {
 
     private clearLocal() {
         this.loggedIn = false;
+        this.authState.next(false);
         localStorage.removeItem('access_token');
         localStorage.removeItem('refresh_token');
     }
