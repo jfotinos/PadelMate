@@ -52,7 +52,13 @@ export class CanchasPageComponent implements OnInit {
 
     onReservarCancha(clubId: number) {
         console.log('Reservar club con ID:', clubId);
-        alert(`Reservar club con ID: ${clubId}`);
+        this.redirectToReserva(clubId);
 
     }
+
+    redirectToReserva(clubId: number) {
+        window.location.href = `/canchas/reserva?clubId=${clubId}`;
+    }
+
+
 }
