@@ -1,5 +1,31 @@
-import { IsNotEmpty, IsOptional, IsString, IsNumber } from 'class-validator';
+import { IsOptional, IsString, IsNumber, IsNotEmpty } from 'class-validator';
 import { Club } from '../entity/club.entity';
+import { Ciudad } from 'src/modules/ciudad/entity/ciudad.entity';
+
+export class ResponseClubDto {
+    id: number;
+    nombreClub: string;
+    direccion?: string;
+    telefonoContacto?: string;
+    reglasBasicas?: string;
+    imagen?: string;
+    ciudad: Ciudad;
+
+
+    static fromEntity(club: Club): ResponseClubDto {
+        return {
+            id: club.id,
+            nombreClub: club.nombreClub,
+            direccion: club.direccion,
+            telefonoContacto: club.telefonoContacto,
+            reglasBasicas: club.reglasBasicas,
+            imagen: club.imagen,
+            ciudad: club.ciudad
+
+        };
+    }
+}
+
 
 export class CreateClubDto {
     @IsNotEmpty()
@@ -15,34 +41,15 @@ export class CreateClubDto {
     telefonoContacto?: string;
 
     @IsOptional()
-    @IsNumber()
-    precioHora?: number;
+    @IsString()
+    reglasBasicas?: string;
 
     @IsOptional()
     @IsString()
-    reglasBasicas?: string;
-}
-
-export class ResponseClubDto {
-    id: number;
-    nombreClub: string;
-    direccion?: string;
-    telefonoContacto?: string;
-    precioHora?: number;
-    reglasBasicas?: string;
     imagen?: string;
-    ciudad?: string;
 
-    static fromEntity(club: Club): ResponseClubDto {
-        return {
-            id: club.id,
-            nombreClub: club.nombreClub,
-            direccion: club.direccion,
-            telefonoContacto: club.telefonoContacto,
-            reglasBasicas: club.reglasBasicas,
-            imagen: club.imagen,
-            ciudad: club.ciudad,
-
-        };
-    }
+    // Relación con Ciudad
+    @IsOptional()
+    @IsNumber()
+    idCiudad?: number;
 }

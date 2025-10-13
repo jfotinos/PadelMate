@@ -11,7 +11,7 @@ export class UsuarioSeed {
                 id: 1,
                 nombre: 'jugador1',
                 email: 'jugador1@email.com',
-                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq', //123456
                 refreshToken: '$2b$10$sX150A14rn2wySGoFpWWC.rozVBiQkfy9Tdx2eyO4oWGU/e/sglrm',
                 rol: UserRole.JUGADOR,
                 createdAt: new Date('2025-10-05T18:46:33.742Z'),
@@ -21,57 +21,85 @@ export class UsuarioSeed {
                 id: 2,
                 nombre: 'club1',
                 email: 'club1@email.com',
-                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
-                refreshToken: '$2b$10$lGQ0YOkwm14ydS2ETdP2lukST69perPpIYpjF.bl/cyDLwOASMrY2',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
                 rol: UserRole.CLUB,
-                createdAt: new Date('2025-10-05T20:17:25.668Z'),
-                updatedAt: new Date('2025-10-05T21:39:51.000Z'),
+                createdAt: new Date(),
+                updatedAt: new Date(),
             },
-
             {
                 id: 3,
                 nombre: 'club2',
                 email: 'club2@email.com',
-                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
-                refreshToken: '$2b$10$lGQ0YOkwm14ydS2ETdP2lukST69perPpIYpjF.bl/cyDLwOASMrY2',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
                 rol: UserRole.CLUB,
-                createdAt: new Date('2025-10-05T20:17:25.668Z'),
-                updatedAt: new Date('2025-10-05T21:39:51.000Z'),
+                createdAt: new Date(),
+                updatedAt: new Date(),
             },
-
             {
                 id: 4,
                 nombre: 'club3',
                 email: 'club3@email.com',
-                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
-                refreshToken: '$2b$10$lGQ0YOkwm14ydS2ETdP2lukST69perPpIYpjF.bl/cyDLwOASMrY2',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
                 rol: UserRole.CLUB,
-                createdAt: new Date('2025-10-05T20:17:25.668Z'),
-                updatedAt: new Date('2025-10-05T21:39:51.000Z'),
+                createdAt: new Date(),
+                updatedAt: new Date(),
             },
-
             {
                 id: 5,
                 nombre: 'club4',
                 email: 'club4@email.com',
-                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
-                refreshToken: '$2b$10$lGQ0YOkwm14ydS2ETdP2lukST69perPpIYpjF.bl/cyDLwOASMrY2',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
                 rol: UserRole.CLUB,
-                createdAt: new Date('2025-10-05T20:17:25.668Z'),
-                updatedAt: new Date('2025-10-05T21:39:51.000Z'),
+                createdAt: new Date(),
+                updatedAt: new Date(),
             },
             {
                 id: 6,
+                nombre: 'club5',
+                email: 'club5@email.com',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
+                rol: UserRole.CLUB,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            },
+            {
+                id: 7,
+                nombre: 'club6',
+                email: 'club6@email.com',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
+                rol: UserRole.CLUB,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            },
+            {
+                id: 8,
+                nombre: 'club7',
+                email: 'club7@email.com',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
+                refreshToken: null,
+                rol: UserRole.CLUB,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            },
+            {
+                id: 9,
                 nombre: 'admin',
                 email: 'admin@email.com',
-                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',//123456
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq',
                 refreshToken: null,
                 rol: UserRole.ADMIN,
-                createdAt: new Date('2025-10-05T20:18:11.694Z'),
-                updatedAt: new Date('2025-10-05T20:18:11.694Z'),
+                createdAt: new Date(),
+                updatedAt: new Date(),
             },
         ];
-        console.log("seeding users...");
+
+        console.log("Seeding usuarios...");
         for (const userData of usuarios) {
             const exists = await repo.findOne({ where: { email: userData.email } });
             if (!exists) {

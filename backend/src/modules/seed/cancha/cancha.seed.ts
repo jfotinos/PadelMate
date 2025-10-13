@@ -1,35 +1,33 @@
-
+// src/modules/cancha/seed/cancha.seed.ts
 import { DataSource } from 'typeorm';
 import { Cancha } from '../../cancha/entity/cancha.entity';
-
+import { Club } from '../../club/entity/club.entity';
 
 export class CanchaSeed {
     static async run(dataSource: DataSource) {
         const repo = dataSource.getRepository(Cancha);
+        const clubRepo = dataSource.getRepository(Club);
 
-        const canchas = [
-            {
-                id: 1,
-                idClub: 1, // Debe coincidir con un club existente
-                nombre: 'Cancha Central',
-                tipo: 'Padel', //
-                cubierta: true,
-            },
-            {
-                id: 2,
-                idClub: 1,
-                nombre: 'Cancha Lateral',
-                tipo: 'Padel',
-                cubierta: false,
-            },
+        // Obtenemos los clubes
+        const clubes = await clubRepo.find(); // trae todos los clubes ya insertados
 
-        ];
+        for (const club of clubes) {
+            const canchas = [
+                { nombre: 'Cancha Central', tipo: 'Padel', cubierta: true },
+                { nombre: 'Cancha Lateral', tipo: 'Padel', cubierta: false },
+            ];
 
-        for (const canchaData of canchas) {
-            const exists = await repo.findOneBy({ id: canchaData.id });
-            if (!exists) {
-                const cancha = repo.create(canchaData);
-                await repo.save(cancha);
+            for (const canchaData of canchas) {
+                const exists = await repo.findOne({
+                    where: { idClub: club.id, nombre: canchaData.nombre },
+                });
+                if (!exists) {
+                    const cancha = repo.create({
+                        ...canchaData,
+                        idClub: club.id, // usamos el id real de MySQL
+                    });
+                    await repo.save(cancha);
+                }
             }
         }
 

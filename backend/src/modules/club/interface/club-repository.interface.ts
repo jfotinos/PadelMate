@@ -1,3 +1,4 @@
+import { ResponseClubDto } from '../dto/club.dto';
 import { Club } from '../entity/club.entity';
 
 export interface IClubRepository {
@@ -5,7 +6,7 @@ export interface IClubRepository {
 
   findOneById(id: number): Promise<Club | null>;
 
-  findByUsuarioId(idUsuario: number): Promise<Club | null>;
+  findByUsuarioId(idUsuario: number): Promise<ResponseClubDto | null>;
 
   create(data: Partial<Club>): Promise<Club>;
 

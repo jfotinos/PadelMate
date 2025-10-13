@@ -1,49 +1,34 @@
-import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { IClubRepository } from '../interface/club-repository.interface';
+import { Injectable, NotFoundException, InternalServerErrorException } from '@nestjs/common';
+import { DataSource, Repository } from 'typeorm';
 import { Club } from '../entity/club.entity';
 
 @Injectable()
-export class ClubRepository implements IClubRepository {
-  constructor(
-    @InjectRepository(Club)
-    private readonly clubRepository: Repository<Club>,
-  ) { }
+export class ClubRepository {
+  findOne(arg0: { where: { id: number; }; }): Club | PromiseLike<Club> {
+    throw new Error('Method not implemented.');
+  }
+  private readonly clubRepository: Repository<Club>;
+
+  constructor(private readonly dataSource: DataSource) {
+    this.clubRepository = this.dataSource.getRepository(Club);
+  }
 
   async findAll(): Promise<Club[]> {
     try {
       return await this.clubRepository.find({
-        relations: ['usuario', 'canchas', 'horarios'],
+        relations: ['usuario', 'canchas', 'horarios', 'ciudad'],
       });
     } catch (error) {
       throw new InternalServerErrorException('Error al obtener los clubes');
     }
   }
 
-  async findOneById(id: number): Promise<Club | null> {
-    try {
-      const club = await this.clubRepository.findOne({
-        where: { id },
-        relations: ['usuario', 'canchas', 'horarios'],
-      });
 
-      if (!club) {
-        throw new NotFoundException(`No se encontró el club con ID ${id}`);
-      }
-
-      return club;
-    } catch (error) {
-      if (error instanceof NotFoundException) throw error;
-      throw new InternalServerErrorException('Error al obtener el club por ID');
-    }
-  }
-
-  async findByUsuarioId(idUsuario: number): Promise<Club | null> {
+  async findByUsuarioId(idUsuario: number): Promise<Club> {
     try {
       const club = await this.clubRepository.findOne({
         where: { idUsuario },
-        relations: ['usuario', 'canchas', 'horarios'],
+        relations: ['usuario', 'canchas', 'horarios', 'ciudad'],
       });
 
       if (!club) {
@@ -57,28 +42,38 @@ export class ClubRepository implements IClubRepository {
     }
   }
 
-  async create(data: Partial<Club>): Promise<Club> {
+
+  async createClub(clubData: Partial<Club>): Promise<Club> {
     try {
-      const newClub = this.clubRepository.create(data);
-      return await this.clubRepository.save(newClub);
+      const club = this.clubRepository.create(clubData);
+      return await this.clubRepository.save(club);
     } catch (error) {
       throw new InternalServerErrorException('Error al crear el club');
     }
   }
 
-  async save(club: Club): Promise<Club> {
+
+  async updateClub(id: number, updateData: Partial<Club>): Promise<Club> {
     try {
+      const club = await this.clubRepository.findOne({ where: { id }, relations: ['ciudad'] });
+      if (!club) {
+        throw new NotFoundException(`No se encontró club con ID ${id}`);
+      }
+
+      Object.assign(club, updateData);
       return await this.clubRepository.save(club);
     } catch (error) {
-      throw new InternalServerErrorException('Error al guardar el club');
+      if (error instanceof NotFoundException) throw error;
+      throw new InternalServerErrorException('Error al actualizar el club');
     }
   }
 
-  async deleteById(id: number): Promise<void> {
+
+  async deleteClub(id: number): Promise<void> {
     try {
       const result = await this.clubRepository.delete(id);
       if (result.affected === 0) {
-        throw new NotFoundException(`No se encontró el club con ID ${id} para eliminar`);
+        throw new NotFoundException(`No se encontró club con ID ${id}`);
       }
     } catch (error) {
       if (error instanceof NotFoundException) throw error;
