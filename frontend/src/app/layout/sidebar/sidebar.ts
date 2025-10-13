@@ -1,4 +1,4 @@
-import { Component, Input  } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -6,6 +6,7 @@ import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawes
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { Router } from '@angular/router';
+import e from 'express';
 
 interface SidebarLink {
   path: string;
@@ -31,12 +32,12 @@ export class SidebarComponent {
   faSearch = faSearch;
   faUser = faUser;
   faSignOutAlt = faSignOutAlt;
-  
+
   constructor(
     private auth: AuthService,
     private notif: NotificationService,
     private router: Router
-  ) {}
+  ) { }
 
   getLinks() {
     if (this.rol === 'club') {
@@ -45,12 +46,18 @@ export class SidebarComponent {
         { path: '/reservas', label: 'Reservas', icon: this.faCalendarAlt },
         { path: '/club/me', label: 'Perfil', icon: this.faUser },
       ];
-    } else {
+    } else if (this.rol === 'jugador') {
       return [
-        { path: '/home', label: 'Inicio', icon: this.faHome },
+        { path: '/player/home', label: 'Inicio', icon: this.faHome },
         { path: '/canchas', label: 'Canchas', icon: this.faSearch },
         { path: '/player/mis-reservas', label: 'Reservas', icon: this.faCalendarAlt },
         { path: '/player/me', label: 'Perfil', icon: this.faUser },
+      ];
+    } else if (this.rol === 'admin') {
+
+    } else {
+      return [
+        { path: '/home', label: 'Inicio', icon: this.faHome },
       ];
     }
   }
