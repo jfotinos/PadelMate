@@ -1,6 +1,4 @@
-@import 'bootstrap/scss/functions';
-@import 'bootstrap/scss/variables';
-@import 'bootstrap/scss/mixins';
+@use 'bootstrap/scss/bootstrap' as *;
 
 :root {
   --bg: #1A1A1A;
@@ -61,7 +59,7 @@
     color: var(--text);
 
     &:hover {
-      background-color:  #383838;
+      background-color: #383838;
       border-color: #383838;
     }
   }
@@ -73,7 +71,7 @@
     font-weight: 700;
 
     &:hover {
-      background-color:  #7bc504;
+      background-color: #7bc504;
       border-color: #7bc504;
     }
   }
@@ -81,7 +79,7 @@
 
 .table-responsive-wrapper {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch; 
+  -webkit-overflow-scrolling: touch;
   background-color: #2c2c2c !important;
   border-radius: var(--radius);
   padding: 20px;
@@ -95,8 +93,9 @@
   border-spacing: 0;
   background-color: #2c2c2c !important;
 
-  th, td {
-    border: none; 
+  th,
+  td {
+    border: none;
     padding: 15px 20px;
     vertical-align: middle;
     color: var(--text);
@@ -110,12 +109,13 @@
     font-size: 0.9rem;
     padding-top: 10px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   tr:last-child td:first-child {
     border-bottom-left-radius: var(--radius);
   }
+
   tr:last-child td:last-child {
     border-bottom-right-radius: var(--radius);
   }
@@ -131,21 +131,21 @@
 
 .badge {
   padding: 0.5em 0.8em;
-  border-radius: 10px; 
+  border-radius: 10px;
   font-weight: 600;
   font-size: 0.85em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 75px; 
+  min-width: 75px;
 }
 
 .badge-libre {
-  background-color: rgba(139, 224, 0, 0.2); 
+  background-color: rgba(139, 224, 0, 0.2);
   color: var(--green);
 }
 
 .badge-ocupado {
-  background-color: rgba(220, 53, 69, 0.2); 
-  color: #dc3545; 
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #dc3545;
 }
