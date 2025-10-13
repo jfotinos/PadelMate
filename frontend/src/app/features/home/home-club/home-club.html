@@ -1,0 +1,86 @@
+<div class="layout" [class.is-loading]="cargando()">
+
+  @if (cargando()) {
+    <div class="skeleton-page">
+      <div class="skeleton header"></div>
+      <div class="skeleton kpi"></div>
+      <div class="skeleton kpi"></div>
+      <div class="skeleton list"></div>
+      <div class="skeleton side"></div>
+    </div>
+  } @else if (error()) {
+    <div class="error">
+      <p>{{ error() }}</p>
+      <button class="btn" (click)="load()">Reintentar</button>
+    </div>
+  } @else {
+    <header class="top">
+      <h1>¡Hola, {{ nombreClub() }}!</h1>
+      <p class="sub">Resumen del día</p>
+    </header>
+
+    <section class="kpis">
+      <article class="kpi">
+        <p class="label">Reservas de Hoy</p>
+        <p class="value">{{ reservasHoy() }}</p>
+      </article>
+
+      <article class="kpi">
+        <p class="label">Canchas Disponibles</p>
+        <p class="value">{{ canchasDisponibles() }}</p>
+      </article>
+    </section>
+
+    <section class="content">
+      <div class="left">
+        <div class="list-header">
+          <h2>Próximas Reservas</h2>
+          <button class="link" (click)="verTodas()">Ver Todas las Reservas</button>
+        </div>
+
+        @if (proximaReserva().length === 0) {
+          <div class="empty">
+            <p>No hay reservas próximas.</p>
+            <button class="btn" (click)="nuevoTurno()">Cargar Turno</button>
+          </div>
+        } @else {
+          <ul class="res-list">
+            @for (r of proximaReserva(); track r.id) {
+              <li class="res-item" (click)="irReservas(r.id)">
+                <div class="info">
+                  <div class="hora">{{ r.hora }}</div>
+                  <div class="who">{{ r.jugador }}</div>
+                  <div class="cancha">{{ r.cancha }}</div>
+                </div>
+                <div class="go">➜</div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <aside class="right">
+        <h3>Acciones Rápidas</h3>
+
+        <button class="cta" (click)="nuevoTurno()">
+          <span class="ic">＋</span>
+          <div>
+            <div class="t">Cargar Nuevo Turno</div>
+            <div class="d">Manualmente</div>
+          </div>
+        </button>
+
+        <button class="cta ghost" (click)="cargaMasiva()">
+          <span class="ic">🗓️</span>
+          <div>
+            <div class="t">Carga de Turnos Masiva</div>
+          </div>
+        </button>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <small>PadelMate. Desarrollado por xAcademy - grupo 3</small>
+    </footer>
+  }
+</div>
