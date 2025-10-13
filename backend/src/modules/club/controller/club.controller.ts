@@ -9,7 +9,7 @@ export class ClubController {
     constructor(private readonly clubService: ClubService) { }
 
     @Get('/')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
     async getAllClubs(): Promise<ResponseClubDto[]> {
         return this.clubService.getAllClubs();
     }

@@ -1,15 +1,8 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CanchaCardComponent } from '../cancha-card/cancha-card.component';
 import { CommonModule } from '@angular/common';
+import { CanchaCardComponent } from '../cancha-card/cancha-card.component';
+import { Club } from '../services/clubes.service';
 
-export interface Cancha {
-  id: number;
-  nombre: string;
-  direccion: string;
-  tipo: string;
-
-  imagen: string;
-}
 
 @Component({
   selector: 'app-cancha-list',
@@ -19,11 +12,11 @@ export interface Cancha {
   styleUrls: ['./cancha-list.component.scss']
 })
 export class CanchaListComponent {
-  @Input() canchas: Cancha[] = [];
+  @Input() clubs: Club[] = []; // Recibe un array de clubes
 
   @Output() reservarCancha = new EventEmitter<number>();
 
   onReservarCancha(id: number) {
-    this.reservarCancha.emit(id); // Emite al padre
+    this.reservarCancha.emit(id); // Emite al componente padre
   }
 }

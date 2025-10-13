@@ -8,16 +8,18 @@
 
     <!-- Filtros y botón -->
     <div class="row g-2 align-items-center">
-        <!-- Select con ícono (9 columnas) -->
+        <!-- Select con ícono -->
         <div class="col-12 col-md-9 position-relative select-icon">
             <i class="fas fa-map-marker-alt"></i>
-            <select [(ngModel)]="selectedCity" (change)="onCityChange()" class="form-select city-select" required>
-                <option value="" disabled selected hidden>Seleccionar ciudad</option>
-                <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+            <select [(ngModel)]="selectedCity" (change)="onCityChange()" class="form-select city-select">
+                <option value="">Todas las ciudades</option>
+                <option *ngFor="let city of cities" [value]="city.nombre">
+                    {{ city.nombre }} ({{ city.provincia }})
+                </option>
             </select>
         </div>
 
-        <!-- Botón (3 columnas) -->
+        <!-- Botón -->
         <div class="col-12 col-md-3">
             <button class="btn btn-success w-100 search-btn" (click)="onSearchChange()">
                 Buscar

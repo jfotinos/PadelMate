@@ -3,7 +3,7 @@ import { CiudadService } from '../service/ciudad.service';
 import { CreateCiudadDto, UpdateCiudadDto } from '../dto/ciudad.dto';
 
 
-@Controller('ciudades')
+@Controller('api/ciudad')
 export class CiudadController {
   constructor(private readonly ciudadService: CiudadService) { }
 

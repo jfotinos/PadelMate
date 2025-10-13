@@ -8,9 +8,10 @@
                 </app-club-search>
             </div>
 
-            <!-- Lista de canchas filtradas con padding reducido y borde -->
+            <!-- Lista de clubes filtrados con padding reducido y borde -->
             <div class="py-2">
-                <app-cancha-list [canchas]="filteredCanchas" class="component-border w-100">
+                <app-cancha-list [clubs]="filteredClubs" (reservarCancha)="onReservarCancha($event)"
+                    class="component-border w-100">
                 </app-cancha-list>
             </div>
 

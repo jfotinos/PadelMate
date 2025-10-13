@@ -4,11 +4,9 @@
         Clubes Disponibles
     </div>
 
-    <!-- Lista de canchas adaptativa -->
+    <!-- Lista de clubes adaptativa -->
     <div class="cancha-list d-flex flex-column gap-4 w-100">
-        <app-cancha-card *ngFor="let cancha of canchas" [id]="cancha.id" [nombre]="cancha.nombre"
-            [direccion]="cancha.direccion" [tipo]="cancha.tipo" [imagen]="cancha.imagen"
-            (reservar)="onReservarCancha($event)">
+        <app-cancha-card *ngFor="let club of clubs" [club]="club" (reservar)="onReservarCancha($event)">
         </app-cancha-card>
     </div>
 </div>
