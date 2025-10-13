@@ -13,6 +13,7 @@ import { MisReservasComponent } from './features/jugador/pages/reservas/mis-rese
 import { HomeClub } from './features/home/home-club/home-club';
 import { ProfileClubComponent } from './features/profile-club/profile-club';
 import { Calendario } from './features/club/pages/calendario/calendario';
+import {GestionTurnosComponent} from './features/gestion-turnos/gestion-turnos.component';
 
 import { CanchasPageComponent } from './features/canchas/components/pages/canchas-page';
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
     children: [
       { path: 'player/home', component: HomePlayer },
       { path: 'club/home', component: HomeClub },
+      { path: 'club/mis-reservas', component: GestionTurnosComponent },
 
       { path: 'player/me', component: PlayerProfileComponent },
       { path: 'player/mis-reservas', component: MisReservasComponent },
