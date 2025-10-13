@@ -4,42 +4,39 @@ import {
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 import { Turno } from 'src/modules/turno/entity/turno.entity';
 
-export enum EstadoReserva {
-  ACTIVA = 'activa',
-  CANCELADA = 'cancelada',
+export enum EstadoDetalle {
+  DISPONIBLE = 'disponible',
+  SELECCIONADO = 'seleccionado',
+  CANCELADO = 'cancelado',
 }
 
-@Entity({ name: 'Reserva' })
-@Unique('uq_reserva_turno_slot', ['idTurno', 'slot'])
-export class Reserva {
-  @PrimaryGeneratedColumn({ name: 'id_reserva' })
+@Entity({ name: 'Detalle_Turno' })
+@Unique('uq_detalle_turno_jugador', ['idTurno', 'idJugador'])
+export class DetalleTurno {
+  @PrimaryGeneratedColumn({ name: 'id_detalle_turno' })
   id: number;
 
   @Column({ name: 'id_turno' })
   idTurno: number;
 
-  @ManyToOne(() => Turno, (turno) => turno.reservas, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Turno, (turno) => turno.detalles, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'id_turno' })
   turno: Turno;
 
+  @Column({ type: 'int', name: 'id_jugador' })
+  idJugador: number;
 
-  @Column({ type: 'int', name: 'id_jugador', nullable: true })
-  idJugador: number | null;
-
-  @ManyToOne(() => Jugador, (jugador) => jugador.reservas, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Jugador, (jugador) => jugador.detalles, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'id_jugador' })
-  jugador?: Jugador;
-
-  @Column({ type: 'int', nullable: true })
-  slot?: number; 
+  jugador: Jugador;
 
   @Column({
     type: 'datetime',
-    name: 'fecha_reserva',
+    name: 'fecha_solicitud',
     default: () => 'CURRENT_TIMESTAMP',
   })
-  fechaReserva: Date;
+  fechaSolicitud: Date;
 
-  @Column({ type: 'enum', enum: EstadoReserva, default: EstadoReserva.ACTIVA })
-  estado: EstadoReserva;
+  @Column({ type: 'enum', enum: EstadoDetalle, default: EstadoDetalle.DISPONIBLE })
+  estado: EstadoDetalle;
 }

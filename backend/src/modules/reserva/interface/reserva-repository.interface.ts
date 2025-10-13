@@ -1,11 +1,15 @@
-// src/modules/reserva/interface/reserva-repository.interface.ts
+// src/modules/reserva/interface/detalle-turno-repository.interface.ts
 
-import { Reserva } from "../entities/reserva.entity";
+import { DetalleTurno, EstadoDetalle } from "../entities/reserva.entity";
 
-
-export interface IReservaRepository {
-  findAll(): Promise<Reserva[]>;
-  findOneById(id: number): Promise<Reserva>;
-  create(data: Partial<Reserva>): Promise<Reserva>;
+export interface IDetalleTurnoRepository {
+  findAll(): Promise<DetalleTurno[]>;
+  findOneById(id: number): Promise<DetalleTurno>;
+  findByTurnoId(idTurno: number): Promise<DetalleTurno[]>;
+  findByJugadorId(idJugador: number): Promise<DetalleTurno[]>;
+  countSeleccionadosByTurno(idTurno: number): Promise<number>;
+  existeJugadorEnTurno(idTurno: number, idJugador: number): Promise<boolean>;
+  create(data: Partial<DetalleTurno>): Promise<DetalleTurno>;
+  updateEstado(id: number, estado: EstadoDetalle): Promise<DetalleTurno>;
   deleteById(id: number): Promise<void>;
 }

@@ -2,7 +2,7 @@ import {
   Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMany, Unique,
 } from 'typeorm';
 import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
-import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
+import { DetalleTurno } from 'src/modules/reserva/entities/reserva.entity';
 
 export enum TipoTurno {
   CERRADO = 'cerrado',
@@ -34,12 +34,12 @@ export class Turno {
   @Column({ type: 'enum', enum: TipoTurno, default: TipoTurno.CERRADO })
   tipo: TipoTurno;
 
-  @Column({ type: 'int', name: 'slots_total', default: 2 })
+  @Column({ type: 'int', name: 'slots_total', default: 4 })
   slotsTotal: number;
 
   @Column({ type: 'int', name: 'id_usuario' })
   idUsuario: number;
 
-  @OneToMany(() => Reserva, (reserva) => reserva.turno)
-  reservas: Reserva[];
+  @OneToMany(() => DetalleTurno, (detalle) => detalle.turno)
+  detalles: DetalleTurno[];
 }

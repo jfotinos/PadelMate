@@ -8,7 +8,7 @@ import { Club } from 'src/modules/club/entity/club.entity';
 import { ClubHorario } from 'src/modules/club/entity/club.schedule.entity';
 import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
 import { Turno } from 'src/modules/turno/entity/turno.entity';
-import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
+import { DetalleTurno } from 'src/modules/reserva/entities/reserva.entity';
 
 @Injectable()
 export class HealthService {
@@ -20,7 +20,7 @@ export class HealthService {
     @InjectRepository(ClubHorario) private readonly horarioRepo: Repository<ClubHorario>,
     @InjectRepository(Cancha) private readonly canchaRepo: Repository<Cancha>,
     @InjectRepository(Turno) private readonly turnoRepo: Repository<Turno>,
-    @InjectRepository(Reserva) private readonly reservaRepo: Repository<Reserva>,
+    @InjectRepository(DetalleTurno) private readonly detalleRepo: Repository<DetalleTurno>,
   ) { }
 
   async db() {
@@ -33,20 +33,20 @@ export class HealthService {
     }));
 
     // Conteos básicos
-    const [usuarios, jugadores, clubes, horarios, canchas, turnos, reservas] = await Promise.all([
+    const [usuarios, jugadores, clubes, horarios, canchas, turnos, detalles] = await Promise.all([
       this.usuarioRepo.count(),
       this.jugadorRepo.count(),
       this.clubRepo.count(),
       this.horarioRepo.count(),
       this.canchaRepo.count(),
       this.turnoRepo.count(),
-      this.reservaRepo.count(),
+      this.detalleRepo.count(),
     ]);
 
     return {
       connected: true,
       entities,
-      counts: { usuarios, jugadores, clubes, horarios, canchas, turnos, reservas },
+      counts: { usuarios, jugadores, clubes, horarios, canchas, turnos, detalles },
     };
   }
 }

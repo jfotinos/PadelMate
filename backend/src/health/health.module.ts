@@ -9,11 +9,11 @@ import { Club } from 'src/modules/club/entity/club.entity';
 import { ClubHorario } from 'src/modules/club/entity/club.schedule.entity';
 import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
 import { Turno } from 'src/modules/turno/entity/turno.entity';
-import { Reserva } from 'src/modules/reserva/entities/reserva.entity';
+import { DetalleTurno } from 'src/modules/reserva/entities/reserva.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([
-    Usuario, Jugador, Club, ClubHorario, Cancha, Turno, Reserva,
+    Usuario, Jugador, Club, ClubHorario, Cancha, Turno, DetalleTurno,
   ])],
   controllers: [HealthController],
   providers: [HealthService],
