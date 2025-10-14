@@ -1,10 +1,10 @@
 <div class="cancha-card">
-    <img [src]="imagenUrl" alt="{{ club?.nombreClub }}" class="cancha-img" />
+    <img [src]="imagenUrl" alt="{{ club.nombreClub }}" class="cancha-img" />
 
     <div class="cancha-content">
         <div class="cancha-info">
-            <h3>{{ club?.nombreClub }}</h3>
-            <p class="direccion">{{ club?.direccion || 'Sin dirección disponible' }}</p>
+            <h3>{{ club.nombreClub }}</h3>
+            <p class="direccion">{{ club.direccion || 'Sin dirección disponible' }}</p>
         </div>
 
         <button (click)="onReservar()" class="reservar-btn">

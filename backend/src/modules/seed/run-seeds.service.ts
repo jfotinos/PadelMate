@@ -14,10 +14,10 @@ export class RunSeedsService {
 
     async run() {
         this.logger.log('🚀 Ejecutando seeds...');
-        await UsuarioSeed.run(this.dataSource);
-        await ClubSeed.run(this.dataSource);
-        await CanchaSeed.run(this.dataSource);
-        await CiudadSeed.run(this.dataSource);
+        await CiudadSeed.run(this.dataSource); 
+        await UsuarioSeed.run(this.dataSource); 
+        await ClubSeed.run(this.dataSource); 
+        await CanchaSeed.run(this.dataSource); 
         this.logger.log('🎉 Seeds completados');
     }
 }

@@ -6,7 +6,6 @@ import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawes
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { Router } from '@angular/router';
-import e from 'express';
 
 interface SidebarLink {
   path: string;
@@ -39,7 +38,7 @@ export class SidebarComponent {
     private router: Router
   ) { }
 
-  getLinks() {
+  getLinks(): SidebarLink[] {
     if (this.rol === 'club') {
       return [
         { path: '/home', label: 'Inicio', icon: this.faHome },
@@ -54,7 +53,11 @@ export class SidebarComponent {
         { path: '/player/me', label: 'Perfil', icon: this.faUser },
       ];
     } else if (this.rol === 'admin') {
-
+      return [
+        { path: '/admin/dashboard', label: 'Dashboard', icon: this.faHome },
+        { path: '/admin/clubes', label: 'Clubes', icon: this.faSearch },
+        { path: '/admin/jugadores', label: 'Jugadores', icon: this.faUser },
+      ];
     } else {
       return [
         { path: '/home', label: 'Inicio', icon: this.faHome },

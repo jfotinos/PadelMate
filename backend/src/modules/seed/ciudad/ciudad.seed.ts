@@ -42,6 +42,12 @@ export class CiudadSeed {
                 provincia: 'Misiones',
                 activo: true,
             },
+            {
+                idCiudad: 7,
+                nombre: 'Paraná',
+                provincia: 'Entre Ríos',
+                activo: true,
+            },
         ];
 
         console.log('🌱 Seeding ciudades...');
