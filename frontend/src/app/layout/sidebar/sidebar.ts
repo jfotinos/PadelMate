@@ -60,7 +60,18 @@ export class SidebarComponent {
       ];
     } else {
       return [
+        //momentaneo hasta que apliquemos roles
+        //clubes
         { path: '/home', label: 'Inicio', icon: this.faHome },
+        { path: '/reservas', label: 'Reservas', icon: this.faCalendarAlt },
+        { path: '/club/me', label: 'Perfil', icon: this.faUser },
+        //jugadores
+        { path: '/player/home', label: 'Inicio', icon: this.faHome },
+        { path: '/canchas', label: 'Canchas', icon: this.faSearch },
+        { path: '/player/mis-reservas', label: 'Reservas', icon: this.faCalendarAlt },
+        { path: '/player/me', label: 'Perfil', icon: this.faUser },
+        //admin
+
       ];
     }
   }
