@@ -5,6 +5,10 @@ import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
+import { ReservationTypeModalComponent } from '../../../../shared/components/modal/reservation-type-modal.component';
+import { HttpClient } from '@angular/common/http';
+import { AuthService } from '../../../../core/services/auth.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 
 interface Slot {
   time: string;
@@ -31,11 +35,12 @@ interface SelectedReservation {
   court: Court;
   date: string;
   time: string;
+  tipo?: 'abierto' | 'cerrado';
 }
 
 @Component({
   selector: 'app-calendario',
-  imports: [CommonModule, FormsModule, FullCalendarModule],
+  imports: [CommonModule, FormsModule, FullCalendarModule, ReservationTypeModalComponent],
   templateUrl: './calendario.html',
   styleUrl: './calendario.scss'
 })
@@ -77,6 +82,10 @@ export class Calendario {
   selectedReservations: SelectedReservation[] = [];
   precio = 20;
   expandedCourts: Set<number> = new Set(); // Inicialmente todas plegadas
+
+  // Modal para tipo de reserva
+  showReservationTypeModal = false;
+  pendingReservation: { court: Court; slot: Slot } | null = null;
 
   canchas: Court[] = [
     {
@@ -201,27 +210,50 @@ export class Calendario {
       if (existingIndex >= 0) {
         this.selectedReservations.splice(existingIndex, 1);
       } else {
-        this.selectedReservations.push({ court, date: this.selectedDate, time: slot.time });
+        // Mostrar modal para elegir tipo de reserva
+        this.pendingReservation = { court, slot };
+        this.showReservationTypeModal = true;
       }
       this.cdr.detectChanges();
     }
   }
 
+  onReservationTypeSelected(tipo: 'abierto' | 'cerrado'): void {
+    if (this.pendingReservation) {
+      const { court, slot } = this.pendingReservation;
+      this.selectedReservations.push({
+        court,
+        date: this.selectedDate,
+        time: slot.time,
+        tipo
+      });
+      this.pendingReservation = null;
+      this.cdr.detectChanges();
+    }
+  }
+
+  onModalClosed(): void {
+    this.showReservationTypeModal = false;
+    this.pendingReservation = null;
+  }
+
   confirmarReserva(): void {
     if (this.selectedReservations.length > 0) {
+      // Aquí se integraría con el backend real
+      // Por ahora, simulamos la creación de turnos
       this.selectedReservations.forEach(res => {
         const newReservation = {
           id: Math.max(0, ...this.mockReservations.map(r => r.id)) + 1,
           courtId: res.court.id,
           date: res.date,
           time: res.time,
-          title: 'Reservado'
+          title: `Reservado (${res.tipo === 'abierto' ? 'Abierto' : 'Cerrado'})`
         };
         this.mockReservations.push(newReservation);
       });
       this.updateReservedSlots();
 
-      alert('¡Reservas confirmadas exitosamente!');
+      alert(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
 
       this.selectedReservations = [];
       this.cdr.detectChanges();

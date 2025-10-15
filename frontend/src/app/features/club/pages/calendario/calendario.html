@@ -77,6 +77,10 @@
             <span>{{ res.time }}</span>
           </div>
           <div class="resumen-item">
+            <label>Tipo:</label>
+            <span>{{ res.tipo === 'abierto' ? 'Abierta' : 'Cerrada' }}</span>
+          </div>
+          <div class="resumen-item">
             <label>Precio:</label>
             <span>${{ res.court.price }}.00</span>
           </div>
@@ -93,5 +97,12 @@
         <p>Selecciona una fecha y horarios disponibles para ver el resumen.</p>
       }
     </div>
+
+    <!-- Modal para tipo de reserva -->
+    <app-reservation-type-modal
+      [isVisible]="showReservationTypeModal"
+      (typeSelected)="onReservationTypeSelected($event)"
+      (closed)="onModalClosed()">
+    </app-reservation-type-modal>
   </div>
 </div>
