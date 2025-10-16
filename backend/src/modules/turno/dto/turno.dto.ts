@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsEnum, IsNumber, IsString } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsEnum, IsNumber, IsString, IsInt } from 'class-validator';
 import { Turno, TipoTurno } from '../entity/turno.entity';
 
 export class CreateTurnoDto {
@@ -48,3 +48,15 @@ export class ResponseTurnoDto {
         };
     }
 }
+
+
+export class GetTurnosDto {
+    @IsInt({ message: 'El idClub debe ser un número entero' })
+    @IsNotEmpty({ message: 'El idClub es obligatorio' })
+    idClub: number;
+
+    @IsString({ message: 'La fecha debe ser una cadena de texto' })
+    @IsNotEmpty({ message: 'La fecha es obligatoria' })
+    fecha: string; // formato esperado: 'YYYY-MM-DD'
+}
+

@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { TurnoService } from '../service/turno.service';
-import { CreateTurnoDto, ResponseTurnoDto } from '../dto/turno.dto';
+import { CreateTurnoDto, GetTurnosDto, ResponseTurnoDto } from '../dto/turno.dto';
 import { TipoTurno } from '../entity/turno.entity';
 import { Turno } from '../entity/turno.entity';
 
@@ -87,5 +87,12 @@ export class TurnoController {
     async deleteTurno(@Param('id', ParseIntPipe) id: number): Promise<{ message: string }> {
         await this.turnoService.deleteById(id);
         return { message: `Turno con ID ${id} eliminado correctamente` };
+    }
+
+    @Post('getTurnos')
+    async getTurnos(@Body() body: GetTurnosDto): Promise<any> {
+        const { idClub, fecha } = body;
+        const turnos = await this.turnoService.getByClubAndFecha(idClub, fecha);
+        return turnos.map(t => ResponseTurnoDto.fromEntity(t));
     }
 }

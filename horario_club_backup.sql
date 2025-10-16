@@ -19,31 +19,31 @@
 -- Table structure for table `Horario_Club`
 --
 
-DROP TABLE IF EXISTS `Horario_Club`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Horario_Club` (
-  `id_horario` int NOT NULL AUTO_INCREMENT,
-  `id_club` int NOT NULL,
-  `dia_semana` enum('Lunes','Martes','MiÃ©rcoles','Jueves','Viernes','SÃ¡bado','Domingo') NOT NULL,
-  `hora_inicio` time NOT NULL,
-  `hora_fin` time NOT NULL,
-  `duracion_turno` int NOT NULL COMMENT 'DuraciÃ³n de cada turno en minutos',
-  `tipo_turno` enum('cerrado','abierto') NOT NULL DEFAULT 'cerrado',
-  `slots` int DEFAULT '2' COMMENT 'NÃºmero de slots si es abierto',
-  PRIMARY KEY (`id_horario`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+-- DROP TABLE IF EXISTS `Horario_Club`;
+-- /*!40101 SET @saved_cs_client     = @@character_set_client */;
+-- /*!50503 SET character_set_client = utf8mb4 */;
+-- CREATE TABLE `Horario_Club` (
+--   `id_horario` int NOT NULL AUTO_INCREMENT,
+--   `id_club` int NOT NULL,
+--   `dia_semana` enum('Lunes','Martes','MiÃ©rcoles','Jueves','Viernes','SÃ¡bado','Domingo') NOT NULL,
+--   `hora_inicio` time NOT NULL,
+--   `hora_fin` time NOT NULL,
+--   `duracion_turno` int NOT NULL COMMENT 'DuraciÃ³n de cada turno en minutos',
+--   `tipo_turno` enum('cerrado','abierto') NOT NULL DEFAULT 'cerrado',
+--   `slots` int DEFAULT '2' COMMENT 'NÃºmero de slots si es abierto',
+--   PRIMARY KEY (`id_horario`)
+-- ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+-- /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `Horario_Club`
 --
 
-LOCK TABLES `Horario_Club` WRITE;
-/*!40000 ALTER TABLE `Horario_Club` DISABLE KEYS */;
-INSERT INTO `Horario_Club` VALUES (1,1,'Lunes','09:00:00','13:00:00',60,'cerrado',1),(2,1,'Lunes','17:00:00','21:00:00',60,'abierto',4),(3,2,'SÃ¡bado','08:00:00','12:00:00',60,'abierto',4),(4,2,'Domingo','14:00:00','18:00:00',60,'cerrado',1);
-/*!40000 ALTER TABLE `Horario_Club` ENABLE KEYS */;
-UNLOCK TABLES;
+-- LOCK TABLES `Horario_Club` WRITE;
+-- /*!40000 ALTER TABLE `Horario_Club` DISABLE KEYS */;
+-- INSERT INTO `Horario_Club` VALUES (1,1,'Lunes','09:00:00','13:00:00',60,'cerrado',1),(2,1,'Lunes','17:00:00','21:00:00',60,'abierto',4),(3,2,'SÃ¡bado','08:00:00','12:00:00',60,'abierto',4),(4,2,'Domingo','14:00:00','18:00:00',60,'cerrado',1);
+-- /*!40000 ALTER TABLE `Horario_Club` ENABLE KEYS */;
+-- UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

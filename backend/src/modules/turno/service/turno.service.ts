@@ -91,4 +91,8 @@ export class TurnoService {
     async deleteById(id: number): Promise<void> {
         await this.turnoRepository.deleteById(id);
     }
+
+    getByClubAndFecha(idClub: number, fecha: string): Promise<Turno[]> {
+        return this.turnoRepository.findByClubAndFecha(idClub, fecha);
+    }
 }

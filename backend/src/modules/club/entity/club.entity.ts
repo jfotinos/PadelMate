@@ -10,8 +10,8 @@ import {
 } from 'typeorm';
 import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
 import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
-import { ClubHorario } from './club.schedule.entity';
 import { Ciudad } from 'src/modules/ciudad/entity/ciudad.entity';
+import { HorarioClub } from 'src/modules/horarioClub/entity/horario-club.entity';
 
 @Entity({ name: 'Club' })
 @Unique('uq_club_usuario', ['idUsuario'])
@@ -57,6 +57,6 @@ export class Club {
   @OneToMany(() => Cancha, (cancha) => cancha.club)
   canchas: Cancha[];
 
-  @OneToMany(() => ClubHorario, (horario) => horario.club)
-  horarios: ClubHorario[];
+  @OneToMany(() => HorarioClub, (horario) => horario.club)
+  horarios: HorarioClub[];
 }

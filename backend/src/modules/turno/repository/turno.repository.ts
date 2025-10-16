@@ -96,4 +96,17 @@ export class TurnoRepository {
       throw new InternalServerErrorException('Error al eliminar el turno');
     }
   }
+
+  async findByClubAndFecha(idClub: number, fecha: string): Promise<Turno[]> {
+    try {
+      return await this.turnoRepository
+        .createQueryBuilder('turno')
+        .innerJoinAndSelect('turno.cancha', 'cancha')
+        .where('cancha.idClub = :idClub', { idClub })
+        .andWhere('turno.fecha = :fecha', { fecha })
+        .getMany();
+    } catch (error) {
+      throw new InternalServerErrorException('Error al obtener los turnos por club y fecha');
+    }
+  }
 }
