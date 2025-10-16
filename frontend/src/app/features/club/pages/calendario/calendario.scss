@@ -90,7 +90,7 @@ h1, h2 {
 }
 
 .tabla-horarios .btn-reservar:disabled {
-  color: red;
+  color: red !important;
   cursor: not-allowed;
 }
 

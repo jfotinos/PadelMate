@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular';
@@ -9,6 +9,8 @@ import { ReservationTypeModalComponent } from '../../../../shared/components/mod
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../../../core/services/auth.service';
 import { NotificationService } from '../../../../core/services/notification.service';
+import { TurnoService } from '../../../../services/turno.service';
+import { ReservaService } from '../../../../services/reserva.service';
 
 interface Slot {
   time: string;
@@ -44,21 +46,11 @@ interface SelectedReservation {
   templateUrl: './calendario.html',
   styleUrl: './calendario.scss'
 })
-export class Calendario {
+export class Calendario implements OnInit {
   @ViewChild('calendar') calendar: FullCalendarComponent | undefined;
 
-  // Datos de ejemplo de reservas existentes
-  private mockReservations: Reservation[] = [
-    { id: 1, courtId: 1, date: '2025-10-15', time: '10:00 - 11:00', title: 'Reservado' },
-    { id: 2, courtId: 1, date: '2025-10-15', time: '14:00 - 15:00', title: 'Reservado' },
-    { id: 2, courtId: 2, date: '2025-10-15', time: '14:00 - 15:00', title: 'Reservado' },
-    { id: 3, courtId: 2, date: '2025-10-20', time: '16:00 - 17:00', title: 'Reservado' },
-    { id: 4, courtId: 1, date: '2025-10-22', time: '18:00 - 19:00', title: 'Reservado' },
-    { id: 5, courtId: 1, date: '2025-11-12', time: '10:00 - 11:00', title: 'Reservado' },
-    { id: 6, courtId: 1, date: '2025-11-22', time: '14:00 - 15:00', title: 'Reservado' },
-    { id: 7, courtId: 2, date: '2025-10-25', time: '16:00 - 17:00', title: 'Reservado' },
-    { id: 8, courtId: 1, date: '2025-10-29', time: '18:00 - 19:00', title: 'Reservado' },
-  ];
+  // Turnos cargados desde el backend
+  private turnos: any[] = [];
 
   calendarOptions: CalendarOptions = {
     initialView: 'dayGridMonth',
@@ -108,8 +100,30 @@ export class Calendario {
     }
   ];
 
-  constructor(private cdr: ChangeDetectorRef) {
-    this.updateReservedSlots();
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private turnoService: TurnoService,
+    private reservaService: ReservaService,
+    private authService: AuthService,
+    private notificationService: NotificationService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadTurnos();
+  }
+
+  private loadTurnos(): void {
+    this.turnoService.getAllTurnos().subscribe({
+      next: (turnos) => {
+        this.turnos = turnos;
+        this.updateCalendarEvents();
+        // No marcar slots inicialmente, solo cuando se selecciona fecha
+      },
+      error: (err) => {
+        console.error('Error cargando turnos:', err);
+        this.notificationService.error('Error al cargar turnos');
+      }
+    });
   }
 
   private generateTimeSlots(): Slot[] {
@@ -121,20 +135,10 @@ export class Calendario {
     return slots;
   }
 
-  private getReservationsAsEvents(): EventInput[] {
-    return this.mockReservations.map(res => {
-      const court = this.canchas.find(c => c.id === res.courtId);
-      return {
-        title: `${court?.name.replace('Cancha', 'Can')} - ${res.time} - ${res.title}`,
-        date: res.date,
-        backgroundColor: '#ff4444',
-        borderColor: '#cc0000',
-        extendedProps: {
-          time: res.time,
-          courtId: res.courtId
-        }
-      };
-    });
+  private updateCalendarEvents(): void {
+    // No mostrar eventos en el calendario, solo manejar reservas en la tabla de horarios
+    this.calendarOptions.events = [];
+    this.cdr.detectChanges();
   }
 
   private updateReservedSlots(): void {
@@ -144,12 +148,13 @@ export class Calendario {
         delete slot.eventId;
       });
 
-      this.mockReservations.forEach(res => {
-        if (res.courtId === cancha.id) {
-          const slot = cancha.slots.find(s => s.time === res.time);
+      this.turnos.forEach(turno => {
+        if (turno.idCancha === cancha.id) {
+          const time = `${turno.horaInicio} - ${turno.horaFin}`;
+          const slot = cancha.slots.find(s => s.time === time);
           if (slot) {
             slot.reserved = true;
-            slot.eventId = res.id;
+            slot.eventId = turno.id;
           }
         }
       });
@@ -189,14 +194,16 @@ export class Calendario {
       });
     });
 
-    const reservationsForDate = this.mockReservations.filter(
-      r => r.date === date
+    const turnosForDate = this.turnos.filter(
+      t => t.fecha === date
     );
 
-    reservationsForDate.forEach(res => {
-      const court = this.canchas.find(c => c.id === res.courtId);
+    turnosForDate.forEach(turno => {
+      const court = this.canchas.find(c => c.id === turno.idCancha);
       if (court) {
-        const slot = court.slots.find(s => s.time === res.time);
+        // Formatear el tiempo sin segundos para coincidir con slot.time
+        const time = `${turno.horaInicio.substring(0, 5)} - ${turno.horaFin.substring(0, 5)}`;
+        const slot = court.slots.find(s => s.time === time);
         if (slot) {
           slot.reserved = true;
         }
@@ -239,26 +246,34 @@ export class Calendario {
 
   confirmarReserva(): void {
     if (this.selectedReservations.length > 0) {
-      // Aquí se integraría con el backend real
-      // Por ahora, simulamos la creación de turnos
-      this.selectedReservations.forEach(res => {
-        const newReservation = {
-          id: Math.max(0, ...this.mockReservations.map(r => r.id)) + 1,
-          courtId: res.court.id,
-          date: res.date,
-          time: res.time,
-          title: `Reservado (${res.tipo === 'abierto' ? 'Abierto' : 'Cerrado'})`
+      // Crear turnos en el backend
+      const turnoPromises = this.selectedReservations.map(res => {
+        const [horaInicio, horaFin] = res.time.split(' - ');
+        const dto = {
+          idCancha: res.court.id,
+          fecha: res.date,
+          horaInicio,
+          horaFin,
+          tipo: res.tipo,
+          slotsTotal: res.tipo === 'abierto' ? 4 : 1 // Ejemplo: 4 slots para abierto, 1 para cerrado
         };
-        this.mockReservations.push(newReservation);
+        return this.turnoService.createTurno(dto).toPromise();
       });
-      this.updateReservedSlots();
 
-      alert(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
-
-      this.selectedReservations = [];
-      this.cdr.detectChanges();
+      Promise.all(turnoPromises).then(() => {
+        this.notificationService.success(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
+        this.selectedReservations = [];
+        this.loadTurnos(); // Recargar turnos para actualizar la vista
+        // Forzar actualización de slots después de recargar turnos
+        if (this.selectedDate) {
+          this.updateSlotsAvailability(this.selectedDate);
+        }
+      }).catch(err => {
+        console.error('Error creando turnos:', err);
+        this.notificationService.error('Error al crear turnos');
+      });
     } else {
-      alert('Por favor, selecciona al menos una fecha, cancha y hora.');
+      this.notificationService.warn('Por favor, selecciona al menos una fecha, cancha y hora.');
     }
   }
 

@@ -1,0 +1,42 @@
+diff --git a/backend/src/modules/turno/repository/turno.repository.ts b/backend/src/modules/turno/repository/turno.repository.ts
+index 6723d57..f2be1c8 100644
+--- a/backend/src/modules/turno/repository/turno.repository.ts
++++ b/backend/src/modules/turno/repository/turno.repository.ts
+@@ -17,9 +17,7 @@ export class TurnoRepository {
+ 
+   async findAll(): Promise<Turno[]> {
+     try {
+-      return await this.turnoRepository.find({
+-        relations: ['cancha', 'reservas'],
+-      });
++      return await this.turnoRepository.find();
+     } catch (error) {
+       throw new InternalServerErrorException('Error al obtener los turnos');
+     }
+@@ -29,7 +27,7 @@ export class TurnoRepository {
+     try {
+       const turno = await this.turnoRepository.findOne({
+         where: { id },
+-        relations: ['cancha', 'reservas'],
++        relations: ['cancha', 'detalles'],
+       });
+ 
+       if (!turno) {
+@@ -50,7 +48,7 @@ export class TurnoRepository {
+     try {
+       return await this.turnoRepository.find({
+         where: { idCancha, fecha },
+-        relations: ['cancha', 'reservas'],
++        relations: ['cancha', 'detalles'],
+       });
+     } catch (error) {
+       throw new InternalServerErrorException(
+@@ -63,7 +61,7 @@ export class TurnoRepository {
+     try {
+       return await this.turnoRepository.find({
+         where: { tipo },
+-        relations: ['cancha', 'reservas'],
++        relations: ['cancha', 'detalles'],
+       });
+     } catch (error) {
+       throw new InternalServerErrorException('Error al obtener los turnos por tipo');
