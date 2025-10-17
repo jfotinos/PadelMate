@@ -60,3 +60,11 @@ export class GetTurnosDto {
     fecha: string; // formato esperado: 'YYYY-MM-DD'
 }
 
+export class ResponseGetTurnosDto {
+    id_club: number;
+    id_cancha: number;
+    fecha: string;       // YYYY-MM-DD
+    hora_inicio: string; // HH:mm:ss
+    hora_fin: string;    // HH:mm:ss
+    estado: 'Disponible' | 'Reservado';
+}

@@ -1,6 +1,6 @@
 import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { TurnoRepository } from '../repository/turno.repository';
-import { CreateTurnoDto } from '../dto/turno.dto';
+import { CreateTurnoDto, ResponseGetTurnosDto, ResponseTurnoDto } from '../dto/turno.dto';
 import { Turno, TipoTurno } from '../entity/turno.entity';
 import { CanchaService } from 'src/modules/cancha/service/cancha.service';
 
@@ -92,7 +92,7 @@ export class TurnoService {
         await this.turnoRepository.deleteById(id);
     }
 
-    getByClubAndFecha(idClub: number, fecha: string): Promise<Turno[]> {
-        return this.turnoRepository.findByClubAndFecha(idClub, fecha);
+    getTurnos(idClub: number, fecha: string): Promise<ResponseGetTurnosDto[]> {
+        return this.turnoRepository.getTurnos(idClub, fecha);
     }
 }
