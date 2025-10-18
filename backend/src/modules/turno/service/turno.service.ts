@@ -54,35 +54,42 @@ export class TurnoService {
     /**
      * Crear un nuevo turno
      */
-    async createTurno(idUsuario: number, dto: CreateTurnoDto): Promise<Turno> {
-        const { idCancha, fecha, horaInicio } = dto;
+    async createTurnos(idUsuario: number, dto: CreateTurnoDto): Promise<Turno[]> {
+        const turnosCreados: Turno[] = [];
 
-        const cancha = await this.canchaService.getById(idCancha);
-        if (!cancha) {
-            throw new BadRequestException(`La cancha con ID ${idCancha} no existe`);
+        for (const turnoDto of dto.turnos) {
+            const { idCancha, fecha, horaInicio, horaFin, tipo, slotsTotal } = turnoDto;
+
+            // Verificar si la cancha existe
+            const cancha = await this.canchaService.getById(idCancha);
+            if (!cancha) {
+                throw new BadRequestException(`La cancha con ID ${idCancha} no existe`);
+            }
+
+            // Verificar duplicados
+            const turnosExistentes = await this.turnoRepository.findByCanchaAndFecha(idCancha, fecha);
+            const duplicado = turnosExistentes.find((t) => t.horaInicio === horaInicio);
+            if (duplicado) {
+                throw new BadRequestException(
+                    `Ya existe un turno en la cancha ${idCancha} con fecha ${fecha} y hora ${horaInicio}`,
+                );
+            }
+
+            // Insertar el turno
+            const nuevoTurno = await this.turnoRepository.create({
+                idCancha,
+                fecha,
+                horaInicio,
+                horaFin,
+                tipo: tipo || TipoTurno.CERRADO,
+                slotsTotal: slotsTotal || 4,
+                idUsuario,
+            });
+
+            turnosCreados.push(nuevoTurno);
         }
 
-        // Verificar si ya existe un turno con la misma combinación (cancha, fecha y horaInicio)
-        const turnosExistentes = await this.turnoRepository.findByCanchaAndFecha(idCancha, fecha);
-        const duplicado = turnosExistentes.find((t) => t.horaInicio === horaInicio);
-        if (duplicado) {
-            throw new BadRequestException(
-                'Ya existe un turno en esa cancha con la misma fecha y hora de inicio',
-            );
-        }
-
-        // Crear el nuevo turno
-        const turno = await this.turnoRepository.create({
-            idCancha: dto.idCancha,
-            fecha: dto.fecha,
-            horaInicio: dto.horaInicio,
-            horaFin: dto.horaFin,
-            tipo: dto.tipo || TipoTurno.CERRADO,
-            slotsTotal: dto.slotsTotal || 4,
-            idUsuario: idUsuario
-        });
-
-        return turno;
+        return turnosCreados;
     }
 
     /**

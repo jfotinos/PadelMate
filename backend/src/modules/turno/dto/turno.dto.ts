@@ -1,7 +1,8 @@
-import { IsNotEmpty, IsOptional, IsEnum, IsNumber, IsString, IsInt } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsEnum, IsNumber, IsString, IsInt, IsArray, ValidateNested } from 'class-validator';
 import { Turno, TipoTurno } from '../entity/turno.entity';
+import { Type } from 'class-transformer';
 
-export class CreateTurnoDto {
+export class TurnoItemDto {
     @IsNotEmpty()
     @IsNumber()
     idCancha: number;
@@ -27,6 +28,12 @@ export class CreateTurnoDto {
     slotsTotal?: number;
 }
 
+export class CreateTurnoDto {
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => TurnoItemDto)
+    turnos: TurnoItemDto[];
+}
 export class ResponseTurnoDto {
     id: number;
     idCancha: number;
