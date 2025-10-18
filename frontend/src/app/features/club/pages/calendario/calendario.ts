@@ -61,7 +61,7 @@ export class Calendario implements OnInit {
     },
     plugins: [dayGridPlugin, interactionPlugin],
     events: [],
-    dateClick: (arg) => this.onDateClick(arg.dateStr),
+    dateClick: (arg: any) => this.onDateClick(arg.dateStr),
     dayCellClassNames: this.getDayCellClassNames.bind(this),
     height: 'auto',
     contentHeight: 180,
@@ -117,7 +117,7 @@ export class Calendario implements OnInit {
       next: (turnos) => {
         this.turnos = turnos;
         this.updateCalendarEvents();
-        // No marcar slots inicialmente, solo cuando se selecciona fecha
+        
       },
       error: (err) => {
         console.error('Error cargando turnos:', err);
@@ -136,8 +136,7 @@ export class Calendario implements OnInit {
   }
 
   private updateCalendarEvents(): void {
-    // No mostrar eventos en el calendario, solo manejar reservas en la tabla de horarios
-    this.calendarOptions.events = [];
+    
     this.cdr.detectChanges();
   }
 
@@ -246,7 +245,6 @@ export class Calendario implements OnInit {
 
   confirmarReserva(): void {
     if (this.selectedReservations.length > 0) {
-      // Crear turnos en el backend
       const turnoPromises = this.selectedReservations.map(res => {
         const [horaInicio, horaFin] = res.time.split(' - ');
         const dto = {
@@ -263,8 +261,7 @@ export class Calendario implements OnInit {
       Promise.all(turnoPromises).then(() => {
         this.notificationService.success(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
         this.selectedReservations = [];
-        this.loadTurnos(); // Recargar turnos para actualizar la vista
-        // Forzar actualización de slots después de recargar turnos
+        this.loadTurnos(); 
         if (this.selectedDate) {
           this.updateSlotsAvailability(this.selectedDate);
         }

@@ -90,24 +90,56 @@
                 }
             </section>
 
-            @if (turnos().length) {
-                <section class="list-block">
-                    <h3>Turnos Abiertos</h3>
-                    <div class="list">
-                        @for (t of turnos(); track t.id) {
-                            <div class="row">
-                                <div class="title"> {{t.club}} </div>
-                                <div class="sub"> {{t.nivel || 'Mixto' }} · {{t.hora}}</div>
-                                <button class="btn-join" (click)="unirme(t.id)">Unirme</button>
-                            </div>
+            <!-- Sección de Turnos Abiertos -->
+            <section class="turnos-section">
+                <div class="section-header">
+                    <h2 class="section-title">🎾 Próximos Partidos Abiertos</h2>
+                    <p class="section-subtitle">Únete a partidos cerca de tu zona en los próximos 10 días</p>
+                </div>
+
+                @if (cargandoTurnos()) {
+                    <div class="turnos-loading">
+                        <div class="spinner"></div>
+                        <p>Cargando turnos disponibles...</p>
+                    </div>
+                } @else if (turnosAbiertos().length === 0) {
+                    <div class="turnos-empty">
+                        <div class="empty-icon">🎾</div>
+                        <h3>No hay turnos disponibles</h3>
+                        <p>Actualmente no hay partidos abiertos en tu zona</p>
+                    </div>
+                } @else {
+                    <div class="turnos-top3">
+                        @for (turno of turnosTop3(); track turno.id) {
+                            <app-turno-card 
+                                [turno]="turno" 
+                                [compact]="true"
+                                (unirse)="unirme($event)">
+                            </app-turno-card>
                         }
                     </div>
-                </section>
-            }
+
+                    @if (turnosAbiertos().length > 3) {
+                        <div class="ver-mas-container">
+                            <button class="btn-ver-mas" (click)="verTodosTurnos()">
+                                Ver todos los turnos disponibles ({{ turnosAbiertos().length }})
+                                <span class="arrow">→</span>
+                            </button>
+                        </div>
+                    }
+                }
+            </section>
 
             @if (error()) {
                 <div class="toast">{{ error() }}</div>
             }
         }
+
+        <app-turnos-modal
+            [turnos]="turnosAbiertos()"
+            [visible]="modalVisible()"
+            (close)="cerrarModal()"
+            (unirse)="unirme($event)">
+        </app-turnos-modal>
     </main>
 </div>

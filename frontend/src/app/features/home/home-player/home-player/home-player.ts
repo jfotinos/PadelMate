@@ -3,31 +3,38 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DonutStats } from './ui/donut-stats/donut-stats';
 import { HomePlayerService } from '../home-player.service';
+import { TurnoAbiertoService } from '../services/turno-abierto.service';
 import { formatSpanFechaHora } from '../../../../shared/utils/date-format';
+import { TurnoAbierto } from '../../../../shared/models/turno.model';
+import { JugadorMe, ProximaReserva, StatsJugador } from '../../../../shared/models/jugador.model';
+import { TurnoCardComponent } from './ui/turno-card/turno-card';
+import { TurnosModalComponent } from './ui/turnos-modal/turnos-modal';
+import { NotificationService } from '../../../../core/services/notification.service';
 
 @Component({
   selector: 'app-home-player',
   standalone: true,
-  imports: [CommonModule, RouterModule, DonutStats],
+  imports: [CommonModule, RouterModule, DonutStats, TurnoCardComponent, TurnosModalComponent],
   templateUrl: './home-player.html',
   styleUrl: './home-player.scss',
 })
 export class HomePlayer {
   private api = inject(HomePlayerService);
+  private turnoService = inject(TurnoAbiertoService);
+  private notif = inject(NotificationService);
 
   cargando = signal(true);
+  cargandoTurnos = signal(false);
   error = signal<string | null>(null);
+  modalVisible = signal(false);
 
-  me = signal<{ nombre: string; email: string; avatarUrl?: string } | null>(null);
-  prox = signal<{ club: string; cancha: string; fecha: string; hora: string } | null>(null);
+  me = signal<JugadorMe | null>(null);
+  prox = signal<ProximaReserva | null>(null);
   turnos = signal<{ id: number; club: string; nivel?: string; hora: string }[]>([]);
-  stats = signal<{
-    jugados: number;
-    ganados: number;
-    perdidos: number;
-    racha: ('G' | 'P')[];
-    winrate: number;
-  } | null>(null);
+  stats = signal<StatsJugador | null>(null);
+
+  turnosAbiertos = signal<TurnoAbierto[]>([]);
+  turnosTop3 = computed(() => this.turnosAbiertos().slice(0, 3));
 
   saludo = computed(() => {
     const nombre = this.me()?.nombre || 'Invitado'.split(' ')[0];
@@ -41,6 +48,7 @@ export class HomePlayer {
 
   constructor() {
     this.load();
+    this.loadTurnosAbiertos();
   }
 
   load() {
@@ -62,14 +70,56 @@ export class HomePlayer {
     });
   }
 
+  loadTurnosAbiertos() {
+    this.cargandoTurnos.set(true);
+    this.turnoService.getTurnosAbiertos().subscribe({
+      next: (turnos) => {
+        this.turnosAbiertos.set(turnos);
+        this.cargandoTurnos.set(false);
+      },
+      error: (err) => {
+        console.error('Error al cargar turnos abiertos:', err);
+        this.notif.error('No se pudieron cargar los turnos disponibles');
+        this.cargandoTurnos.set(false);
+      },
+    });
+  }
+
   fFechaHora(fecha: string, hora: string) {
     return formatSpanFechaHora(fecha, hora);
   }
+  
   verDetailsReserva() {
     /* this.router.navigateByUrl('/reservas/123'); */
   } //ruta de reserva
+  
   unirme(turnoId: number) {
-    console.log('Unirme al turno', turnoId);
+    console.log('Solicitar unirse al turno', turnoId);
+    const idJugador = this.me()?.id || 0;
+    
+    if (!idJugador) {
+      this.notif.error('Debes iniciar sesión para unirte a un turno');
+      return;
+    }
+
+    this.turnoService.solicitarUnirse({ idTurno: turnoId, idJugador }).subscribe({
+      next: () => {
+        this.notif.success('Solicitud enviada correctamente', 'El organizador recibirá tu solicitud');
+        this.loadTurnosAbiertos(); 
+      },
+      error: (err) => {
+        console.error('Error al solicitar unirse:', err);
+        this.notif.error('No se pudo enviar la solicitud', err.error?.message || 'Intenta nuevamente');
+      },
+    });
+  }
+
+  verTodosTurnos() {
+    this.modalVisible.set(true);
+  }
+
+  cerrarModal() {
+    this.modalVisible.set(false);
   }
   goInicio() {
     console.log('Ir a inicio');
