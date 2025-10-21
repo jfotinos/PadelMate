@@ -316,17 +316,6 @@
     }
 }
 
-.toast {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    background: #ff3b30;
-    color: #fff;
-    padding: 12px 16px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-}
-
 @media (max-width: 1000px) {
     .cards {
         grid-template-columns: 1fr;
@@ -334,5 +323,108 @@
 
     .stats {
         grid-template-columns: 1fr;
+    }
+}
+
+// Sección turnos abiertos:
+.turnos-section {
+    margin-top: 0.5rem;
+
+    .section-header {
+        margin-bottom: 1.5rem;
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+    }
+
+    .turnos-loading,
+    .turnos-empty {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        text-align: center;
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(126, 211, 33, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        h3 {
+            color: var(--text);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+    }
+
+    .turnos-top3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.25rem;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .ver-mas-container {
+        text-align: center;
+        margin-top: 0;
+
+        .btn-ver-mas {
+            background: linear-gradient(135deg, var(--accent) 0%, #7ed321 100%);
+            border: none;
+            color: #ffffff;
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            &:hover {
+                background: linear-gradient(135deg, #7ed321 0%, #5fa319 100%);
+                color: #000;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 16px rgba(183, 255, 45, 0.3);
+            }
+
+            .icon {
+                font-size: 1.25rem;
+            }
+        }
     }
 }

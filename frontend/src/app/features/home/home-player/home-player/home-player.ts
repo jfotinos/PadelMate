@@ -94,22 +94,25 @@ export class HomePlayer {
   } //ruta de reserva
   
   unirme(turnoId: number) {
-    console.log('Solicitar unirse al turno', turnoId);
-    const idJugador = this.me()?.id || 0;
+    const jugador = this.me();
     
-    if (!idJugador) {
-      this.notif.error('Debes iniciar sesión para unirte a un turno');
+    if (!jugador?.id) {
+      this.notif.error('Debes iniciar sesión');
       return;
     }
 
-    this.turnoService.solicitarUnirse({ idTurno: turnoId, idJugador }).subscribe({
+    this.turnoService.solicitarUnirse({ idTurno: turnoId, idJugador: jugador.id }).subscribe({
       next: () => {
-        this.notif.success('Solicitud enviada correctamente', 'El organizador recibirá tu solicitud');
-        this.loadTurnosAbiertos(); 
+        this.notif.success('Solicitud enviada correctamente');
+        this.turnosAbiertos.update(turnos => 
+          turnos.map(t => 
+            t.id === turnoId ? { ...t, slotsOcupados: t.slotsOcupados + 1 } : t
+          )
+        );
       },
       error: (err) => {
         console.error('Error al solicitar unirse:', err);
-        this.notif.error('No se pudo enviar la solicitud', err.error?.message || 'Intenta nuevamente');
+        this.notif.error(err.error?.message || 'No se pudo enviar la solicitud');
       },
     });
   }

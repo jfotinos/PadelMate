@@ -15,11 +15,23 @@ export class TurnoCardComponent {
   @Output() unirse = new EventEmitter<number>();
 
   get slotsDisponibles(): number {
-    return this.turno.slotsTotal - this.turno.slotsOcupados;
+    const slotsReales = this.turno.slotsTotal - 1;
+    const ocupados = Math.max(0, this.turno.slotsOcupados - 1);
+    return Math.max(0, slotsReales - ocupados);
   }
 
   get porcentajeOcupacion(): number {
-    return Math.round((this.turno.slotsOcupados / this.turno.slotsTotal) * 100);
+    const slotsReales = Math.max(1, this.turno.slotsTotal - 1);
+    const ocupados = Math.max(0, this.turno.slotsOcupados - 1);
+    return Math.round((ocupados / slotsReales) * 100);
+  }
+
+  get slotsOcupadosDisplay(): number {
+    return Math.max(0, this.turno.slotsOcupados - 1);
+  }
+
+  get slotsTotalDisplay(): number {
+    return Math.max(1, this.turno.slotsTotal - 1);
   }
 
   get fechaFormateada(): string {

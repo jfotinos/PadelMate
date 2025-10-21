@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { TurnoService } from '../service/turno.service';
-import { CreateTurnoDto, GetTurnosDto, ResponseGetTurnosDto, ResponseTurnoDto } from '../dto/turno.dto';
+import { CreateTurnoDto, GetTurnosDto, ResponseGetTurnosDto, ResponseTurnoDto, ResponseTurnoDetalladoDto } from '../dto/turno.dto';
 import { TipoTurno } from '../entity/turno.entity';
 import { Turno } from '../entity/turno.entity';
 
@@ -61,9 +61,9 @@ export class TurnoController {
      * Ejemplo: GET /api/turnos/tipo/abierto
      */
     @Get('tipo/:tipo')
-    async getTurnosByTipo(@Param('tipo') tipo: TipoTurno): Promise<ResponseTurnoDto[]> {
+    async getTurnosByTipo(@Param('tipo') tipo: TipoTurno): Promise<ResponseTurnoDetalladoDto[]> {
         const turnos = await this.turnoService.getByTipo(tipo);
-        return turnos.map((t) => ResponseTurnoDto.fromEntity(t));
+        return turnos.map((t) => ResponseTurnoDetalladoDto.fromEntity(t));
     }
 
     /**

@@ -62,7 +62,7 @@ export class TurnoRepository {
     try {
       return await this.turnoRepository.find({
         where: { tipo },
-        relations: ['cancha', 'detalles'],
+        relations: ['cancha', 'cancha.club', 'detalles', 'detalles.jugador'],
       });
     } catch (error) {
       throw new InternalServerErrorException('Error al obtener los turnos por tipo');

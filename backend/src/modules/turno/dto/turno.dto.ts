@@ -56,6 +56,74 @@ export class ResponseTurnoDto {
     }
 }
 
+export class ResponseTurnoDetalladoDto {
+    id: number;
+    idCancha: number;
+    fecha: string;
+    horaInicio: string;
+    horaFin: string;
+    tipo: TipoTurno;
+    slotsTotal: number;
+    idUsuario: number;
+    cancha?: {
+        id: number;
+        nombre: string;
+        tipo?: string;
+        club?: {
+            id: number;
+            nombreClub: string;
+            direccion?: string;
+            imagen?: string;
+        };
+    };
+    detalles?: {
+        id: number;
+        idJugador: number;
+        estado: string;
+        fechaSolicitud: Date;
+        jugador?: {
+            id: number;
+            nombre: string;
+            categoria?: string;
+        };
+    }[];
+
+    static fromEntity(turno: Turno): ResponseTurnoDetalladoDto {
+        return {
+            id: turno.id,
+            idCancha: turno.idCancha,
+            fecha: turno.fecha,
+            horaInicio: turno.horaInicio,
+            horaFin: turno.horaFin,
+            tipo: turno.tipo,
+            slotsTotal: turno.slotsTotal,
+            idUsuario: turno.idUsuario,
+            cancha: turno.cancha ? {
+                id: turno.cancha.id,
+                nombre: turno.cancha.nombre,
+                tipo: turno.cancha.tipo,
+                club: turno.cancha.club ? {
+                    id: turno.cancha.club.id,
+                    nombreClub: turno.cancha.club.nombreClub,
+                    direccion: turno.cancha.club.direccion,
+                    imagen: turno.cancha.club.imagen,
+                } : undefined,
+            } : undefined,
+            detalles: turno.detalles ? turno.detalles.map(d => ({
+                id: d.id,
+                idJugador: d.idJugador,
+                estado: d.estado,
+                fechaSolicitud: d.fechaSolicitud,
+                jugador: d.jugador ? {
+                    id: d.jugador.id,
+                    nombre: d.jugador.nombre,
+                    categoria: d.jugador.categoria,
+                } : undefined,
+            })) : undefined,
+        };
+    }
+}
+
 
 export class GetTurnosDto {
     @IsInt({ message: 'El idClub debe ser un número entero' })

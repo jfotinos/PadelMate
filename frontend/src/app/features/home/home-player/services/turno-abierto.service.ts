@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { TurnoAbierto, DetalleTurno, SolicitudUnirseDto, TurnosAbiertosFiltros } from '../../../../shared/models/turno.model';
 
@@ -36,19 +36,35 @@ export class TurnoAbiertoService {
   }
 
   solicitarUnirse(dto: SolicitudUnirseDto): Observable<DetalleTurno> {
-    return this.http.post<DetalleTurno>(`${API_BASE}/detalle-turno/solicitar`, dto);
+    return this.http.post<DetalleTurno>(`${API_BASE}/detalle-turno/solicitar`, dto, {
+      withCredentials: true,
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    }).pipe(
+      catchError(err => {
+        console.error('Error en solicitarUnirse:', err);
+        return throwError(() => err);
+      })
+    );
   }
 
   getMisSolicitudes(idJugador: number): Observable<DetalleTurno[]> {
-    return this.http.get<DetalleTurno[]>(`${API_BASE}/detalle-turno/jugador/${idJugador}`);
+    return this.http.get<DetalleTurno[]>(`${API_BASE}/detalle-turno/jugador/${idJugador}`, {
+      withCredentials: true
+    });
   }
 
   cancelarSolicitud(idDetalle: number): Observable<DetalleTurno> {
-    return this.http.patch<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}/cancelar`, {});
+    return this.http.patch<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}/cancelar`, {}, {
+      withCredentials: true
+    });
   }
 
   getDetalleTurno(idDetalle: number): Observable<DetalleTurno> {
-    return this.http.get<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}`);
+    return this.http.get<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}`, {
+      withCredentials: true
+    });
   }
 
   private formatDate(date: Date): string {

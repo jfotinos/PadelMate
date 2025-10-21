@@ -50,7 +50,6 @@ services:
       - /usr/src/app/node_modules
     depends_on:
       - backend
-    command: npm run start -- --host 0.0.0.0
 
 
 volumes:
