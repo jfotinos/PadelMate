@@ -5,7 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 import { Club } from 'src/modules/club/entity/club.entity';
-import { ClubHorario } from 'src/modules/club/entity/club.schedule.entity';
+import { HorarioClub } from 'src/modules/horarioClub/entity/horario-club.entity';
 import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
 import { Turno } from 'src/modules/turno/entity/turno.entity';
 import { DetalleTurno } from 'src/modules/reserva/entities/reserva.entity';
@@ -17,7 +17,7 @@ export class HealthService {
     @InjectRepository(Usuario) private readonly usuarioRepo: Repository<Usuario>,
     @InjectRepository(Jugador) private readonly jugadorRepo: Repository<Jugador>,
     @InjectRepository(Club) private readonly clubRepo: Repository<Club>,
-    @InjectRepository(ClubHorario) private readonly horarioRepo: Repository<ClubHorario>,
+    @InjectRepository(HorarioClub) private readonly horarioRepo: Repository<HorarioClub>,
     @InjectRepository(Cancha) private readonly canchaRepo: Repository<Cancha>,
     @InjectRepository(Turno) private readonly turnoRepo: Repository<Turno>,
     @InjectRepository(DetalleTurno) private readonly detalleRepo: Repository<DetalleTurno>,

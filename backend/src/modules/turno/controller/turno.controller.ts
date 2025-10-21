@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { TurnoService } from '../service/turno.service';
-import { CreateTurnoDto, ResponseTurnoDto } from '../dto/turno.dto';
+import { CreateTurnoDto, GetTurnosDto, ResponseGetTurnosDto, ResponseTurnoDto } from '../dto/turno.dto';
 import { TipoTurno } from '../entity/turno.entity';
 import { Turno } from '../entity/turno.entity';
 
@@ -76,7 +76,7 @@ export class TurnoController {
         @Body() dto: CreateTurnoDto
     ): Promise<any> {
         const userId = req.user.sub;
-        return this.turnoService.createTurno(userId, dto);
+        return this.turnoService.createTurnos(userId, dto);
     }
 
     /**
@@ -87,5 +87,14 @@ export class TurnoController {
     async deleteTurno(@Param('id', ParseIntPipe) id: number): Promise<{ message: string }> {
         await this.turnoService.deleteById(id);
         return { message: `Turno con ID ${id} eliminado correctamente` };
+    }
+
+    /**
+     * * Obtener turnos disponibles/reservados para un club en una fecha específica 
+     */
+    @Post('getTurnos')
+    async getTurnos(@Body() body: GetTurnosDto): Promise<ResponseGetTurnosDto[]> {
+        const { idClub, fecha } = body;
+        return await this.turnoService.getTurnos(idClub, fecha);
     }
 }

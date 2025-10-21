@@ -4,6 +4,7 @@ import { UsuarioSeed } from './usuario/usuario.seed';
 import { ClubSeed } from './club/club.seed';
 import { CanchaSeed } from './cancha/cancha.seed';
 import { CiudadSeed } from './ciudad/ciudad.seed';
+import { HorarioClubSeed } from './horario-club/horario-club.seed';
 
 
 @Injectable()
@@ -14,10 +15,11 @@ export class RunSeedsService {
 
     async run() {
         this.logger.log('🚀 Ejecutando seeds...');
-        await CiudadSeed.run(this.dataSource); 
-        await UsuarioSeed.run(this.dataSource); 
-        await ClubSeed.run(this.dataSource); 
-        await CanchaSeed.run(this.dataSource); 
+        await CiudadSeed.run(this.dataSource);
+        await UsuarioSeed.run(this.dataSource);
+        await ClubSeed.run(this.dataSource);
+        await CanchaSeed.run(this.dataSource);
+        await HorarioClubSeed.run(this.dataSource);
         this.logger.log('🎉 Seeds completados');
     }
 }
