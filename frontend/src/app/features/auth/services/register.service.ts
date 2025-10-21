@@ -14,7 +14,7 @@ export interface RegisterRequest {
 })
 export class RegisterService {
 
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = '/api'; // Usa proxy
 
   constructor(private http: HttpClient) { }
 

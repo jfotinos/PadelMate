@@ -6,7 +6,7 @@ import { tap } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly apiUrl = 'http://localhost:3000/auth/login';
+  private readonly apiUrl = '/auth/login'; // Usa proxy
 
   constructor(private http: HttpClient, private router: Router) {}
 

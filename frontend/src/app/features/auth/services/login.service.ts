@@ -9,7 +9,7 @@ export interface LoginResponse { token?: string; user?: any; message?: string; }
     providedIn: 'root'
 })
 export class LoginService {
-    private apiUrl = 'http://localhost:3000/api/auth';
+    private apiUrl = '/api/auth'; // Usa proxy
 
     constructor(private http: HttpClient) {}
 

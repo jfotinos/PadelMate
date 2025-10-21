@@ -25,7 +25,7 @@ export interface Club {
 })
 export class ClubService {
 
-    private apiUrl = 'http://localhost:3000/api/club';
+    private apiUrl = '/api/club'; // Usa proxy
 
     constructor(private http: HttpClient) { }
 

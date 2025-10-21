@@ -13,7 +13,7 @@ export interface Ciudad {
     providedIn: 'root'
 })
 export class CiudadService {
-    private apiUrl = 'http://localhost:3000/api/ciudad';
+    private apiUrl = '/api/ciudad'; // Usa proxy
 
     constructor(private http: HttpClient) { }
 
