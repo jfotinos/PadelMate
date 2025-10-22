@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ReservaService {
-  private apiUrl = '/api'; // Usa proxy para redirigir a localhost:3000
+  private apiUrl = 'http://localhost:3000/api'; // Usa proxy para redirigir a localhost:3000
 
   constructor(private http: HttpClient) {}
 

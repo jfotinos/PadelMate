@@ -106,7 +106,7 @@ export class Calendario implements OnInit {
     private reservaService: ReservaService,
     private authService: AuthService,
     private notificationService: NotificationService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadTurnos();
@@ -117,7 +117,7 @@ export class Calendario implements OnInit {
       next: (turnos) => {
         this.turnos = turnos;
         this.updateCalendarEvents();
-        
+
       },
       error: (err) => {
         console.error('Error cargando turnos:', err);
@@ -136,7 +136,7 @@ export class Calendario implements OnInit {
   }
 
   private updateCalendarEvents(): void {
-    
+
     this.cdr.detectChanges();
   }
 
@@ -243,32 +243,35 @@ export class Calendario implements OnInit {
     this.pendingReservation = null;
   }
 
-  confirmarReserva(): void {
+  async confirmarReserva(): Promise<void> {
+    alert('Funcionalidad de reserva en desarrollo.');
     if (this.selectedReservations.length > 0) {
-      const turnoPromises = this.selectedReservations.map(res => {
-        const [horaInicio, horaFin] = res.time.split(' - ');
-        const dto = {
-          idCancha: res.court.id,
-          fecha: res.date,
-          horaInicio,
-          horaFin,
-          tipo: res.tipo,
-          slotsTotal: res.tipo === 'abierto' ? 4 : 1 // Ejemplo: 4 slots para abierto, 1 para cerrado
-        };
-        return this.turnoService.createTurno(dto).toPromise();
-      });
+      return await this.turnoService.createTurno();
 
-      Promise.all(turnoPromises).then(() => {
-        this.notificationService.success(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
-        this.selectedReservations = [];
-        this.loadTurnos(); 
-        if (this.selectedDate) {
-          this.updateSlotsAvailability(this.selectedDate);
-        }
-      }).catch(err => {
-        console.error('Error creando turnos:', err);
-        this.notificationService.error('Error al crear turnos');
-      });
+      // const turnoPromises = this.selectedReservations.map(async res => {
+      //   const [horaInicio, horaFin] = res.time.split(' - ');
+      //   const dto = {
+      //     idCancha: res.court.id,
+      //     fecha: res.date,
+      //     horaInicio,
+      //     horaFin,
+      //     tipo: res.tipo,
+      //     slotsTotal: res.tipo === 'abierto' ? 4 : 1 // Ejemplo: 4 slots para abierto, 1 para cerrado
+      //   };
+
+      // });
+
+      // Promise.all(turnoPromises).then(() => {
+      //   this.notificationService.success(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
+      //   this.selectedReservations = [];
+      //   this.loadTurnos();
+      //   if (this.selectedDate) {
+      //     this.updateSlotsAvailability(this.selectedDate);
+      //   }
+      // }).catch(err => {
+      //   console.error('Error creando turnos:', err);
+      //   this.notificationService.error('Error al crear turnos');
+      // });
     } else {
       this.notificationService.warn('Por favor, selecciona al menos una fecha, cancha y hora.');
     }
