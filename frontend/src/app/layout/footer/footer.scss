@@ -1,18 +1,21 @@
-:root {
-    --dark-bg: #1e1e1e;
-    --muted-color: #b3b3b3;
-}
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
 
 .footer-padelmate {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: #2e2e2e; /* mismo color que sidebar */
-    color: #c3c3c3; /* gris más claro para texto */
+    background-color: v.$color-bg-panel;
+    color: v.$color-text-link;
     text-align: center;
-    padding: 0.75rem;
-    font-size: 0.875rem;
-    z-index: 1000;
-    margin-top: 40px;
+    padding: v.$spacing-sm;
+    font-size: v.$font-size-sm;
+    z-index: v.$z-index-footer; 
+    padding-left: v.$layout-sidebar-width;
+
+    // (Asegúrate de que el media query también lo respete)
+    @include m.breakpoint-down(m.$bp-md) {
+      padding-left: 0; 
+    }
 }

@@ -1,139 +1,123 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.register-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .register-container {
+  @include m.panel-base(
+    $padding: v.$spacing-xl,
+    $radius: v.$border-radius-xl 
+  );
   max-width: 500px;
-  margin: 3rem auto;
-  padding: 2rem;
-  border-radius: var(--radius);
-  background-color: var(--bg-card);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+  margin: v.$spacing-xxl auto;
+  box-shadow: v.$box-shadow-strong;
   position: relative;
 }
 
 .back-button {
   background: none;
   border: none;
-  color: var(--muted);
+  color: v.$color-text-muted;
   font-size: 1.5rem;
   cursor: pointer;
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 0.5rem;
+  top: v.$spacing-md;
+  left: v.$spacing-md;
+  padding: v.$spacing-sm;
   transition: color 0.2s ease;
-}
+  @include m.flex-center;
 
-.back-button:hover {
-  color: var(--text);
+  &:hover {
+    color: v.$color-text-light;
+  }
 }
 
 h2 {
   text-align: center;
-  font-size: 1.8rem;
   margin-bottom: 0.5rem;
-  color: var(--text);
 }
 
 .subtitle {
-  text-align: center;
-  color: var(--muted);
   margin-bottom: 2rem;
-  font-size: 1rem;
-  font-weight: 400;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: v.$spacing-md;
 }
 
 input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid #666;
-  border-radius: 8px;
-  background-color: var(--bg-card);
-  color: var(--text);
-  font-size: 1rem;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease;
-}
+  @include m.form-input-base;
+  border-radius: v.$border-radius-sm;
+  background-color: v.$color-bg-panel;
 
-input:focus {
-  outline: none;
-  border-color: var(--green);
-}
+  &:focus {
+    border-color: v.$color-accent;
+  }
 
-input::placeholder {
-  color: var(--muted);
-  opacity: 0.8;
+  &.ng-invalid.ng-touched {
+    @include m.form-input-invalid;
+  }
 }
 
 .btn-register {
+  @include m.button-base(
+    $padding: v.$spacing-base,
+    $radius: v.$border-radius-sm
+  );
+  @include m.button-variant(
+    $bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-primary
+  );
+
   width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
-  background-color: var(--green);
-  color: #000000;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  margin: 1.5rem 0 0.5rem;
-  transition: all 0.2s ease;
+  margin: v.$spacing-md 0 v.$spacing-sm;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.btn-register:disabled {
-  background-color: #333;
-  color: #666;
-  cursor: not-allowed;
-}
-
-.btn-register:not(:disabled):hover {
-  background-color: #a4ff00;
-  transform: translateY(-1px);
-}
-
 .error {
-  color: #ff6b6b;
-  font-size: 0.8rem;
+  @include m.validation-text;
   margin-top: -0.5rem;
-  text-align: left;
-  padding-left: 0.5rem;
 }
 
 .role-label {
   display: block;
   text-align: center;
-  margin: 0.5rem 0 1rem;
-  color: var(--muted);
-  font-weight: 500;
+  margin: v.$spacing-sm 0 v.$spacing-md;
+  color: v.$color-text-muted;
+  font-weight: v.$font-weight-medium;
   position: relative;
-  padding-top: 1.5rem;
+  padding-top: v.$spacing-lg;
+
+  // Divisor de línea
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 1px;
+    background-color: v.$color-border-input;
+    opacity: 1;
+  }
 }
 
-.role-label::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  height: 1px;
-  background-color: #666;
-  opacity: 1;
-}
 
 .role-buttons {
   display: flex;
   justify-content: center;
   gap: 0;
-  margin-bottom: 1.5rem;
-  border: 1px solid #666666;
-  border-radius: 8px;
+  margin-bottom: v.$spacing-lg;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$border-radius-sm;
   overflow: hidden;
   width: 100%;
   margin-left: auto;
@@ -142,51 +126,52 @@ input::placeholder {
 }
 
 .btn-role {
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: v.$spacing-base v.$spacing-md;
+  border-radius: v.$border-radius-sm;
+  font-weight: v.$font-weight-medium;
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.4s ease;
+  transition: all 0.3s ease;
   font-size: 0.9rem;
   min-width: 120px;
   flex: 1;
   text-align: center;
-}
 
-.btn-role.default-jugador {
-  background: var(--green);
-  color: #000000;
-}
+  &.default-jugador {
+    background: v.$color-accent;
+    color: v.$color-bg-dark;
+  }
 
-.btn-role.active {
-  background-color: var(--green);
-  color: #000000;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
+  &.active {
+    background-color: v.$color-accent;
+    color: v.$color-bg-dark;
+    transform: translateY(-1px);
+    box-shadow: v.$box-shadow-soft;
+  }
 
-.btn-role:not(.active):not(.default-jugador) {
-  background: #000000;
-  color: #ffffff;
-}
+  &:not(.active):not(.default-jugador) {
+    background: v.$color-bg-dark;
+    color: v.$color-text-light;
+  }
 
-.btn-role:hover {
-  transform: translateY(-3px);
-  opacity: 0.9;
+  &:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
 }
 
 footer {
   text-align: center;
-  margin: 2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: v.$color-text-muted;
+  font-size: v.$font-size-sm;
   line-height: 1.4;
   opacity: 0.7;
-}
+  margin-top: auto; 
+  padding: v.$spacing-xl;
 
-footer br {
-  display: block;
-  content: "";
-  margin: 0.5rem 0;
+  br {
+    display: block;
+    content: "";
+    margin: v.$spacing-sm 0;
+  }
 }

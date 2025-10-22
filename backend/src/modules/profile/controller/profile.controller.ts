@@ -4,7 +4,7 @@ import { AuthGuard } from "@nestjs/passport";
 import { UpdateProfileDto } from "../dto/update-profile.dto";
 
 @Controller("profile")
-@UseGuards(AuthGuard("jwt"))
+// @UseGuards(AuthGuard("jwt"))
 export class ProfileController {
     constructor(private readonly service: ProfileService) {}
 

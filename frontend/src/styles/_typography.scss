@@ -1,0 +1,80 @@
+// =========================================================================
+// ARCHIVO DE TIPOGRAFÍA (_typography.scss)
+// =========================================================================
+
+@use 'variables' as v;
+
+// 1. Encabezados (h1-h6)
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: v.$spacing-md;
+  font-weight: v.$font-weight-bold;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.25rem; // ~36px (ej. títulos principales)
+  font-weight: v.$font-weight-black;
+}
+
+h2 {
+  font-size: 1.75rem; // ~28px (ej. login, register, section titles)
+}
+
+h3 {
+  font-size: 1.25rem; // ~20px (ej. card titles, form sections)
+}
+
+h4 {
+  font-size: 1.125rem; // ~18px
+}
+
+h5 {
+  font-size: 1rem; // ~16px
+}
+
+h6 {
+  font-size: 0.875rem; // ~14px
+}
+
+// 2. Párrafos
+p {
+  margin-bottom: v.$spacing-sm; // Espacio inferior por defecto
+  
+  // No deja que los párrafos vacíos ocupen espacio
+  &:empty {
+    margin: 0;
+  }
+}
+
+// 3. Etiquetas de Formulario
+// (Unificando .form-group label)
+label {
+  display: block;
+  font-size: 0.875rem; // 14px
+  font-weight: v.$font-weight-medium;
+  color: v.$color-text-light;
+  margin-bottom: v.$spacing-sm;
+}
+
+// 4. Clases de utilidad de texto
+// (Para .lead, .subtitle, .muted)
+
+.lead {
+  font-size: 1.125rem;
+  color: v.$color-text-muted;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: v.$color-text-muted;
+  text-align: center;
+  font-weight: v.$font-weight-normal;
+}
+
+.text-muted {
+  color: v.$color-text-muted !important;
+}
+
+.text-primary {
+  color: v.$color-primary !important;
+}

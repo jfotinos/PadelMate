@@ -1,20 +1,22 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+$home-glow-shadow: 0 6px 16px rgba(v.$color-accent, 0.4);
+
 .page {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: v.$layout-max-width;
   margin: auto;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  color: var(--text);
-  background: var(--bg);
 }
 
 .navbar {
-  background: var(--bg);
-  color: var(--text);
-  margin-bottom: 22px;
+  background: v.$color-bg-dark;
+  color: v.$spacing-lg;
   border: none;
-  padding: 32px 32px 0 32px;
+  padding: v.$spacing-xl v.$spacing-xl 0 v.$spacing-xl;
 }
 
 .navbar-toggler {
@@ -23,99 +25,94 @@
 }
 
 .navbar-toggler-icon {
+  $icon-color: #{v.$color-text-muted};
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 .navbar-collapse {
-  background: var(--bg);
-  border-radius: var(--radius);
+  background: v.$color-bg-dark;
+  border-radius: v.$border-radius-xl;
 }
 
-@media (max-width: 991px) {
+// Responsive del Navbar
+@include m.breakpoint-down(991px) {
   .navbar-collapse {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: v.$box-shadow-medium;
   }
 }
 
 .navbar-nav {
-  padding: 10px;
+  padding: v.$spacing-sm;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  @include m.flex-center($justify: 'flex-start');
+  gap: v.$spacing-sm;
   text-decoration: none;
-  font-weight: 700;
-  color: var(--text);
+  font-weight: v.$font-weight-bold;
+  color: v.$color-text-light;
 }
 
 .logo {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: v.$border-radius-circle;
   object-fit: cover;
 }
 
 .header-actions {
   display: flex;
-  gap: 12px;
+  gap: v.$spacing-md;
 }
 
 .btn {
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
+  @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-pill);
+  font-weight: v.$font-weight-medium;
 }
 
 .btn-light {
-  background: #ffffff0f;
-  color: var(--text);
-  box-shadow: 2px 2px 4px rgba(128, 128, 128, 0.5);
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.4s ease;
-}
+  background: rgba(v.$color-text-light, 0.06);
+  color: v.$color-text-light;
+  box-shadow: v.$box-shadow-soft;
 
-.btn-light:hover {
-  background-color: #ffffff0f;
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(255, 255, 0, 0.6);
-
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $home-glow-shadow;
+  }
 }
 
 .btn-primary {
-  background: var(--green);
-  color: #062200;
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.4s ease;
+  @include m.button-variant($bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-accent );
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $home-glow-shadow;
+  }
 }
 
-.btn-primary:hover {
-  background-color: #8be000;
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(255, 255, 0, 0.6);
-}
-
+// Contenido Principal
 main {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 32px;
+  padding: 0 v.$spacing-xl;
 }
 
 .hero {
   position: relative;
-  border-radius: var(--radius);
+  border-radius: v.$border-radius-xl;
   min-height: 320px;
   display: flex;
   align-items: center;
-  padding: 44px;
+  padding: (v.$spacing-xl * 1.5);
   background-image: url("/hero.png");
   background-size: cover;
   background-position: center;
@@ -127,85 +124,79 @@ main {
   max-width: 1100px;
 }
 
-h1 {
-  margin: 0 0 16px 0;
-  font-size: 64px;
+.hero h1 {
+  margin: 0 0 v.$spacing-md 0;
+  font-size: 4rem;
   line-height: 1;
-  color: var(--text);
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
-  padding-bottom: 10px;
+  padding-bottom: v.$spacing-sm;
 }
 
-.lead {
-  margin: 0 0 20px 0;
+.hero .lead {
+  margin: 0 0 v.$spacing-lg 0;
   max-width: 720px;
-  color: var(--text);
-  font-size: 16px;
+  color: v.$color-text-light;
+  font-size: v.$font-size-base;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
 }
 
 .reserva-row {
   display: flex;
-  gap: 12px;
+  gap: v.$spacing-md;
 }
 
 .reserva-btn {
-  background: var(--green);
-  color: #062200;
-  border-radius: 12px;
-  padding: 14px 22px;
-  font-weight: 700;
+  @include m.button-base($padding: 14px 22px, $radius: v.$border-radius-md);
+  @include m.button-variant($bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-accent );
   text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.4s ease;
+  font-weight: v.$font-weight-bold;
 
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $home-glow-shadow;
+  }
 }
 
-.reserva-btn:hover {
-  background-color: #8be000;
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(255, 255, 0, 0.6);
-}
 
 footer {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: v.$layout-max-width;
   margin: auto;
-  padding: 18px 32px 32px;
-  background: var(--bg);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: v.$spacing-lg v.$spacing-xl v.$spacing-xl;
+  background: v.$color-bg-dark;
+  border-top: 1px solid v.$color-border-light;
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 0.875rem;
+  color: v.$color-text-muted;
 }
 
 /* Responsive */
-@media (max-width: 900px) {
-  h1 {
-    font-size: 44px;
+@include m.breakpoint-down(900px) {
+  .hero h1 {
+    font-size: 2.75rem;
   }
 
   .hero {
-    padding: 28px;
+    padding: v.$spacing-xl;
   }
 }
 
-@media (max-width: 600px) {
-  h1 {
-    font-size: 34px;
+
+@include m.breakpoint-down(600px) {
+  .hero h1 {
+    font-size: 2.125rem;
   }
 
   .hero {
-    padding: 20px;
+    padding: v.$spacing-lg;
   }
-}
 
-@media (max-width: 600px) {
   footer {
     flex-direction: column;
-    gap: 12px;
+    gap: v.$spacing-md;
     text-align: center;
   }
 }

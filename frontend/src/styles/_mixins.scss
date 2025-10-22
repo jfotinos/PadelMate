@@ -1,0 +1,137 @@
+// =========================================================================
+// ARCHIVO DE MIXINS GLOBALES (_mixins.scss)
+// =========================================================================
+
+// Importamos las variables para poder usarlas dentro de los mixins
+@use 'variables' as v;
+
+// -------------------------------------------------------------------------
+// 1. RESPONSIVE (BREAKPOINTS)
+// -------------------------------------------------------------------------
+// Definimos los puntos de corte más comunes
+$bp-lg: 1000px; // Pantallas grandes
+$bp-md: 768px;  // Tablets
+$bp-sm: 576px;  // Móviles grandes
+$bp-xs: 450px;  // Móviles pequeños
+
+// Mixin para "mobile-first" (min-width)
+@mixin breakpoint-up($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Mixin para "desktop-down" (max-width)
+@mixin breakpoint-down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+// -------------------------------------------------------------------------
+// 2. PANELES / TARJETAS
+// -------------------------------------------------------------------------
+// (Reemplaza a .form-section, .card, .panel, .cancha-card, .register-container, etc.).
+// Es un contenedor base.
+@mixin panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg) {
+  background-color: v.$color-bg-panel;
+  border-radius: $radius;
+  padding: $padding;
+  box-shadow: v.$box-shadow-soft;
+  width: 100%;
+}
+
+// -------------------------------------------------------------------------
+// 3. BOTONES
+// -------------------------------------------------------------------------
+
+// Mixin base de los botones: resetea estilos y define la forma.
+@mixin button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-pill) {
+  padding: $padding;
+  border-radius: $radius;
+  border: none;
+  cursor: pointer;
+  font-weight: v.$font-weight-bold;
+  font-size: v.$font-size-base;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// Mixin de boton variante: define los colores.
+// (Reemplaza a .submit-btn, .btn-primary, .btn-accent, .btn-register)
+@mixin button-variant($bg, $text, $bg-hover) {
+  background-color: $bg;
+  color: $text;
+
+  &:hover:not(:disabled) {
+    background-color: $bg-hover;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    background-color: v.$color-border;
+    color: v.$color-text-muted;
+  }
+}
+
+// -------------------------------------------------------------------------
+// 4. INPUTS DE FORMULARIO
+// -------------------------------------------------------------------------
+// (Reemplaza a .form-group input, .form-group textarea, .search-input, etc.)
+@mixin form-input-base ($padding: v.$spacing-md){
+  width: 100%;
+  padding: $padding;
+  background-color: v.$color-bg-panel-alt; // Un fondo ligeramente distinto
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$border-radius-sm;
+  color: v.$color-text-light;
+  font-size: v.$font-size-base;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  &::placeholder {
+    color: v.$color-text-placeholder;
+  }
+
+  &:focus {
+    border-color: v.$color-primary;
+  }
+
+  // Estilo de validación (para .ng-invalid.ng-touched)
+  &.is-invalid {
+    @include form-input-invalid;
+  }
+}
+
+@mixin form-input-invalid {
+  border-color: v.$color-danger-text;
+  box-shadow: 0 0 0.5rem rgba(v.$color-danger-text, 0.3);
+}
+
+// -------------------------------------------------------------------------
+// 5. TEXTO DE VALIDACIÓN / ERROR
+// -------------------------------------------------------------------------
+// (Reemplaza a .validation-message, .error)
+@mixin validation-text {
+  color: v.$color-danger-text;
+  font-size: 0.875rem;
+  margin-top: v.$spacing-xs;
+  padding-left: v.$spacing-xs;
+}
+
+// -------------------------------------------------------------------------
+// 6. UTILIDADES FLEX
+// -------------------------------------------------------------------------
+@mixin flex-center($direction: 'row', $justify: 'center', $align: 'center') {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}

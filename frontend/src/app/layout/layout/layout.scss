@@ -1,51 +1,33 @@
-:root {
-  --sidebar-width: 15.625rem;
-  --content-padding: 1.5rem;
-}
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+
 .app-layout-wrapper {
-  display: flex;
-  flex-direction: column;
   min-height: 100vh;
-  padding-left: var(--sidebar-width); 
-  background-color: var(--dark-bg);
-  /* Flex para que el footer quede al final */
-  justify-content: space-between;
-}
-
-.content-and-footer {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  /* Flex para que el footer quede al final */
-  justify-content: space-between;
-}
-
-.content-and-footer {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+  padding-left: v.$layout-sidebar-width;
+  background-color: v.$color-bg-dark;
 }
 
 // Contenedor principal de la página (MAIN)
 .main-content {
   flex-grow: 1;
-  padding: var(--content-padding);
-  padding-bottom: 3.5rem;
   width: 100%;
+  padding: v.$spacing-lg; 
+  padding-bottom: 5rem; 
 }
 
 
 // =========================================================================
 // RESPONSIVE: Adaptación a Móviles (Menor a 768px)
 // =========================================================================
-@media (max-width: 768px) {
+@include m.breakpoint-down(m.$bp-md) {
   .app-layout-wrapper {
     padding-left: 0;
     padding-top: 4rem;
   }
 
   .main-content {
-    padding-top: 1rem;
+    padding-top: v.$spacing-md;
     padding-bottom: 5rem;
   }
 }

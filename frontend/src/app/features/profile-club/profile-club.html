@@ -1,105 +1,94 @@
-<div class="perfil-container">
-  <h1>Perfil del Club</h1>
-  
- <div class="club-header">
-    <div class="club-logo-avatar">
+
+<div class="perfil-container" *ngIf="!isLoading; else loadingTemplate">
+
+  <div class="club-header">
+    <div class="profile-avatar">
       <fa-icon [icon]="faBuilding"></fa-icon>
-      <span class="edit-icon">
-          <fa-icon [icon]="faPencilAlt"></fa-icon>
-      </span>
     </div>
-    <div class="club-info">
-      <h2>{{ clubData.nombre || 'Nombre del Club' }}</h2>
-      <p>{{ clubData.direccion || 'Dirección no especificada' }}</p>
+    <div class="profile-info">
+      <h2>{{ f['nombreClub'].value || 'Nombre del Club' }}</h2>
+      <p class="email-display">{{ f['email'].value }}</p>
     </div>
+    <button class="edit-btn" *ngIf="!isEditMode" (click)="toggleEditMode()">
+      <fa-icon [icon]="faPencilAlt"></fa-icon>
+      <span>Editar Perfil</span>
+    </button>
   </div>
 
-  <form #clubForm="ngForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="clubForm" (ngSubmit)="onSubmit()">
+    <fieldset [disabled]="!isEditMode">
     
-    <div class="form-section">
-      <h3>Información General</h3> 
-      
-      <div class="form-group">
-        <label for="nombre">Nombre del Club</label>
-        <input type="text" id="nombre" name="nombre" 
-               [(ngModel)]="clubData.nombre" placeholder="Nombre del Club" 
-               required minlength="3" maxlength="100" 
-               #nombre="ngModel" />
-        <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="validation-message">
-            <div *ngIf="nombre.errors?.['required']">El nombre del club es obligatorio.</div>
-            <div *ngIf="nombre.errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</div>
+      <div class="form-section">
+        <h3>Información del Club</h3>
+        <div class="form-row">
+          <div class="form-group form-group-half">
+            <label for="nombreClub">Nombre del Club</label>
+            <input type="text" id="nombreClub" formControlName="nombreClub" placeholder="Ej: Padel Center">
+            <div *ngIf="f['nombreClub'].touched && f['nombreClub'].errors" class="validation-message">
+              <span *ngIf="f['nombreClub'].errors?.['required']">El nombre es obligatorio.</span>
+              <span *ngIf="f['nombreClub'].errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+            </div>
+          </div>
+          <div class="form-group form-group-half">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" formControlName="direccion" placeholder="Ej: Av. Principal 123">
+          </div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="direccion">Dirección</label>
-        <input type="text" id="direccion" name="direccion" 
-               [(ngModel)]="clubData.direccion" placeholder="Dirección" 
-               required maxlength="150" 
-               #direccion="ngModel" />
-        <div *ngIf="direccion.invalid && (direccion.dirty || direccion.touched)" class="validation-message">
-            <div *ngIf="direccion.errors?.['required']">La dirección es obligatoria.</div>
+      <div class="form-section">
+        <h3>Contacto y Precios</h3>
+        <div class="form-row">
+          <div class="form-group form-group-third">
+            <label for="telefono">Teléfono de Contacto</label>
+            <input type="tel" id="telefono" formControlName="telefono" placeholder="+54 351 1234567">
+            <div *ngIf="f['telefono'].touched && f['telefono'].errors" class="validation-message">
+                <span *ngIf="f['telefono'].errors?.['pattern']">Formato de teléfono no válido.</span>
+            </div>
+          </div>
+          <div class="form-group form-group-third">
+            <label for="correoContacto">Correo de Contacto</label>
+            <input type="email" id="correoContacto" formControlName="correoContacto" placeholder="contacto@padelcenter.com">
+             <div *ngIf="f['correoContacto'].touched && f['correoContacto'].errors" class="validation-message">
+                <span *ngIf="f['correoContacto'].errors?.['email']">Formato de correo no válido.</span>
+            </div>
+          </div>
+          <div class="form-group form-group-third">
+            <label for="precioBase">Precio Base por Turno</label>
+            <input type="number" id="precioBase" formControlName="precioBase" placeholder="Ej: 5000">
+             <div *ngIf="f['precioBase'].touched && f['precioBase'].errors" class="validation-message">
+                <span *ngIf="f['precioBase'].errors?.['min']">El precio no puede ser negativo.</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="correoContacto">Correo de Contacto</label>
-        <input type="email" id="correoContacto" name="correoContacto" 
-               [(ngModel)]="clubData.correoContacto" placeholder="contacto@club.com" 
-               required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
-               #correo="ngModel" />
-        <div *ngIf="correo.invalid && (correo.dirty || correo.touched)" class="validation-message">
-            <div *ngIf="correo.errors?.['required']">El correo de contacto es obligatorio.</div>
-            <div *ngIf="correo.errors?.['pattern']">El formato del correo electrónico no es válido.</div>
-        </div>
+      <div class="form-section">
+          <h3>Reglas y Políticas</h3>
+          <div class="form-group">
+              <label for="reglasCancelacionAdmision">Políticas de Cancelación y Admisión</label>
+              <textarea id="reglasCancelacionAdmision" formControlName="reglasCancelacionAdmision" rows="4" placeholder="Describe las reglas para cancelar turnos, políticas de seña, etc."></textarea>
+          </div>
       </div>
 
-      <div class="form-group">
-        <label for="telefono">Teléfono</label>
-        <input type="tel" id="telefono" name="telefono" 
-               [(ngModel)]="clubData.telefono" placeholder="Teléfono (Ej: +54 9 11 1234-5678)" 
-               pattern="[0-9+\-()\s]+"
-               #telefono="ngModel" />
-        <div *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)" class="validation-message">
-            <div *ngIf="telefono.errors?.['pattern']">El formato del teléfono no es válido (solo números y signos básicos).</div>
-        </div>
-      </div>
+    </fieldset>
+
+    <div class="action-buttons" *ngIf="isEditMode">
+      <button type="button" class="cancel-btn" (click)="cancelEdit()">
+        <fa-icon [icon]="faTimes"></fa-icon>
+        <span>Cancelar</span>
+      </button>
+      <button type="submit" class="submit-btn" [disabled]="clubForm.invalid || isLoading">
+        <fa-icon [icon]="isLoading ? faSpinner : faSave" [class.fa-spin]="isLoading"></fa-icon>
+        <span>{{ isLoading ? 'Guardando...' : 'Guardar Cambios' }}</span>
+      </button>
     </div>
-    
-    <div class="form-section">
-      <h3>Configuración de Turnos</h3>
-      
-      <div class="form-group">
-        <label for="precioBaseTurno">Precio Base del Turno (ARS)</label>
-        <input type="number" id="precioBaseTurno" name="precioBaseTurno" 
-               [(ngModel)]="clubData.precioBase" placeholder="Ej: 1500" 
-               required min="0" 
-               #precioBase="ngModel" />
-        <div *ngIf="precioBase.invalid && (precioBase.dirty || precioBase.touched)" class="validation-message">
-            <div *ngIf="precioBase.errors?.['required']">El precio base es obligatorio.</div>
-            <div *ngIf="precioBase.errors?.['min']">El precio base no puede ser negativo.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="form-section">
-      <h3>Reglas y Políticas</h3>
-      
-      <div class="form-group">
-        <label for="reglasCancelacion">Reglas de Cancelación y Admisión</label>
-        <textarea id="reglasCancelacion" name="reglasCancelacion" 
-                  [(ngModel)]="clubData.reglasCancelacionAdmision" 
-                  placeholder="Máximo 24hs de anticipación para cancelar, no se permiten menores de 16 años sin adulto, etc."
-                  maxlength="500"
-                  #reglas="ngModel"></textarea>
-         <div *ngIf="reglas.invalid && (reglas.dirty || reglas.touched)" class="validation-message">
-            <div *ngIf="reglas.errors?.['maxlength']">Máximo 500 caracteres para las reglas.</div>
-        </div>
-      </div>
-    </div>
-    
-    <button type="submit" class="submit-btn" [disabled]="!clubForm.valid">
-      Guardar Perfil del Club
-    </button>
   </form>
 </div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <fa-icon [icon]="faSpinner" class="fa-spin" size="3x"></fa-icon>
+    <p>Cargando perfil del club...</p>
+  </div>
+</ng-template>

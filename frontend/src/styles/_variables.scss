@@ -1,0 +1,92 @@
+// =========================================================================
+// ARCHIVO DE VARIABLES GLOBALES (_variables.scss)
+// =========================================================================
+
+// -------------------------------------------------------------------------
+// 1. PALETA DE COLORES
+// -------------------------------------------------------------------------
+
+// == Colores Primarios y Acentos ==
+$color-primary:       #a3ff12; // Verde principal (sidebar, botones)
+$color-primary-light: #c0ff40; // Hover claro
+$color-primary-dark:  #7bc504; // Hover oscuro / Sombra
+$color-accent:        #8be000;
+
+// == Fondos (Backgrounds) ==
+$color-bg-dark:       #1A1A1A; // Fondo principal de la app
+$color-bg-sidebar:    #1E1E1E; // Fondo de sidebar y footer
+$color-bg-panel:      #2C2C2C; // Fondo de tarjetas, inputs, contenedores
+$color-bg-panel-alt:  #242424; // Variación de panel
+$color-bg-hover:      #2D2D2D; // Hover general para items
+
+// == Texto ==
+$color-text-light:    #FFFFFF; // Texto principal
+$color-text-alt:      #ededed; // Texto ligeramente más suave
+
+// == Textos Secundarios (Muted) e Iconos ==
+$color-text-muted:    #a1a1a1; // Texto "muted" principal
+$color-text-link:     #b3b3b3; // Enlaces de navegación
+$color-text-placeholder: #8a8a8a; // Placeholders de inputs
+$color-text-icons:    #999999; // Iconos
+
+// == Bordes ==
+$color-border:        #444444; // Borde principal de contenedores
+$color-border-input:  #666666; // Borde de inputs
+$color-border-light:  rgba(255, 255, 255, 0.1); // Borde sutil (tablas, divisores)
+
+// == Colores Semánticos (Status) ==
+$color-success:       #4caf50;
+$color-danger:        #b71c1c;
+$color-danger-text:   #ff4d4d;
+$color-warning:       #f57c00;
+
+// -------------------------------------------------------------------------
+// 2. TIPOGRAFÍA
+// -------------------------------------------------------------------------
+$font-family-base:    'Inter', sans-serif;
+$font-size-base:      1rem;    // 16px
+$font-size-sm:      0.875rem;  //14px
+$font-weight-normal:  400;
+$font-weight-medium:  600;
+$font-weight-bold:    700;
+$font-weight-black:   800;    // H1
+$line-height-base:    1.5;
+
+// -------------------------------------------------------------------------
+// 3. ESPACIADO (Spacing)
+// -------------------------------------------------------------------------
+$spacing-xs:  0.25rem; // 4px
+$spacing-sm:  0.5rem;  // 8px
+$spacing-base: 0.75rem;  // 12px
+$spacing-md:  1rem;    // 16px
+$spacing-lg:  1.5rem;  // 24px
+$spacing-xl:  2rem;    // 32px
+$spacing-xxl: 3rem;    // 48px
+
+// -------------------------------------------------------------------------
+// 4. BORDES Y SOMBRAS (Borders & Shadows)
+// -------------------------------------------------------------------------
+
+// == Border Radius ==
+$border-radius-sm:    8px;
+$border-radius-md:    12px;   // 0.75rem
+$border-radius-lg:    16px;   // 1rem
+$border-radius-xl:    20px;   // viene de var(--radius)
+$border-radius-pill:  999px;  // Para botones tipo "píldora o redondeados"
+$border-radius-circle: 50%;
+
+// == Box Shadows ==
+$box-shadow-soft:     0 4px 8px rgba(0, 0, 0, 0.2);
+$box-shadow-medium:   0 6px 24px rgba(0, 0, 0, 0.25);
+$box-shadow-strong:   0 0 10px rgba(0, 0, 0, 0.7);
+
+// -------------------------------------------------------------------------
+// 5. LAYOUT (Dimensiones de Maquetación)
+// -------------------------------------------------------------------------
+// (Valores específicos del layout)
+$layout-sidebar-width:  15.625rem; // 250px
+$layout-max-width:      1200px;
+
+//
+$z-index-footer: 1000;
+$z-index-sidebar: 1100;

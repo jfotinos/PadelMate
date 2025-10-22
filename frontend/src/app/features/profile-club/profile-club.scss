@@ -1,168 +1,167 @@
-:root {
-  --primary-green: #a3ff12;
-  --dark-bg: #1e1e1e;
-  --input-bg: #2d2d2d;
-  --text-color: #ffffff;
-  --placeholder-color: #8a8a8a;
-  --sidebar-width-compensation: 16.25rem;
-}
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
 
-/* Contenedor principal */
+
 .perfil-container {
-  width: 100%;
-  max-width: 50rem;
-  padding: 2rem 1.5rem; 
-  color: var(--text-color);
-  margin-top: 0.2rem; 
-  margin-bottom: 2rem; 
-  margin-left: 16.25rem; 
+
+  @include m.panel-base(
+    $padding: v.$spacing-xl,
+    $radius: v.$border-radius-md
+  );
+  background-color: v.$color-bg-panel-alt;
+  max-width: 900px;
+  margin: v.$spacing-xl auto;
 }
 
-.perfil-container h1 {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-}
-
-/* CABECERA DEL CLUB (Similar al jugador) */
+// --- 4. Encabezado ---
 .club-header {
-  background-color: var(--input-bg);
-  padding: 1.5rem; 
-  border-radius: 0.75rem; 
-  margin-bottom: 1.5rem; 
-  display: flex; 
-  align-items: center; 
-  gap: 1.25rem; 
-  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2); 
-}
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-lg;
+  padding-bottom: v.$spacing-lg;
+  border-bottom: 1px solid v.$color-border;
+  margin-bottom: v.$spacing-xl;
 
-.club-logo-avatar {
-  position: relative;
-  width: 5rem; 
-  height: 5rem;
-  font-size: 3rem; 
-}
+  .profile-avatar {
+    font-size: 4rem;
+    color: v.$color-primary;
+  }
 
-.club-logo-avatar i {
-    color: var(--primary-green);
+  .profile-info {
+    flex-grow: 1;
+    h2 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .email-display {
+      margin: v.$spacing-xs 0 0;
+      color: v.$color-text-placeholder;
+      font-size: 0.9rem;
+    }
+  }
 }
+// --- 5. Formulario de perfil ---
+form {
+  display: flex;
+  flex-direction: column;
 
-.club-logo-avatar .edit-icon {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background-color: var(--primary-green);
-  color: #000;
-  border-radius: 50%;
-  padding: 0.3125rem; 
-  font-size: 0.8rem;
-  cursor: pointer;
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
-}
+  .form-section + .form-section {
+    margin-top: v.$spacing-xl; 
+  }
 
-.club-info h2 {
-  margin: 0;
-  font-size: 1.5rem;
-}
+  .form-section {
+    h3 {
+      font-size: 1.1rem;
+      color: v.$color-primary;
+      margin-bottom: v.$spacing-lg;
+      border-bottom: 1px solid v.$color-border;
+      padding-bottom: v.$spacing-sm;
+    }
+  }
 
-.club-info p {
-  margin: 0.3125rem 0 0 0;
-  font-size: 0.9rem;
-  color: var(--placeholder-color);
-}
+  .form-row {
+    display: flex;
+    gap: v.$spacing-lg;
+    flex-wrap: wrap;
+  }
 
-/* SECCIONES DEL FORMULARIO */
-.form-section {
-  background-color: var(--input-bg);
-  padding: 1.5rem; 
-  border-radius: 0.75rem; 
-  margin-bottom: 1.5rem; 
-  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
-}
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 
-.form-section h3 {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: 1.5rem; 
-}
+    &.form-group-half {
+      flex-basis: calc(50% - (v.$spacing-lg / 2));
+    }
 
-.form-group {
-  margin-bottom: 1rem;
-}
+    &.form-group-third {
+      flex-basis: calc(33.33% - (v.$spacing-lg * 2 / 3)); // 1rem
+    }
+  }
 
-.form-group label {
-  display: block;
-  font-size: 0.9rem;
-  margin-bottom: 0.5rem;
-  color: var(--placeholder-color);
-}
+  input, select, textarea {
+    @include m.form-input-base($padding: v.$spacing-sm); // 0.75rem
+    background-color: v.$color-bg-panel;
+    
+    &:focus {
+      outline: none;
+      border-color: v.$color-primary;
+      box-shadow: 0 0 0 3px rgba(v.$color-primary, 0.2);
+    }
+    
+    &:disabled {
+      background-color: v.$color-border;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
 
-/* Estilo para inputs y textarea */
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 1rem;
-  background-color: #242424; 
-  border: 0.0625rem solid #444; 
-  border-radius: 0.5rem; 
-  color: var(--text-color);
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.3s ease;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 8rem;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--placeholder-color);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--primary-green);
-}
-
-/* Botón */
-.submit-btn {
-  width: 100%;
-  padding: 1rem;
-  background-color: #a3ff12;
-  color: #000000;
-  border: none;
-  border-radius: 0.75rem; 
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 1rem;
-  transition: background-color 0.3s ease;
-}
-
-.form-group input.ng-invalid.ng-touched,
-.form-group textarea.ng-invalid.ng-touched {
-    border-color: #ff4d4d; 
-    box-shadow: 0 0 0.5rem rgba(255, 77, 77, 0.3);
-}
-
-/* Estilo para los mensajes de error */
-.validation-message {
-    color: #ff4d4d;
-    font-size: 0.8125rem; 
-    margin-top: 0.5rem; 
-    padding-left: 0.2rem;
-}
-
-/* RESPONSIVE: Adaptación a Móviles */
-@media (max-width: 768px) {
-  .perfil-container {
-    margin-left: 0; 
-    padding: 1rem; 
+    &.ng-invalid.ng-touched {
+      @include m.form-input-invalid;
+    }
   }
   
-  .club-header {
-    flex-direction: column; 
-    text-align: center;
+  textarea {
+    resize: vertical;
+    min-height: 80px;
   }
+}
+
+// --- 6. Botones ---
+.edit-btn {
+  @include m.button-base($padding: v.$spacing-sm v.$spacing-lg, $radius: v.$border-radius-sm);
+  @include m.button-variant(
+    $bg: v.$color-primary,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-primary-dark
+  );
+  font-size: 0.9rem;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: v.$spacing-md;
+  margin-top: v.$spacing-md;
+}
+
+.submit-btn {
+  @include m.button-base($padding: v.$spacing-sm v.$spacing-lg, $radius: v.$border-radius-sm);
+  @include m.button-variant(
+    $bg: v.$color-primary,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-primary-light
+  );
+  font-size: 0.9rem;
+}
+
+.cancel-btn {
+  @include m.button-base($padding: v.$spacing-sm v.$spacing-lg, $radius: v.$border-radius-sm);
+  background-color: v.$color-border;
+  color: v.$color-text-light;
+  font-size: 0.9rem;
+
+  &:hover:not(:disabled) {
+    background-color: darken(v.$color-border, 5%);
+  }
+}
+
+// --- 7. Mensajes y Carga ---
+.validation-message {
+  @include m.validation-text;
+  color: v.$color-danger-text;
+  font-size: 0.8rem;
+  margin-top: v.$spacing-xs;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+  
+  
+  padding: v.$spacing-xxl;
+  color: v.$color-text-light;
+  gap: v.$spacing-md;
+  min-height: 70vh;
 }
