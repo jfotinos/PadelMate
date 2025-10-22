@@ -55,10 +55,13 @@ export class Calendario implements OnInit {
   calendarOptions: CalendarOptions = {
     initialView: 'dayGridMonth',
     headerToolbar: {
-      left: 'prev,next today',
+      left: 'prev',
       center: 'title',
-      right: ''
+      right: 'next'
     },
+    footerToolbar:{ left: 'today',
+      center: '',
+      right: '' },
     plugins: [dayGridPlugin, interactionPlugin],
     events: [],
     dateClick: (arg: any) => this.onDateClick(arg.dateStr),

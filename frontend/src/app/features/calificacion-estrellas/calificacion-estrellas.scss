@@ -1,24 +1,31 @@
-:host {
-    display: inline-block;
+// 1. Importamos las herramientas de configuración
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+:host{
+  display: inline-block;
 }
 
 .rating-stars {
   display: flex;
   align-items: center;
-  gap: 0.2rem; 
+  gap: v.$spacing-xs; 
 }
 
 .rating-stars fa-icon {
-  color: #555;
+  color: v.$color-border; 
   font-size: 1.25rem; 
   transition: color 0.2s ease;
   cursor: default;
-}
 
-.rating-stars fa-icon.filled {
-  color: #a3ff12;
-}
+  &.filled {
+    color: v.$color-primary;
+  }
 
-.rating-stars fa-icon.editable {
-  cursor: pointer;
+  &.editable {
+    cursor: pointer;
+    &:hover {
+      color: v.$color-primary-light;
+    }
+  }
 }

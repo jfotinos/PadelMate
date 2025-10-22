@@ -1,46 +1,4 @@
 <div class="layout">
-    <aside class="sidebar">
-        <div class="brand">PadelMate</div>
-
-        <nav class="menu">
-            <a class="item active" (click)="goInicio()">
-                <span class="ic">🏠</span>
-                <span>Inicio</span>
-            </a>
-            <a class="item" (click)="goCancha()">
-                <span class="ic">🎾</span>
-                <span>Canchas</span>
-            </a>
-            <a class="item" (click)="goReservas()">
-                <span class="ic">📅</span>
-                <span>Reservas</span>
-            </a>
-            <a class="item" (click)="goPerfil()">
-                <span class="ic">👤</span>
-                <span>Perfil</span>
-            </a>
-            <a class="item" (click)="logout()">
-                <span class="ic">🚪</span>
-                <span>Salir</span>
-            </a>
-
-            <div class="spacer"></div>
-        </nav>
-
-        @if (me()) {
-            <div class="userbox">
-                <div class="avatar" aria-hidden="true">
-                    {{ getInitials(me()?.nombre) }}
-                </div>
-                <div class="info">
-                    <div class="name"> {{ me()?.nombre }}</div>
-                    <div class="email"> {{ me()?.email }} </div>
-                </div>
-                <button class="logout" (click)="logout()" aria-label="Cerrar sesion">⟲</button>
-            </div>
-        }
-    </aside>
-
     <main class="main">
         @if (cargando()) {
             <section class="loading">

@@ -24,7 +24,7 @@ $color-text-light:    #FFFFFF; // Texto principal
 $color-text-alt:      #ededed; // Texto ligeramente más suave
 
 // == Textos Secundarios (Muted) e Iconos ==
-$color-text-muted:    #a1a1a1; // Texto "muted" principal
+$color-text-muted:    rgba(230, 230, 230, 0.7); // Texto "muted" principal
 $color-text-link:     #b3b3b3; // Enlaces de navegación
 $color-text-placeholder: #8a8a8a; // Placeholders de inputs
 $color-text-icons:    #999999; // Iconos
@@ -90,3 +90,4 @@ $layout-max-width:      1200px;
 //
 $z-index-footer: 1000;
 $z-index-sidebar: 1100;
+$z-index-modal: 1000;

@@ -10,6 +10,8 @@
     <div class="profile-info">
       <h2>{{ f['nombreJugador'].value || 'Nombre de Jugador' }}</h2>
       <p class="email-display">{{ f['email'].value }}</p>
+      <app-calificacion-estrellas [maxPuntuacion]="5" [puntuacion]="3.5" [editable]="true">
+      </app-calificacion-estrellas>
     </div>
     <button class="edit-btn" *ngIf="!isEditMode" (click)="toggleEditMode()">
       <fa-icon [icon]="faPencilAlt"></fa-icon>
@@ -19,7 +21,7 @@
 
   <form [formGroup]="playerForm" (ngSubmit)="onSubmit()">
     <fieldset [disabled]="!isEditMode">
-      
+
       <div class="form-section">
         <h3>Información Personal</h3>
         <div class="form-row">
@@ -34,7 +36,7 @@
           <div class="form-group form-group-half">
             <label for="telefono">Teléfono</label>
             <input type="tel" id="telefono" formControlName="telefono" placeholder="+54 351 1234567">
-              <div *ngIf="f['telefono'].touched && f['telefono'].errors" class="validation-message">
+            <div *ngIf="f['telefono'].touched && f['telefono'].errors" class="validation-message">
               <span *ngIf="f['telefono'].errors?.['pattern']">Formato de teléfono no válido.</span>
             </div>
           </div>
@@ -81,4 +83,3 @@
     <p>Cargando perfil...</p>
   </div>
 </ng-template>
-

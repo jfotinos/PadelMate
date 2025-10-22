@@ -1,139 +1,100 @@
-@use 'bootstrap/scss/bootstrap' as *;
-
-:root {
-  --bg: #1A1A1A;
-  --bg-card: #2c2c2c;
-  --green: #8be000;
-  --text: #ffffff;
-  --muted: rgba(230, 230, 230, 0.7);
-  --radius: 20px;
-  --max-width: 1200px;
-}
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
 
 .gestion-turnos-container {
-  padding: 100px;
-  color: var(--text);
-  max-width: var(--max-width);
+  padding: v.$spacing-xxl v.$spacing-lg; 
+  max-width: v.$layout-max-width;
   margin: 0 auto;
-  background-color: var(--bg);
-
-
-  @include media-breakpoint-down(sm) {
-    padding: 20px;
-  }
-}
-
-.title {
-  font-size: 2.2rem;
-  font-weight: 600;
-  color: var(--text);
-
-  @include media-breakpoint-down(sm) {
-    font-size: 1.8rem;
-    text-align: center;
-    width: 100%;
+  @include m.breakpoint-down(m.$bp-sm) { 
+    padding: v.$spacing-lg v.$spacing-md;
   }
 }
 
 .button-group {
   .btn {
-    padding: 10px 20px;
-    border-radius: var(--radius);
-    font-weight: 500;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-xl);
+    box-shadow: v.$box-shadow-soft;
+    font-weight: v.$font-weight-medium;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: v.$box-shadow-medium;
     }
 
-    @include media-breakpoint-down(sm) {
+    @include m.breakpoint-down(m.$bp-sm) {
       width: 100%;
     }
   }
 
-  .btn-secondary-custom {
-    background-color: var(--bg-card);
-    border-color: var(--bg-card);
-    color: var(--text);
-
-    &:hover {
-      background-color: #383838;
-      border-color: #383838;
-    }
-  }
-
   .btn-primary-custom {
-    background-color: var(--green);
-    border-color: var(--green);
-    color: var(--bg);
-    font-weight: 700;
+    @include m.button-variant(
+      $bg: v.$color-accent,
+      $text: v.$color-bg-dark,
+      $bg-hover: v.$color-primary-light
+    );
+    font-weight: v.$font-weight-bold;
+  }
+
+  .btn-secondary-custom {
+    background-color: v.$color-bg-panel;
+    color: v.$color-text-light;
+    border: 1px solid v.$color-border-input;
 
     &:hover {
-      background-color: #7bc504;
-      border-color: #7bc504;
+      background-color: v.$color-bg-hover;
+      border-color: v.$color-border;
     }
   }
 }
 
+// 6. Panel de la Tabla
 .table-responsive-wrapper {
+  @include m.panel-base(
+    $padding: v.$spacing-lg,
+    $radius: v.$border-radius-xl
+  );
+  box-shadow: v.$box-shadow-medium;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  background-color: #2c2c2c !important;
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
+// 7. Tabla
 .table-dark-custom {
   width: 100%;
   margin-bottom: 0;
   border-collapse: separate;
   border-spacing: 0;
-  background-color: #2c2c2c !important;
 
   th,
   td {
     border: none;
-    padding: 15px 20px;
+    padding: v.$spacing-md v.$spacing-lg;
     vertical-align: middle;
-    color: var(--text);
-    background-color: #2c2c2c !important;
+    color: v.$color-text-light;
+    background-color: transparent !important;
   }
 
   th {
-    color: var(--muted);
-    font-weight: 600;
+    color: v.$color-text-muted;
+    font-weight: v.$font-weight-medium;
     text-transform: uppercase;
     font-size: 0.9rem;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  tr:last-child td:first-child {
-    border-bottom-left-radius: var(--radius);
-  }
-
-  tr:last-child td:last-child {
-    border-bottom-right-radius: var(--radius);
+    border-bottom: 1px solid v.$color-border-light;
   }
 
   tbody tr {
     transition: background-color 0.2s ease;
-
     &:hover {
-      background-color: #383838;
+      background-color: v.$color-bg-hover !important;
     }
   }
 }
 
+// 8. Badges de Estado (Libre / Ocupado)
 .badge {
-  padding: 0.5em 0.8em;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.85em;
+  padding: v.$spacing-xs v.$spacing-md;
+  border-radius: v.$border-radius-pill;
+  font-weight: v.$font-weight-bold;
+  font-size: 0.8rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -141,11 +102,11 @@
 }
 
 .badge-libre {
-  background-color: rgba(139, 224, 0, 0.2);
-  color: var(--green);
+  background-color: rgba(v.$color-accent, 0.2);
+  color: v.$color-accent;
 }
 
 .badge-ocupado {
-  background-color: rgba(220, 53, 69, 0.2);
-  color: #dc3545;
+  background-color: rgba(v.$color-danger, 0.2);
+  color: v.$color-danger;
 }

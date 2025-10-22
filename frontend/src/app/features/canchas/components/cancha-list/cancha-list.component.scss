@@ -1,12 +1,15 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
 .cancha-title {
+    color: v.$color-text-light;
     margin-left: 0.4em;
-    color: #f8f9fa;
 }
 
 .cancha-list {
+    gap: v.$spacing-md;
     display: flex;
-    flex-direction: column; // apila tarjetas verticalmente
-    gap: 15px; // espacio entre tarjetas
-    width: 80%; // ocupa todo el ancho del contenedor
+    flex-direction: column;
+    width: 80%;
     box-sizing: border-box;
 }

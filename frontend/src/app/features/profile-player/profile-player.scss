@@ -2,15 +2,9 @@
 @use '../../../styles/mixins' as m;
 
 
-// 3. Contenedor principal del perfil
 .perfil-container {
- @include m.panel-base(
-    $padding: v.$spacing-xl,
-    $radius: v.$border-radius-sm
-  );
   max-width: 800px;
-  margin: v.$spacing-xl auto;
-  border: 1px solid v.$color-border;
+  margin: v.$spacing-xl auto; 
   animation: fadeIn 0.5s ease-in-out;
 }
 
@@ -21,18 +15,18 @@
 
 // --- 4. Encabezado ---
 .player-header {
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg); // 1.5rem, 16px
+  background: v.$color-bg-panel;
   display: flex;
   align-items: center;
   margin-bottom: v.$spacing-xl;
-  padding-bottom: v.$spacing-lg;
-  border-bottom: 1px solid v.$color-border;
+  gap: v.$spacing-lg;
   position: relative;
 }
 
 .profile-avatar {
   position: relative;
-  margin-right: v.$spacing-lg;
-
+  
   img, fa-icon {
     width: 80px;
     height: 80px;
@@ -44,16 +38,21 @@
 }
 
 .profile-info {
+  flex-grow: 1;
   h2 {
     margin: 0 0 v.$spacing-xs;
     font-size: 1.8rem;
   }
+  app-calificacion-estrellas {
+    margin-bottom: v.$spacing-sm;
+  }
   .email-display {
     margin: 0;
-    color: v.$color-text-placeholder;
+    color: v.$color-text-muted; 
     font-size: v.$font-size-base;
   }
 }
+
 .edit-btn {
   @include m.button-base($padding: v.$spacing-sm v.$spacing-lg, $radius: v.$border-radius-sm);
   @include m.button-variant(
@@ -62,18 +61,21 @@
     $bg-hover: v.$color-primary-dark
   );
   position: absolute;
-  top: 0;
-  right: 0;
+  top: v.$spacing-lg;
+  right: v.$spacing-lg;
 }
 
+// --- 5. Formulario ---
 .form-section {
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg);
+  background: v.$color-bg-panel;
   margin-bottom: v.$spacing-xl;
   
   h3 {
     font-size: 1.2rem;
     font-weight: v.$font-weight-medium;
     color: v.$color-primary;
-    margin-bottom: v.$spacing-md;
+    margin: 0 0 v.$spacing-md 0;
     padding-bottom: v.$spacing-sm;
     border-bottom: 2px solid v.$color-primary;
   }
@@ -91,13 +93,14 @@
   flex: 1 1 100%;
 
   &.form-group-half {
-    flex: 1 1 calc(50% - (v.$spacing-lg / 2)); // 0.75rem
+    flex: 1 1 calc(50% - (v.$spacing-lg / 2));
   }
   
   input, select {
     @include m.form-input-base;
-    padding: v.$spacing-md;
-    background-color: v.$color-bg-panel;
+    padding: v.$spacing-sm v.$spacing-md;
+    background-color: v.$color-bg-panel-alt;
+    border: 1px solid v.$color-border;
     
     &:focus {
       outline: none;
@@ -106,7 +109,7 @@
     }
 
     &:disabled {
-      background-color: lighten(v.$color-bg-panel, 5%);
+      background-color: lighten(v.$color-bg-panel-alt, 5%);
       cursor: not-allowed;
       opacity: 0.6;
     }
@@ -115,12 +118,23 @@
       @include m.form-input-invalid;
     }
   }
+  select {
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="#{v.$color-text-muted}" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right v.$spacing-md center;
+    background-size: 1.5rem;
+    padding-right: 2.5rem;
+
+    &:invalid {
+      color: v.$color-text-placeholder;
+    }
+  }
 }
 
 .validation-message {
   @include m.validation-text;
-  color: v.$color-danger;
-  height: v.$spacing-md;
+  color: v.$color-danger-text;
 }
 
 .action-buttons {
@@ -151,19 +165,19 @@
   }
 }
 
+// --- 7. Estado de Carga ---
 .loading-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: v.$spacing-md; 
-
-  min-height: 70vh; 
+  gap: v.$spacing-md;
+  min-height: 70vh;
   padding: v.$spacing-xxl;
   color: v.$color-text-light;
 
   p {
-    margin: 0; 
+    margin: 0;
     font-size: 1.2rem;
   }
 }

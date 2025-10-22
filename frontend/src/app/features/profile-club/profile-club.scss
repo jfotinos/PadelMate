@@ -1,32 +1,30 @@
 @use '../../../styles/variables' as v;
 @use '../../../styles/mixins' as m;
 
-
 .perfil-container {
-
-  @include m.panel-base(
-    $padding: v.$spacing-xl,
-    $radius: v.$border-radius-md
-  );
-  background-color: v.$color-bg-panel-alt;
   max-width: 900px;
   margin: v.$spacing-xl auto;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
-// --- 4. Encabezado ---
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .club-header {
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg);
+  background: v.$color-bg-panel;
   display: flex;
   align-items: center;
   gap: v.$spacing-lg;
-  padding-bottom: v.$spacing-lg;
-  border-bottom: 1px solid v.$color-border;
-  margin-bottom: v.$spacing-xl;
+  position: relative; 
+  margin-bottom: v.$spacing-xl; 
 
   .profile-avatar {
     font-size: 4rem;
     color: v.$color-primary;
   }
-
   .profile-info {
     flex-grow: 1;
     h2 {
@@ -35,93 +33,113 @@
     }
     .email-display {
       margin: v.$spacing-xs 0 0;
-      color: v.$color-text-placeholder;
+      color: v.$color-text-muted;
       font-size: 0.9rem;
     }
   }
+  .edit-btn {
+    @include m.button-base($padding: v.$spacing-sm v.$spacing-lg, $radius: v.$border-radius-sm);
+    @include m.button-variant(
+      $bg: v.$color-primary,
+      $text: v.$color-bg-dark,
+      $bg-hover: v.$color-primary-dark
+    );
+    font-size: 0.9rem;
+    position: absolute;
+    top: v.$spacing-lg;
+    right: v.$spacing-lg;
+  }
 }
-// --- 5. Formulario de perfil ---
+
+// --- 5. Formulario ---
 form {
-  display: flex;
-  flex-direction: column;
-
-  .form-section + .form-section {
-    margin-top: v.$spacing-xl; 
-  }
-
-  .form-section {
-    h3 {
-      font-size: 1.1rem;
-      color: v.$color-primary;
-      margin-bottom: v.$spacing-lg;
-      border-bottom: 1px solid v.$color-border;
-      padding-bottom: v.$spacing-sm;
-    }
-  }
-
-  .form-row {
-    display: flex;
-    gap: v.$spacing-lg;
-    flex-wrap: wrap;
-  }
-
-  .form-group {
+  fieldset {
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
-
-    &.form-group-half {
-      flex-basis: calc(50% - (v.$spacing-lg / 2));
-    }
-
-    &.form-group-third {
-      flex-basis: calc(33.33% - (v.$spacing-lg * 2 / 3)); // 1rem
-    }
+    gap: v.$spacing-xl; 
+    border: none;
+    padding: 0;
+    margin: 0;
   }
+}
 
-  input, select, textarea {
-    @include m.form-input-base($padding: v.$spacing-sm); // 0.75rem
-    background-color: v.$color-bg-panel;
-    
-    &:focus {
-      outline: none;
-      border-color: v.$color-primary;
-      box-shadow: 0 0 0 3px rgba(v.$color-primary, 0.2);
-    }
-    
-    &:disabled {
-      background-color: v.$color-border;
-      cursor: not-allowed;
-      opacity: 0.7;
-    }
+.form-section {
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg);
+  background: v.$color-bg-panel;
 
-    &.ng-invalid.ng-touched {
-      @include m.form-input-invalid;
-    }
+  h3 {
+    font-size: 1.1rem;
+    color: v.$color-primary;
+    margin: 0 0 v.$spacing-md 0;
+    padding-bottom: v.$spacing-sm;
+    border-bottom: 2px solid v.$color-primary; 
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: v.$spacing-lg;
+  flex-wrap: wrap;
+  align-items: flex-start; 
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+
+  &.form-group-half {
+    flex-basis: calc(50% - (v.$spacing-lg / 2));
+  }
+  &.form-group-third {
+    flex-basis: calc(33.33% - (v.$spacing-lg * 2 / 3));
+  }
+}
+
+input, select, textarea {
+  @include m.form-input-base($padding: v.$spacing-sm);
+  background-color: v.$color-bg-panel-alt;
+  
+  &:focus {
+    outline: none;
+    border-color: v.$color-primary;
+    box-shadow: 0 0 0 3px rgba(v.$color-primary, 0.2);
   }
   
-  textarea {
-    resize: vertical;
-    min-height: 80px;
+  &:disabled {
+    background-color: v.$color-border;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  &.ng-invalid.ng-touched {
+    @include m.form-input-invalid;
   }
 }
 
-// --- 6. Botones ---
-.edit-btn {
-  @include m.button-base($padding: v.$spacing-sm v.$spacing-lg, $radius: v.$border-radius-sm);
-  @include m.button-variant(
-    $bg: v.$color-primary,
-    $text: v.$color-bg-dark,
-    $bg-hover: v.$color-primary-dark
-  );
-  font-size: 0.9rem;
+textarea {
+  resize: vertical;
+  min-height: 80px;
 }
 
+select {
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="#{v.$color-text-muted}" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right v.$spacing-md center;
+  background-size: 1.5rem;
+  padding-right: 2.5rem;
+  &:invalid { color: v.$color-text-placeholder; }
+}
+
+// --- 6. Botones de Acción ---
 .action-buttons {
   display: flex;
   justify-content: flex-end;
   gap: v.$spacing-md;
-  margin-top: v.$spacing-md;
+  margin-top: v.$spacing-lg;
+  padding-top: v.$spacing-lg;
+  border-top: 1px solid v.$color-primary;
 }
 
 .submit-btn {
@@ -141,7 +159,7 @@ form {
   font-size: 0.9rem;
 
   &:hover:not(:disabled) {
-    background-color: darken(v.$color-border, 5%);
+    background-color: lighten(v.$color-border, 5%);
   }
 }
 
@@ -156,12 +174,21 @@ form {
 .loading-container {
   display: flex;
   flex-direction: column;
-  justify-content: center; 
+  justify-content: center;
   align-items: center;
-  
-  
-  padding: v.$spacing-xxl;
-  color: v.$color-text-light;
   gap: v.$spacing-md;
   min-height: 70vh;
+  padding: v.$spacing-xxl;
+  color: v.$color-text-light;
+  
+  p { margin: 0; }
+
+  .fa-spin {
+    animation: fa-spin 2s infinite linear;
+  }
+}
+
+@keyframes fa-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

@@ -1,3 +1,6 @@
+@use '../../../../../../../styles/variables' as v;
+@use '../../../../../../../styles/mixins' as m;
+
 :host {
     display: block
 }
@@ -9,25 +12,28 @@
 }
 
 .center {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center;
+  gap: v.$spacing-xs; 
 }
 
 .center h3 {
     margin: 0;
     font-size: 2rem;
-    font-weight: 800;
-    color: var(--accent);
+    font-weight: v.$font-weight-black;
+    color: v.$color-accent;
+    line-height: 1.2;
 }
 
 .center span {
-    color: var(--muted);
-    font-weight: 600;
+    color: v.$color-text-muted;
+    font-weight: v.$font-weight-medium;
     letter-spacing: .3px;
+    margin: 0;
 }
 
 svg {
@@ -35,10 +41,10 @@ svg {
 }
 
 .track {
-    stroke: #3a3a3a;
+    stroke: v.$color-border;
 }
 
 .bar {
-    stroke: var(--accent);
+    stroke: v.$color-accent;
     transition: stroke-dasharray .45s ease;
 }

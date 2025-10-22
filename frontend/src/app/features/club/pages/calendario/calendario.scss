@@ -1,68 +1,68 @@
-.main-content {
-  padding: 20px 20px 20px 260px;
-  background: var(--bg);
-  min-height: 100vh;
-  color: var(--text);
-}
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
 
 .calendario-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 15px;
+  padding: 0 v.$spacing-md;
 }
 
-h1, h2 {
-  margin-bottom: 1.5rem;
+h1 {
+  margin-top: v.$spacing-xl;
+  margin-bottom: v.$spacing-lg;
+  font-weight: v.$font-weight-medium;
 }
 
-/* Estilos para el calendario */
+h2 {
+  margin-bottom: v.$spacing-lg;
+  font-weight: v.$font-weight-medium;
+}
+
+/* 3. Estilos para el calendario */
 .calendario-section {
-  width: 100%;
-  background: var(--bg-card);
-  border-radius: 8px;
-  padding: 15px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  @include m.panel-base($padding: v.$spacing-xl, $radius: v.$border-radius-sm);
+  background-color: v.$color-bg-panel;
+  margin-bottom: v.$spacing-lg;
 }
 
-/* ---- NUEVO ESTILO TABLA DE HORARIOS ---- */
+/* 4. Tabla de Horarios */
 .tabla-horarios {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 0.5rem;
+  margin-top: v.$spacing-sm;
   font-size: 0.95rem;
-  border-radius: 6px;
+  border-radius: v.$border-radius-sm;
   overflow: hidden;
 }
 
 .tabla-horarios th,
 .tabla-horarios td {
-  padding: 0.75rem 1rem;
+  padding: v.$spacing-sm v.$spacing-md;
   text-align: left;
-  color: var(--text);
+  color: v.$color-text-light;
 }
 
 .tabla-horarios tr {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid v.$color-border-light;
 }
 
 .tabla-horarios thead {
-  background: rgba(255, 255, 255, 0.05);
+  background: v.$color-border-light;
 }
 
 .tabla-horarios tr:hover:not(.reserved) {
-  background: rgba(139, 224, 0, 0.05);
+  background: rgba(v.$color-accent, 0.05);
 }
 
 .tabla-horarios tr.reserved {
-  background: rgba(255, 0, 0, 0.08);
+  background: rgba(v.$color-danger, 0.08);
 }
 
 .tabla-horarios tr.selected {
-  background: rgba(139, 224, 0, 0.15);
-  border-left: 3px solid var(--green);
+  background: rgba(v.$color-accent, 0.15);
+  border-left: 3px solid v.$color-accent;
 }
 
 .tabla-horarios .hora {
@@ -70,91 +70,83 @@ h1, h2 {
   font-weight: 500;
 }
 
-.tabla-horarios .estado {
-  text-align: right;
-}
-
 .tabla-horarios .btn-reservar {
   background: none;
-  color: var(--green);
+  color: v.$color-accent;
   border: none;
-  font-size: 0.875rem;
+  font-size: v.$font-size-sm;
   cursor: pointer;
   transition: all 0.2s ease;
   min-width: 120px;
 }
 
 .tabla-horarios .btn-reservar:hover:not(:disabled) {
-  color: #5e8d00;
+  color: darken(v.$color-accent, 20%);
   transform: translateY(-1px);
 }
 
 .tabla-horarios .btn-reservar:disabled {
-  color: red !important;
+  color: v.$color-danger !important;
   cursor: not-allowed;
 }
 
-/* Sección de canchas */
+/* 5. Sección de canchas */
 .canchas-section {
   display: grid;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: v.$spacing-md;
+  margin-bottom: v.$spacing-lg;
 }
 
 .canchas-list {
-  background: var(--bg-card);
-  border-radius: 8px;
-  padding: 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  @include m.panel-base($padding: v.$spacing-md, $radius: v.$border-radius-sm);
+  background-color: v.$color-bg-panel;
 }
 
 .cancha-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
+  margin-bottom: v.$spacing-md;
+  padding-bottom: v.$spacing-sm;
   cursor: pointer;
 }
 
 .cancha-header h3 {
   margin: 0;
-  color: var(--text);
+  color: v.$color-text-light;
   font-size: 1.25rem;
+  font-weight: v.$font-weight-medium;
 }
 
 .cancha-header .precio {
-  background: var(--green);
-  color: #000;
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-weight: 600;
-  font-size: 0.875rem;
+  background: v.$color-accent;
+  color: v.$color-bg-dark;
+  padding: v.$spacing-xs v.$spacing-sm;
+  border-radius: v.$border-radius-pill;
+  font-weight: v.$font-weight-medium;
+  font-size: v.$font-size-sm;
 }
 
 .select-date-message {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: v.$color-text-muted;
   text-align: center;
-  padding: 0.25rem 0;
+  padding: v.$spacing-xs 0;
 }
 
-/* Estilos para el calendario (FullCalendar) */
+/* 6. Estilos para el calendario (FullCalendar) */
 :host ::ng-deep .fc-scrollgrid-section,
 :host ::ng-deep th,
 :host ::ng-deep .fc-scroller-harness {
   background: transparent !important;
 }
-
 :host ::ng-deep .fc-toolbar {
   background: transparent !important;
   border: none !important;
 }
-
 :host ::ng-deep .fc {
   border: none !important;
 }
-
 :host ::ng-deep .fc .fc-daygrid table,
 :host ::ng-deep .fc .fc-daygrid td,
 :host ::ng-deep .fc .fc-daygrid th,
@@ -162,161 +154,180 @@ h1, h2 {
 :host ::ng-deep .fc .fc-scrollgrid {
   border: none !important;
 }
-
 :host ::ng-deep .fc .fc-daygrid-day {
   border: none !important;
   cursor: pointer;
 }
-
 :host ::ng-deep .fc .fc-daygrid-day.fc-day-today {
   background-color: transparent;
 }
-
 :host ::ng-deep .fc-highlight {
   background-color: transparent !important;
 }
-
 :host ::ng-deep .fc .fc-daygrid-day-number {
-  color: var(--text);
+  color: v.$color-text-light;
   font-weight: 500;
 }
-
 :host ::ng-deep .fc .fc-col-header-cell-cushion {
-  color: var(--text);
+  color: v.$color-text-light;
   text-decoration: none;
 }
-
 :host ::ng-deep .fc .fc-button {
-  background: var(--bg);
-  border-color: var(--muted);
-  color: var(--text);
+  background: v.$color-bg-dark;
+  border-color: v.$color-text-muted;
+  color: v.$color-text-light;
 }
-
 :host ::ng-deep .fc .fc-button:hover {
-  background: var(--muted);
+  background: v.$color-text-muted;
 }
-
 :host ::ng-deep .fc .fc-button.fc-button-active {
-  background: var(--green);
-  color: #000;
-  border-color: var(--green);
+  background: v.$color-accent;
+  color: v.$color-bg-dark;
+  border-color: v.$color-accent;
 }
 
-/* Estilos para el resumen de reserva */
+// 1. Botón "Today" 
+:host ::ng-deep .fc .fc-today-button {
+  background-color: v.$color-accent !important;
+  color: v.$color-bg-dark !important;
+  border-color: v.$color-accent !important;
+  font-weight: v.$font-weight-bold !important;
+
+  &:hover:not(:disabled) {
+    background-color: v.$color-primary-light !important;
+    border-color: v.$color-primary-light !important;
+  }
+
+  // Estilo para cuando ya estás en "today"
+  &:disabled {
+    background-color: v.$color-border !important;
+    color: v.$color-text-muted !important;
+    border-color: v.$color-border !important;
+    opacity: 0.7;
+  }
+}
+
+// 2. Botones de flecha
+:host ::ng-deep .fc .fc-prev-button,
+:host ::ng-deep .fc .fc-next-button {
+  background: transparent !important;
+  border: none !important;
+  color: v.$color-text-light !important;
+
+  .fc-icon {
+    font-size: 1.5em;
+    font-weight: v.$font-weight-bold;
+  }
+
+  &:hover {
+    background: v.$color-bg-hover !important;
+    border-radius: v.$border-radius-sm;
+  }
+}
+
+/* 7. Estilos para el resumen de reserva */
 .formulario-reserva {
-  background: var(--bg-card);
-  border-radius: 8px;
-  padding: 1.25rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-bottom: 1.5rem;
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-sm);
+  background: v.$color-bg-panel;
+  margin-bottom: v.$spacing-lg;
+  hr {
+    border: none;
+    height: 1px;
+    background-color: v.$color-border;
+    margin: v.$spacing-lg 0;
+  }
 }
 
 .formulario-reserva h3 {
   margin-top: 0;
-  margin-bottom: 1.5rem;
-  color: var(--text);
+  margin-bottom: v.$spacing-lg;
+  color: v.$color-text-light;
   font-size: 1.25rem;
-  padding-bottom: 0.75rem;
+  padding-bottom: v.$spacing-sm;
+  font-weight: v.$font-weight-medium;
 }
 
 .formulario-reserva p {
   margin: 0;
-  color: var(--text-muted);
+  color: v.$color-text-muted;
   font-size: 0.9375rem;
 }
 
 .resumen-item {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: v.$spacing-sm;
+  padding-bottom: v.$spacing-sm;
+}
+
+.resumen-item + .resumen-item {
+  padding-left: v.$spacing-lg;
 }
 
 .resumen-item label {
   font-weight: 500;
-  color: var(--text-muted);
+  color: v.$color-text-muted;
 }
 
 .resumen-item span {
   font-weight: 500;
-  color: var(--text);
+  color: v.$color-text-light;
 }
 
 .resumen-item.total {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
+  margin-top: v.$spacing-md;
+  padding-top: v.$spacing-sm;
 }
 
 .resumen-item.total label,
 .resumen-item.total span {
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: v.$font-weight-medium;
 }
 
 .resumen-item.total span {
-  color: var(--green);
+  color: v.$color-accent;
 }
 
 .btn-confirmar {
+  @include m.button-base($padding: v.$spacing-sm, $radius: v.$border-radius-sm);
+  @include m.button-variant(
+    $bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: darken(v.$color-accent, 5%)
+  );
+  
   width: 20%;
-  background: var(--green);
-  color: #000;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  margin: 1.5rem 0 0 auto;
+  margin: v.$spacing-lg 0 0 auto;
   display: block;
-  transition: all 0.2s ease;
 }
 
-.btn-confirmar:hover {
-  background: #7ab800;
-  transform: translateY(-1px);
-}
+/* 8. Estilos para el día seleccionado en el calendario */
 
-.btn-confirmar:disabled {
-  background: var(--muted);
-  color: var(--text-muted);
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* Estilos para el día seleccionado en el calendario */
 :host ::ng-deep .fc-daygrid-day.selected-day {
-  background-color: transparent !important;
-  border: 2px solid var(--green) !important;
+  background-color: rgba(v.$color-accent, 0.15) !important;
+  border: 1px solid rgba(v.$color-accent, 0.4) !important;
   border-radius: 4px !important;
 }
-
 :host ::ng-deep .fc-daygrid-day.selected-day .fc-daygrid-day-number {
-  color: var(--green) !important;
+  color: v.$color-text-light !important;
+  font-weight: v.$font-weight-bold !important;
 }
 
-/* Ajustes de responsividad */
-@media (max-width: 768px) {
-  .main-content {
-    padding: 20px 15px 20px 15px;
-  }
-
+/* 9. Ajustes de responsividad */
+@include m.breakpoint-down(m.$bp-md) {
   .tabla-horarios th, .tabla-horarios td {
-    padding: 0.5rem;
+    padding: v.$spacing-sm;
     font-size: 0.85rem;
   }
-
   .cancha-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: v.$spacing-sm;
   }
-
   .cancha-header .precio {
-    margin-top: 0.25rem;
+    margin-top: v.$spacing-xs;
   }
-
   .btn-confirmar {
     width: 100%;
   }

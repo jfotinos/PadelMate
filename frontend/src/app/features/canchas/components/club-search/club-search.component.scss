@@ -1,7 +1,10 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
 .club-search {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: v.$border-radius-md;
 }
 
 .input-icon,
@@ -14,64 +17,60 @@
 .input-icon i,
 .select-icon i {
     position: absolute;
-    left: 12px;
+    left: v.$border-radius-md;
     top: 50%;
     transform: translateY(-50%);
-    color: #f8f9fa;
-    /* íconos blancos */
+    color: v.$color-text-light;
     pointer-events: none;
 }
 
 .search-input,
 .city-select {
-    width: 100%;
-    padding: 10px 12px 10px 35px;
-    /* espacio para el ícono */
-    border-radius: 8px;
-    border: none;
-    background-color: #2c2c2c;
-    color: #f8f9fa;
-    font-size: 14px;
-    box-sizing: border-box;
-    appearance: none;
-}
+    @include m.form-input-base(
+        $padding: v.$spacing-sm v.$spacing-sm v.$spacing-sm 35px
+    );
 
-.search-input::placeholder {
-    color: #aaa;
+    background-color: v.$color-bg-panel;
+    border: none;
+    border-radius: v.$border-radius-sm;
+    font-size: 0.875rem;
+    appearance: none;
+
+    &::placeholder {
+        color: v.$color-text-placeholder;
+    }
 }
 
 .city-select:invalid {
-    color: #aaa;
-    /* gris si no hay valor */
+    color: v.$color-text-placeholder;
 }
 
 .filters {
     display: flex;
-    gap: 12px;
+    gap: v.$border-radius-md;
     align-items: center;
-    /* mantiene el botón alineado verticalmente */
 }
 
 .search-btn {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    background-color: #4caf50;
-    color: #f8f9fa;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-.search-btn:hover {
-    background-color: #43a047;
+    @include m.button-base(
+        $padding: v.$spacing-sm v.$spacing-md,
+        $radius: v.$border-radius-sm
+    );
+    @include m.button-variant(
+        $bg: darken(v.$color-primary, 15%),
+        $text: v.$color-text-light,
+        $bg-hover: darken(v.$color-primary, 25%),
+    );
+    
+    font-size: 0.875rem;
+    font-weight: v.$font-weight-medium;
 }
 
 /* Responsive */
-@media (max-width: 576px) {
+@include m.breakpoint-down(m.$bp-sm) {
     .filters {
         flex-direction: column;
-        gap: 8px;
+        gap: v.$border-radius-sm;
     }
 
     .search-btn {

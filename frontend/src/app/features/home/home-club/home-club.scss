@@ -1,95 +1,91 @@
-/* Paleta */
-$bg: #111;
-$surface: #1b1b1b;
-$surface-2: rgba(0, 0, 0, 0.4);
-$muted: rgba(255, 255, 255, 0.6);
-$border: rgba(255, 255, 255, 0.06);
-$border-2: rgba(255, 255, 255, 0.1);
-$accent: #b7ff1a;
 
-/* Layout base */
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
 .layout {
     min-height: 100vh;
     display: flex;
-    background: $bg;
-    color: #fff;
 }
 
-/* Main */
 .main {
     flex: 1;
-    padding: 32px;
+    padding: v.$spacing-xl;
 }
 
+// 5. Estilo base para todos los paneles
 .card {
-    background: $surface;
-    border: 1px solid $border;
-    border-radius: 16px;
+  @include m.panel-base($padding: 0, $radius: v.$border-radius-lg);
+  background: v.$color-bg-panel-alt;
+  border: 1px solid v.$color-border-light;
 }
 
 .elev {
-    box-shadow: 0 0 0 1px $border inset;
+    box-shadow: 0 0 0 1px v.$color-border-light inset;
 }
 
+// 6. Panel Hero
 .hero {
-    max-width: 1100px;
+    max-width: v.$layout-max-width;
     margin: 0 auto;
-    padding: 24px;
+    padding: v.$spacing-lg;
 
     .hero-title h1 {
         font-size: 28px;
-        font-weight: 900;
+        font-weight: v.$font-weight-black;
         letter-spacing: -0.02em;
-        color: #fafffe;
+        color: v.$color-text-light;
     }
 
     .muted {
-        color: $muted;
-        margin-top: 4px;
+        color: v.$color-text-muted;
+        margin-top: v.$spacing-xs;
     }
 
     .hero-stats {
-        margin-top: 20px;
+        margin-top: v.$spacing-lg;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 16px;
+        gap: v.$spacing-md;
 
         .stat {
-            background: $surface-2;
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px solid $border;
+            @include m.panel-base(
+              $padding: v.$spacing-md,
+              $radius: v.$border-radius-md 
+            );
+            background: v.$color-bg-panel;
+            border: 1px solid v.$color-border-light;
 
             .stat-label {
-                color: $muted;
-                font-size: 14px;
+                color: v.$color-text-muted;
+                font-size: v.$font-size-sm; 
             }
 
             .stat-value {
-                color: $accent;
+                color: v.$color-primary;
                 font-size: 36px;
-                font-weight: 800;
-                margin-top: 4px;
+                font-weight: v.$font-weight-black;
+                margin-top: v.$spacing-xs;
             }
         }
     }
 }
 
+// 7. Grid principal
 .grid {
-    max-width: 1100px;
-    margin: 24px auto 0;
+    max-width: v.$layout-max-width;
+    margin: v.$spacing-lg auto 0; 
     display: grid;
     grid-template-columns: 1fr 360px;
-    gap: 16px;
-    color: #fafffe;
+    gap: v.$spacing-md;
 
-    @media (max-width: 1100px) {
+    @include m.breakpoint-down(1100px) {
         grid-template-columns: 1fr;
     }
 }
 
+// 8. Panel de Lista
 .panel {
-    padding: 24px;
+    padding: v.$spacing-lg;
 
     .panel-head {
         display: flex;
@@ -98,36 +94,34 @@ $accent: #b7ff1a;
 
         h2 {
             font-size: 20px;
-            font-weight: 800;
+            font-weight: v.$font-weight-black;
+            color: v.$color-text-light;
         }
 
         .link {
             border: none;
             background: transparent;
-            color: $accent;
-            font-weight: 700;
+            color: v.$color-primary;
+            font-weight: v.$font-weight-bold;
             cursor: pointer;
-            font-size: 14px;
-
-            &:hover {
-                text-decoration: underline;
-            }
+            font-size: v.$font-size-sm;
+            &:hover { text-decoration: underline; }
         }
     }
 
     .list {
-        margin-top: 16px;
+        margin-top: v.$spacing-md;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: v.$border-radius-md;
 
         .list-item {
             width: 100%;
             text-align: left;
-            background: $surface-2;
-            border: 1px solid $border;
-            border-radius: 12px;
-            padding: 14px 16px;
+            background: v.$color-bg-panel;
+            border: 1px solid v.$color-border-light;
+            border-radius: v.$border-radius-md;
+            padding: v.$spacing-sm v.$spacing-md;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -135,75 +129,69 @@ $accent: #b7ff1a;
             transition: .2s ease border, .2s ease background;
 
             &:hover {
-                background: rgba(0, 0, 0, 0.3);
-                border-color: $border-2;
+                background: v.$color-bg-hover;
+                border-color: v.$color-border-light;
             }
 
             .li-title {
-                font-weight: 700;
+                font-weight: v.$font-weight-bold;
+                color: v.$color-text-light;
             }
-
             .li-sub {
-                color: $muted;
-                font-size: 14px;
-                margin-top: 4px;
+                color: v.$color-text-muted; 
+                font-size: v.$font-size-sm;
+                margin-top: v.$spacing-xs;
             }
-
             .arrow {
                 display: inline-block;
-                padding: 8px;
-                border: 1px solid $border-2;
-                border-radius: 999px;
+                padding: v.$spacing-sm;
+                border: 1px solid v.$color-border-light;
+                border-radius: v.$border-radius-pill;
+                background-color: v.$color-primary;
             }
         }
     }
 }
 
-
+// 9. Panel de Acciones Rápidas
 .quick {
-    padding: 24px;
+    padding: v.$spacing-lg;
 
     h3 {
         font-size: 18px;
-        font-weight: 800;
+        font-weight: v.$font-weight-black;
+        color: v.$color-text-light;
     }
 
     .btn-primary,
     .btn-secondary {
+        @include m.button-base(
+            $padding: v.$spacing-md,
+            $radius: v.$border-radius-md
+        );
         width: 100%;
-        border-radius: 12px;
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        border: 1px solid $border;
-        font-weight: 800;
-        margin-top: 16px;
-        cursor: pointer;
+        gap: v.$spacing-sm;
+        font-weight: v.$font-weight-black;
+        margin-top: v.$spacing-md;
     }
 
     .btn-primary {
-        background: $accent;
-        color: #000;
-        border-color: transparent;
+        @include m.button-variant(
+            $bg: v.$color-primary,
+            $text: v.$color-bg-dark,
+            $bg-hover: v.$color-primary-light
+        );
+        border: none;
 
-        .plus {
-            font-size: 20px;
-        }
-
-        .btn-text {
-            line-height: 1.1;
-            text-align: center;
-        }
+        .plus { font-size: 20px; }
+        .btn-text { line-height: 1.1; text-align: center; }
     }
 
     .btn-secondary {
-        background: #2a2a2a;
-        color: #fff;
+        background: v.$color-bg-panel-alt;
+        color: v.$color-text-light;
+        border: 1px solid v.$color-border-light;
 
-        &:hover {
-            border-color: $border-2;
-        }
+        &:hover { border-color: v.$color-border-light; }
     }
 }
