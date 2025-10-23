@@ -7,7 +7,7 @@ import {environment} from '../../../enviroments/enviroments';
   providedIn: 'root'
 })
 export class ReservaService {
-  private apiUrl = environment.apiUrl; // Usa proxy para redirigir a localhost:3000
+  private apiUrl = environment.apiUrl; 
 
   constructor(private http: HttpClient) {}
 
