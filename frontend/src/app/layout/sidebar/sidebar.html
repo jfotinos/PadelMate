@@ -6,21 +6,26 @@
 
   <ul class="nav-list">
     @if (isLoadingProfile) {
-    <li class="nav-item">
-      <a>Cargando...</a>
-    </li>
+    <li class="nav-item"><a>Cargando...</a></li>
     } @else {
     @for (link of getLinks(); track link.path) {
     <li class="nav-item">
-      <a [routerLink]="link.path" routerLinkActive="active-link"
-        [routerLinkActiveOptions]="{ exact: link.path === '/player/home' || link.path === '/club/home' }">
+      @if (link.label === 'Inicio') {
+      <a (click)="goHome()" routerLinkActive="active-link">
         <fa-icon [icon]="link.icon"></fa-icon>
         {{ link.label }}
       </a>
+      } @else {
+      <a [routerLink]="link.path" routerLinkActive="active-link">
+        <fa-icon [icon]="link.icon"></fa-icon>
+        {{ link.label }}
+      </a>
+      }
     </li>
     }
     }
   </ul>
+
 
   @if (!isLoadingProfile && profile) {
   <div class="user-info bottom">

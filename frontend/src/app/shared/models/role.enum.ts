@@ -1,5 +1,5 @@
 export enum UserRole {
-  Jugador = 'JUGADOR',
-  Club = 'CLUB',
+  Jugador = 'jugador',
+  Club = 'club',
   // Admin = 'ADMIN' // a futuro
 }

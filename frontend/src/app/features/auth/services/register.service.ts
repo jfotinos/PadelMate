@@ -10,6 +10,17 @@ export interface RegisterRequest {
   rol: 'jugador' | 'club';
 }
 
+export interface RegisterResponse {
+  message: string;
+  user: {
+    id?: number;
+    nombre: string;
+    email: string;
+    rol: 'jugador' | 'club';
+  };
+  token?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -17,10 +28,14 @@ export class RegisterService {
 
   private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  register(data: RegisterRequest): Observable<any> {
-    console.log('RegisterService: Sending registration data', data);
-    return this.http.post(`${this.apiUrl}/user/register`, data);
+  register(data: RegisterRequest): Observable<RegisterResponse> {
+    console.log('RegisterService → Enviando datos de registro:', data);
+    return this.http.post<RegisterResponse>(
+      `${this.apiUrl}/user/register`,
+      data,
+      { withCredentials: true }
+    );
   }
 }

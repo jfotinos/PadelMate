@@ -2,11 +2,17 @@ import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import {
+  faHome,
+  faCalendarAlt,
+  faSearch,
+  faUser,
+  faSignOutAlt,
+} from '@fortawesome/free-solid-svg-icons';
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { Router } from '@angular/router';
-import { ProfileService, ProfileResponse } from '../../core/services/profile.service'; 
+import { ProfileService, ProfileResponse } from '../../core/services/profile.service';
 import { UserRole } from '../../shared/models/role.enum';
 
 interface SidebarLink {
@@ -20,28 +26,27 @@ interface SidebarLink {
   standalone: true,
   imports: [CommonModule, RouterModule, FontAwesomeModule],
   templateUrl: './sidebar.html',
-  styleUrl: './sidebar.scss'
+  styleUrl: './sidebar.scss',
 })
 export class SidebarComponent implements OnInit {
   private auth = inject(AuthService);
   private notif = inject(NotificationService);
   private router = inject(Router);
-  private profileService = inject(ProfileService); 
+  private profileService = inject(ProfileService);
 
-  profile: ProfileResponse | null = null; 
+  profile: ProfileResponse | null = null;
   isLoadingProfile = true;
 
-  // Iconos
   faHome = faHome;
   faCalendarAlt = faCalendarAlt;
   faSearch = faSearch;
   faUser = faUser;
   faSignOutAlt = faSignOutAlt;
 
-  constructor() {} 
+  constructor() {}
 
   ngOnInit(): void {
-    this.loadProfileData(); 
+    this.loadProfileData();
   }
 
   loadProfileData(): void {
@@ -53,18 +58,18 @@ export class SidebarComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error cargando perfil en sidebar:', err);
-        this.notif.error('No se pudo cargar tu información de usuario.'); 
+        this.notif.error('No se pudo cargar tu información de usuario.');
         this.isLoadingProfile = false;
-      }
+      },
     });
   }
 
   getLinks(): SidebarLink[] {
     if (this.isLoadingProfile || !this.profile) {
-      return []; 
+      return [];
     }
 
-    const rol = this.profile.rol;
+    const rol = this.profile.rol.toLowerCase();
 
     if (rol === 'club') {
       return [
@@ -87,8 +92,7 @@ export class SidebarComponent implements OnInit {
         { path: '/admin/jugadores', label: 'Jugadores', icon: this.faUser },
       ];
     } else {
-      // Caso por defecto o error (no debería pasar si estás logueado)
-      return []; 
+      return [];
     }
   }
 
@@ -104,7 +108,19 @@ export class SidebarComponent implements OnInit {
       error: () => {
         this.notif.error('No se pudo cerrar sesión en el servidor');
         this.router.navigate(['/login']);
-      }
+      },
     });
+  }
+
+  goHome() {
+    if (!this.profile) {
+      this.router.navigate(['/home']);
+      return;
+    }
+
+    const rol = this.profile.rol?.toLowerCase();
+    if (rol === 'club') this.router.navigate(['/club/home']);
+    else if (rol === 'jugador') this.router.navigate(['/player/home']);
+    else this.router.navigate(['/home']);
   }
 }

@@ -45,16 +45,23 @@ export class LoginComponent {
                 this.authService.markAuthenticated();
                 this.notif.success('Bienvenido de nuevo', res?.message || 'Login exitoso');
 
-                const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/player/home';
-                this.router.navigateByUrl(returnUrl);
-                this.loading = false;
+                if (res?.user) {
+                    localStorage.setItem('user', JSON.stringify(res.user));
+                }
+
+                const userRole = res?.user?.role;
+                if (userRole === 'club') {
+                    this.router.navigateByUrl('/club/home');
+                } else if (userRole === 'jugador') {
+                    this.router.navigateByUrl('/player/home');
+                } else {
+                    this.router.navigateByUrl('/home');
+                }
             },
             error: (err) => {
-                this.error = err?.error?.message || 'Credenciales inválidas';
-                this.notif.error(this.error ?? 'Credenciales inválidas', 'Login fallido');
+                this.error = err?.error?.message || 'Error desconocido';
                 this.loading = false;
-            },
-            complete: () => (this.loading = false)
+            }
         });
     }
 }
