@@ -45,7 +45,7 @@ export class LoginComponent {
                 this.authService.markAuthenticated();
                 this.notif.success('Bienvenido de nuevo', res?.message || 'Login exitoso');
 
-                const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/player/me';
+                const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/player/home';
                 this.router.navigateByUrl(returnUrl);
                 this.loading = false;
             },
