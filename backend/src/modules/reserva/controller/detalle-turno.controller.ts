@@ -4,7 +4,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { CreateDetalleTurnoDto, UpdateEstadoDetalleDto, ResponseDetalleTurnoDto } from '../dto/reserva.dto';
 import { DetalleTurnoService } from '../service/detalle-turno.service';
 
-@Controller('api/detalle-turno')
+@Controller('detalle-turno')
 export class DetalleTurnoController {
     constructor(private readonly detalleTurnoService: DetalleTurnoService) { }
 

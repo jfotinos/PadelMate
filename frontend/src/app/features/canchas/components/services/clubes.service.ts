@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../../../enviroments/enviroments';
 
 export interface Ciudad {
     idCiudad: number;
@@ -25,7 +26,7 @@ export interface Club {
 })
 export class ClubService {
 
-    private apiUrl = '/api/club'; // Usa proxy
+    private apiUrl = `${environment.apiUrl}/club`;
 
     constructor(private http: HttpClient) { }
 

@@ -38,6 +38,19 @@
   color: v.$color-text-icons;
 }
 
+.user-avatar{
+  margin-bottom: v.$spacing-xs;
+  height: 2.5rem;
+  width: auto;
+  border-radius: v.$border-radius-md;
+}
+
+.user-avatar-icon{
+  margin-right: v.$spacing-sm;
+  font-size: 1.1rem;
+}
+
+
 .btn-logout {
   background-color: transparent;
   border: none;

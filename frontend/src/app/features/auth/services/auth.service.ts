@@ -3,10 +3,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
+import { environment } from '../../../../../enviroments/enviroments';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly apiUrl = '/auth/login'; // Usa proxy
+  private readonly apiUrl = `${environment.apiUrl}/auth/login`; 
 
   constructor(private http: HttpClient, private router: Router) {}
 

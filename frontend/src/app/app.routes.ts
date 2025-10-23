@@ -7,13 +7,13 @@ import { RegisterComponent } from './features/auth/pages/register/register';
 import { LoginComponent } from './features/auth/pages/login/login';
 
 import { HomePlayer } from './features/home/home-player/home-player/home-player';
-import { PlayerProfileComponent } from './features/profile-player/profile-player';
+import { PlayerProfileComponent } from './features/jugador/pages/profile-player/profile-player';
 import { MisReservasComponent } from './features/jugador/pages/reservas/mis-reservas.component';
 
 import { HomeClub } from './features/home/home-club/home-club';
-import { ProfileClubComponent } from './features/profile-club/profile-club';
+import { ProfileClubComponent } from './features/club/pages/profile-club/profile-club';
 import { Calendario } from './features/club/pages/calendario/calendario';
-import { GestionTurnosComponent } from './features/gestion-turnos/gestion-turnos.component';
+import { GestionTurnosComponent } from './features/club/pages/gestion-turnos/gestion-turnos.component';
 
 import { CanchasPageComponent } from './features/canchas/components/pages/canchas-page';
 
@@ -28,16 +28,18 @@ export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    // canActivateChild: [authGuard],
+    canActivateChild: [authGuard],
     children: [
-      { path: 'player/home', component: HomePlayer },
+      
       { path: 'club/home', component: HomeClub },
       { path: 'club/mis-reservas', component: GestionTurnosComponent },
-
+      { path: 'club/me', component: ProfileClubComponent },
+      
+      { path: 'player/home', component: HomePlayer },
       { path: 'player/me', component: PlayerProfileComponent },
       { path: 'player/mis-reservas', component: MisReservasComponent },
 
-      { path: 'club/me', component: ProfileClubComponent },
+      
 
       { path: 'canchas', component: CanchasPageComponent },
       { path: 'canchas/reserva', component: Calendario },

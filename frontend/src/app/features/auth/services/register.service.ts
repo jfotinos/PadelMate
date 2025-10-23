@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../../enviroments/enviroments';
 
 export interface RegisterRequest {
   nombre: string;
@@ -14,7 +15,7 @@ export interface RegisterRequest {
 })
 export class RegisterService {
 
-  private apiUrl = '/api'; // Usa proxy
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 

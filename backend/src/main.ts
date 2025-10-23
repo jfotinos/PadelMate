@@ -14,6 +14,7 @@ async function bootstrap() {
     credentials: true,
   });
 
+  app.setGlobalPrefix('api');
 
   // Listar entities cargadas por TypeORM
   const dataSource = app.get(DataSource);

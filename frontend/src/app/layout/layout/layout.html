@@ -1,7 +1,7 @@
 <ng-container *ngIf="shouldShowLayout(); else noLayout">
   <div class="app-layout-wrapper">
     <div class="content-wrapper">
-      <app-sidebar [rol]="user?.rol"></app-sidebar>
+      <app-sidebar></app-sidebar>
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>

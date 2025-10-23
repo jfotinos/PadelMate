@@ -6,9 +6,9 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faUserCircle, faPencilAlt, faSave, faTimes, faSpinner, faStar } from '@fortawesome/free-solid-svg-icons';
 import { HttpErrorResponse } from '@angular/common/http';
 
-import { CalificacionEstrellas } from '../calificacion-estrellas/calificacion-estrellas';
-import { NotificationService } from '../../core/services/notification.service';
-import { ProfileService, ProfileResponse } from '../../core/services/profile.service';
+import { CalificacionEstrellas } from '../../components/calificacion-estrellas/calificacion-estrellas';
+import { NotificationService } from '../../../../core/services/notification.service';
+import { ProfileService, ProfileResponse } from '../../../../core/services/profile.service';
 
 @Component({
   selector: 'app-perfil-jugador',
@@ -56,7 +56,7 @@ export class PlayerProfileComponent implements OnInit {
     this.playerForm = this.fb.group({
       nombreJugador: ['', [Validators.required, Validators.minLength(3)]],
       email: [{ value: '', disabled: true }],
-      telefono: ['', [Validators.pattern('^[0-9+\\-()\\s]+$')]],
+      telefonoJugador: ['', [Validators.pattern('^[0-9+\\-()\\s]+$')]],
       fotoPerfil: [''],
       categoria: [''],
       posicion: ['']
@@ -75,7 +75,7 @@ export class PlayerProfileComponent implements OnInit {
           this.playerForm.patchValue({
             nombreJugador: data.nombreJugador,
             email: data.email,
-            telefono: (data as any).telefono,
+            telefonoJugador: (data as any).telefono,
             fotoPerfil: data.fotoPerfil,
             categoria: data.categoria,
             posicion: data.posicion
@@ -109,7 +109,7 @@ export class PlayerProfileComponent implements OnInit {
       this.playerForm.patchValue({
         nombreJugador: this.profileData.nombreJugador,
         email: this.profileData.email,
-        telefono: (this.profileData as any).telefono,
+        telefonoJugador: (this.profileData as any).telefono,
         fotoPerfil: this.profileData.fotoPerfil,
         categoria: this.profileData.categoria,
         posicion: this.profileData.posicion
@@ -133,6 +133,7 @@ export class PlayerProfileComponent implements OnInit {
       categoria: formData.categoria,
       posicion: formData.posicion,
       fotoPerfil: formData.fotoPerfil,
+      telefonoJugador: formData.telefonoJugador,
     };
 
     this.profileService.updateMyProfile(formData).subscribe({

@@ -6,8 +6,18 @@ import { Request } from 'express';
 
 interface JwtPayload {
     sub: number;
-    usuario: string;
+    email: string;
+    role: string;
 }
+
+// Función para extraer la cookie
+const cookieExtractor = (req: Request) => {
+    let token = null;
+    if (req && req.cookies) {
+        token = req.cookies['access_token'];
+    }
+    return token;
+};
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
@@ -19,8 +29,8 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
 
         super({
             jwtFromRequest: ExtractJwt.fromExtractors([
-                (req: Request) => req?.cookies?.access_token || null,
-                ExtractJwt.fromAuthHeaderAsBearerToken(),
+                cookieExtractor, //Primero busca en la cookie
+                ExtractJwt.fromAuthHeaderAsBearerToken(), //Luego en el header Authorization
             ]),
             secretOrKey: secret,
             ignoreExpiration: false,
@@ -29,6 +39,10 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     }
 
     async validate(payload: JwtPayload) {
-        return { sub: payload.sub, usuario: payload.usuario };
+        return {
+            id: payload.sub,
+            email: payload.email,
+            role: payload.role
+        };
     }
 }

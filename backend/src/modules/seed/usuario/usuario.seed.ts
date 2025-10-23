@@ -97,6 +97,26 @@ export class UsuarioSeed {
                 createdAt: new Date(),
                 updatedAt: new Date(),
             },
+            {
+                id: 10,
+                nombre: 'jugador10',
+                email: 'jugador10@email.com',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq', //123456
+                refreshToken: '$2b$10$sX150A14rn2wySGoFpWWC.rozVBiQkfy9Tdx2eyO4oWGU/e/sglrm',
+                rol: UserRole.JUGADOR,
+                createdAt: new Date('2025-10-05T18:46:33.742Z'),
+                updatedAt: new Date('2025-10-05T19:56:03.481Z'),
+            },
+            {
+                id: 11,
+                nombre: 'jugador11',
+                email: 'jugador11@email.com',
+                password: '$2b$10$7ho5wWS9BvNWmDkxcuoaHOu3SKwcv2CsATek3fZdh5Ec8bsdOsMPq', //123456
+                refreshToken: '$2b$10$sX150A14rn2wySGoFpWWC.rozVBiQkfy9Tdx2eyO4oWGU/e/sglrm',
+                rol: UserRole.JUGADOR,
+                createdAt: new Date('2025-10-05T18:46:33.742Z'),
+                updatedAt: new Date('2025-10-05T19:56:03.481Z'),
+            },
         ];
 
         console.log("Seeding usuarios...");

@@ -6,8 +6,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faBuilding, faPencilAlt, faSave, faTimes, faSpinner } from '@fortawesome/free-solid-svg-icons';
 import { HttpErrorResponse } from '@angular/common/http';
 
-import { NotificationService } from '../../core/services/notification.service';
-import { ProfileService, ProfileResponse } from '../../core/services/profile.service';
+import { NotificationService } from '../../../../core/services/notification.service';
+import { ProfileService, ProfileResponse } from '../../../../core/services/profile.service';
 
 @Component({
   selector: 'app-perfil-club',

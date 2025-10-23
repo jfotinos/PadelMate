@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { UserRole } from '../../shared/models/role.enum';
 import { NotificationService } from './notification.service';
+import { environment } from '../../../../enviroments/enviroments';
 
 @Injectable({
     providedIn: 'root'
@@ -20,6 +21,8 @@ export class AuthService {
     public isAuthenticated$ = this.authState.asObservable();
 
     private loggedIn = false;
+
+    private apiBaseUrl = environment.apiUrl;
     
     constructor(
         private http: HttpClient,
@@ -47,15 +50,15 @@ export class AuthService {
             return of(true);
         }
 
-        return this.http.get('/api/auth/me', { withCredentials: true }).pipe(
+        return this.http.get(`${this.apiBaseUrl}/auth/me`, { withCredentials: true }).pipe(
             map(() => {
                 this.loggedIn = true;
                 this.authState.next(true);
                 return true;
             }),
             catchError(() =>
-                this.http.post('/api/auth/refresh', {}, { withCredentials: true }).pipe(
-                    switchMap(() => this.http.get('/api/auth/me', { withCredentials: true }).pipe(
+                this.http.post(`${this.apiBaseUrl}/auth/refresh`, {}, { withCredentials: true }).pipe(
+                    switchMap(() => this.http.get(`${this.apiBaseUrl}/auth/me`, { withCredentials: true }).pipe(
                         map(() => {
                             this.loggedIn = true;
                             this.authState.next(true);
@@ -78,7 +81,7 @@ export class AuthService {
     }
 
     logout(): Observable<void> {
-        return this.http.post<void>('/api/auth/logout', {}, { withCredentials: true }).pipe(
+        return this.http.post<void>(`${this.apiBaseUrl}/auth/logout`, {}, { withCredentials: true }).pipe(
             tap(() => this.clearLocal()),
             catchError((err) => {
                 this.clearLocal();

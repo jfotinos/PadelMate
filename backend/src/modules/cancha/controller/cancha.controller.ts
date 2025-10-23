@@ -3,7 +3,7 @@ import { Controller, Get, Param, ParseIntPipe, Post, Body, Delete, Patch } from 
 import { CanchaService } from '../service/cancha.service';
 import { Cancha } from '../entity/cancha.entity';
 
-@Controller('api/cancha')
+@Controller('cancha')
 export class CanchaController {
     constructor(private readonly canchaService: CanchaService) { }
 

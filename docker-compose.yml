@@ -37,6 +37,7 @@ services:
     ports:
       - "3000:3000"
     command: npm run start:dev
+    restart: on-failure
 
   frontend:
     build:

@@ -35,6 +35,9 @@ export class Jugador {
   @Column({ type: 'varchar', length: 255, name: 'foto_perfil', nullable: true })
   fotoPerfil?: string;
 
+  @Column({ type: 'varchar', length: 50, name: 'telefono', nullable: true })
+  telefono?: string;
+
   @OneToMany(() => DetalleTurno, (detalle) => detalle.jugador)
   detalles: DetalleTurno[];
 }

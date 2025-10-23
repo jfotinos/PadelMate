@@ -2,9 +2,10 @@ import { Body, Controller, Get, Patch, Req, UseGuards } from "@nestjs/common";
 import { ProfileService } from "../service/profile.service";
 import { AuthGuard } from "@nestjs/passport";
 import { UpdateProfileDto } from "../dto/update-profile.dto";
+import { JwtAuthGuard } from "../../guards/jwt-auth.guard";
 
 @Controller("profile")
-// @UseGuards(AuthGuard("jwt"))
+@UseGuards(JwtAuthGuard)
 export class ProfileController {
     constructor(private readonly service: ProfileService) {}
 

@@ -3,8 +3,9 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { TurnoAbierto, DetalleTurno, SolicitudUnirseDto, TurnosAbiertosFiltros } from '../../../../shared/models/turno.model';
+import { environment } from '../../../../../../enviroments/enviroments';
 
-const API_BASE = '/api';
+const API_BASE = environment.apiUrl;
 
 @Injectable({
   providedIn: 'root'

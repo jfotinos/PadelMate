@@ -4,7 +4,7 @@ import { ClubService } from '../service/club.service';
 import { CreateClubDto, ResponseClubDto } from '../dto/club.dto';
 
 
-@Controller('api/club')
+@Controller('club')
 export class ClubController {
     constructor(private readonly clubService: ClubService) { }
 

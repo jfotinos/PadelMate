@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -6,6 +6,8 @@ import { faHome, faCalendarAlt, faSearch, faUser, faSignOutAlt } from '@fortawes
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { Router } from '@angular/router';
+import { ProfileService, ProfileResponse } from '../../core/services/profile.service'; 
+import { UserRole } from '../../shared/models/role.enum';
 
 interface SidebarLink {
   path: string;
@@ -20,59 +22,73 @@ interface SidebarLink {
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss'
 })
-export class SidebarComponent {
-  @Input() rol: 'club' | 'jugador' | undefined;
+export class SidebarComponent implements OnInit {
+  private auth = inject(AuthService);
+  private notif = inject(NotificationService);
+  private router = inject(Router);
+  private profileService = inject(ProfileService); 
 
-  userName: string = 'Juan Perez';
-  userEmail: string = 'juan.perez@gmail.com';
+  profile: ProfileResponse | null = null; 
+  isLoadingProfile = true;
 
+  // Iconos
   faHome = faHome;
   faCalendarAlt = faCalendarAlt;
   faSearch = faSearch;
   faUser = faUser;
   faSignOutAlt = faSignOutAlt;
 
-  constructor(
-    private auth: AuthService,
-    private notif: NotificationService,
-    private router: Router
-  ) { }
+  constructor() {} 
+
+  ngOnInit(): void {
+    this.loadProfileData(); 
+  }
+
+  loadProfileData(): void {
+    this.isLoadingProfile = true;
+    this.profileService.getMyProfile().subscribe({
+      next: (data) => {
+        this.profile = data;
+        this.isLoadingProfile = false;
+      },
+      error: (err) => {
+        console.error('Error cargando perfil en sidebar:', err);
+        this.notif.error('No se pudo cargar tu información de usuario.'); 
+        this.isLoadingProfile = false;
+      }
+    });
+  }
 
   getLinks(): SidebarLink[] {
-    if (this.rol === 'club') {
+    if (this.isLoadingProfile || !this.profile) {
+      return []; 
+    }
+
+    const rol = this.profile.rol;
+
+    if (rol === 'club') {
       return [
-        { path: '/home', label: 'Inicio', icon: this.faHome },
-        { path: '/reservas', label: 'Reservas', icon: this.faCalendarAlt },
+        { path: '/club/home', label: 'Inicio', icon: this.faHome },
+        { path: '/club/mis-reservas', label: 'Gestión', icon: this.faCalendarAlt },
+        { path: '/canchas/reserva', label: 'Reservar', icon: this.faSearch },
         { path: '/club/me', label: 'Perfil', icon: this.faUser },
       ];
-    } else if (this.rol === 'jugador') {
+    } else if (rol === 'jugador') {
       return [
         { path: '/player/home', label: 'Inicio', icon: this.faHome },
         { path: '/canchas', label: 'Canchas', icon: this.faSearch },
-        { path: '/player/mis-reservas', label: 'Reservas', icon: this.faCalendarAlt },
+        { path: '/player/mis-reservas', label: 'Mis Reservas', icon: this.faCalendarAlt },
         { path: '/player/me', label: 'Perfil', icon: this.faUser },
       ];
-    } else if (this.rol === 'admin') {
+    } else if (rol === 'admin') {
       return [
         { path: '/admin/dashboard', label: 'Dashboard', icon: this.faHome },
         { path: '/admin/clubes', label: 'Clubes', icon: this.faSearch },
         { path: '/admin/jugadores', label: 'Jugadores', icon: this.faUser },
       ];
     } else {
-      return [
-        //momentaneo hasta que apliquemos roles
-        //clubes
-        { path: '/home', label: 'Inicio', icon: this.faHome },
-        { path: '/reservas', label: 'Reservas', icon: this.faCalendarAlt },
-        { path: '/club/me', label: 'Perfil', icon: this.faUser },
-        //jugadores
-        { path: '/player/home', label: 'Inicio', icon: this.faHome },
-        { path: '/canchas', label: 'Canchas', icon: this.faSearch },
-        { path: '/player/mis-reservas', label: 'Reservas', icon: this.faCalendarAlt },
-        { path: '/player/me', label: 'Perfil', icon: this.faUser },
-        //admin
-
-      ];
+      // Caso por defecto o error (no debería pasar si estás logueado)
+      return []; 
     }
   }
 

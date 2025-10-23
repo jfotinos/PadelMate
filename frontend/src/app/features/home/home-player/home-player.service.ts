@@ -3,8 +3,9 @@ import { HttpClient } from "@angular/common/http";
 import { Observable, of, forkJoin } from "rxjs";
 import { catchError } from "rxjs";
 import { JugadorMe, ProximaReserva, TurnoAbiertoItem, StatsJugador } from "../../../shared/models/jugador.model";
+import { environment } from '../../../../../enviroments/enviroments';
 
-const API_BASE = "/api";
+const API_BASE = environment.apiUrl;
 
 @Injectable({
   providedIn: 'root'

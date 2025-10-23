@@ -4,7 +4,7 @@ import { RegisterUsuarioDto, ResponseUsuarioDto } from '../dto/usuario.dto';
 import { Usuario } from '../entity/usuario.entity';
 import { AuthGuard } from '@nestjs/passport';
 
-@Controller('api/user')
+@Controller('user')
 export class UsuarioController {
     constructor(private readonly usuarioService: UsuarioService) { }
 

@@ -33,6 +33,7 @@ export class ProfileService {
                 categoria: jug.categoria ?? null,
                 posicion: jug.posicion ?? null,
                 fotoPerfil: jug.fotoPerfil ?? null,
+                telefono: jug.telefono,
             };
         }
 
@@ -65,6 +66,7 @@ export class ProfileService {
             if (dto.categoria !== undefined) jug.categoria = dto.categoria;
             if (dto.posicion !== undefined) jug.posicion = dto.posicion;
             if (dto.fotoPerfil !== undefined) jug.fotoPerfil = dto.fotoPerfil;
+            if (dto.telefono !== undefined) jug.telefono = dto.telefono;
 
             await this.jugadorRepo.save(jug);
             return this.getMe(userId);

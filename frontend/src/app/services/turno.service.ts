@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../enviroments/enviroments';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TurnoService {
-  private apiUrl = '/api'; // Usa proxy para redirigir a localhost:3000
+  private apiUrl = environment.apiUrl; // Usa proxy para redirigir a localhost:3000
 
   constructor(private http: HttpClient) {}
 

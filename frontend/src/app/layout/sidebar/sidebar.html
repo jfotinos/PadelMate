@@ -3,28 +3,39 @@
     <img src="/logo.png" alt="PadelMate Logo" class="logo-img" />
     PadelMate
   </div>
-  
+
   <ul class="nav-list">
+    @if (isLoadingProfile) {
+    <li class="nav-item">
+      <a>Cargando...</a>
+    </li>
+    } @else {
     @for (link of getLinks(); track link.path) {
-      <li class="nav-item">
-        <a 
-          [routerLink]="link.path" 
-          routerLinkActive="active-link"
-          
-          [routerLinkActiveOptions]="{ exact: link.path === '/home' }"
-        >
-          <fa-icon [icon]="link.icon"></fa-icon>
-          {{ link.label }}
-        </a>
-      </li>
+    <li class="nav-item">
+      <a [routerLink]="link.path" routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: link.path === '/player/home' || link.path === '/club/home' }">
+        <fa-icon [icon]="link.icon"></fa-icon>
+        {{ link.label }}
+      </a>
+    </li>
+    }
     }
   </ul>
 
+  @if (!isLoadingProfile && profile) {
   <div class="user-info bottom">
-    <div class="user-name">{{ userName }}</div>
-    <div class="user-email">{{ userEmail }}</div>
+    @if (profile.fotoPerfil) {
+    <img [src]="profile.fotoPerfil" alt="Avatar" class="user-avatar">
+    } @else {
+    <fa-icon [icon]="faUser" class="user-avatar-icon"></fa-icon>
+    }
+    <div class="user-name">{{ profile.nombreJugador || profile.nombreClub || 'Usuario' }}</div>
+    <div class="user-email">{{ profile.email }}</div>
     <button class="btn-logout" (click)="logout()">
       <fa-icon [icon]="faSignOutAlt"></fa-icon> Cerrar sesión
     </button>
   </div>
+  } @else if (isLoadingProfile) {
+  <div class="user-info bottom">Cargando usuario...</div>
+  }
 </nav>

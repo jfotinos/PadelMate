@@ -17,7 +17,7 @@ import { CreateTurnoDto, GetTurnosDto, ResponseGetTurnosDto, ResponseTurnoDto, R
 import { TipoTurno } from '../entity/turno.entity';
 import { Turno } from '../entity/turno.entity';
 
-@Controller('api/turnos')
+@Controller('turnos')
 export class TurnoController {
     constructor(private readonly turnoService: TurnoService) { }
 

@@ -1,6 +1,6 @@
 // 1. Importamos las herramientas de configuración
-@use '../../../styles/variables' as v;
-@use '../../../styles/mixins' as m;
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
 
 :host{
   display: inline-block;

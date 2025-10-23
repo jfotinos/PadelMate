@@ -10,6 +10,7 @@ export class ProfileResponseDto {
     categoria?: string | null;
     posicion?: string | null;
     fotoPerfil?: string | null;
+    telefonoJugador?: string | null;
 
     // Datos club
     idClub?: number
