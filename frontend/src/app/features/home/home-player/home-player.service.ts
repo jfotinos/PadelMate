@@ -14,7 +14,7 @@ export class HomePlayerService {
     private http = inject(HttpClient);
 
     me(): Observable<JugadorMe> {
-      return this.http.get<JugadorMe>(`${API_BASE}/jugador/me`).pipe(
+      return this.http.get<JugadorMe>(`${API_BASE}/player/me`).pipe(
         catchError(() => of({
           id: 0,
           nombre: 'Invitado',

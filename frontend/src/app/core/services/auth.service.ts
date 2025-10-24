@@ -30,9 +30,9 @@ export class AuthService {
         private notif: NotificationService,
     ){}
 
-    login(role: UserRole) {
-        this.userRoleSubject.next(role);
-        console.log(`Usuario logueado como: ${role}`);
+    login(rol: UserRole) {
+        this.userRoleSubject.next(rol);
+        console.log(`Usuario logueado como: ${rol}`);
     }
 
     //para obtener el rol actual
