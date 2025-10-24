@@ -15,7 +15,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { JugadorService } from '../service/jugador.service';
 import { CreateJugadorDto, ResponseJugadorDto } from '../dto/jugador.dto';
 
-@Controller('jugador')
+@Controller('player')
 export class JugadorController {
   constructor(private readonly jugadorService: JugadorService) {}
 
