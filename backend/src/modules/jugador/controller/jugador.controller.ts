@@ -28,7 +28,7 @@ export class JugadorController {
   @Get('/usuario')
 //   @UseGuards(AuthGuard('jwt'))
   async getJugadorByUsuario(@Request() req): Promise<ResponseJugadorDto> {
-    const userId = req.user.sub;
+    const userId = req.user.id;
     if (!userId) throw new BadRequestException('Usuario no encontrado en el token');
     return this.jugadorService.findByUsuarioId(userId);
   }

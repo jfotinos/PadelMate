@@ -11,7 +11,7 @@ export class UsuarioController {
     @Get('/')
     @UseGuards(AuthGuard('jwt'))
     async getUser(@Request() req): Promise<ResponseUsuarioDto> {
-        const userId = req.user.sub;
+        const userId = req.user.id;
         return this.usuarioService.getUser(userId);
     }
 

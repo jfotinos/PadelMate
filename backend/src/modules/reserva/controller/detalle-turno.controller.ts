@@ -15,7 +15,7 @@ export class DetalleTurnoController {
         @Request() req,
         @Param('id', ParseIntPipe) id: number
     ): Promise<ResponseDetalleTurnoDto> {
-        const userId = req.user.sub;
+        const userId = req.user.id;
         const detalle = await this.detalleTurnoService.getById(id, userId);
         return ResponseDetalleTurnoDto.fromEntity(detalle);
     }
@@ -52,7 +52,7 @@ export class DetalleTurnoController {
         @Param('id', ParseIntPipe) id: number,
         @Body() dto: UpdateEstadoDetalleDto
     ): Promise<ResponseDetalleTurnoDto> {
-        const userId = req.user.sub; // id owner autenticado 
+        const userId = req.user.id; // id owner autenticado 
         const detalle = await this.detalleTurnoService.actualizarEstadoPorOwner(id, userId, dto);
         return ResponseDetalleTurnoDto.fromEntity(detalle);
     }
@@ -64,7 +64,7 @@ export class DetalleTurnoController {
         @Request() req,
         @Param('id', ParseIntPipe) id: number
     ): Promise<ResponseDetalleTurnoDto> {
-        const userId = req.user.sub; // id jugador autenticado
+        const userId = req.user.id; // id jugador autenticado
         const detalle = await this.detalleTurnoService.cancelarPorJugador(id, userId);
         return ResponseDetalleTurnoDto.fromEntity(detalle);
     }

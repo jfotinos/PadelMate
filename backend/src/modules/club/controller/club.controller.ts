@@ -17,7 +17,7 @@ export class ClubController {
     @Get('/usuario')
     @UseGuards(AuthGuard('jwt'))
     async getClubByUsuario(@Request() req): Promise<ResponseClubDto> {
-        const userId = req.user.sub;
+        const userId = req.user.id;
         return this.clubService.getClubByUsuario(userId);
     }
 

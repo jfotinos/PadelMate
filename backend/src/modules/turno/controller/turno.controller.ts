@@ -75,7 +75,7 @@ export class TurnoController {
         @Request() req,
         @Body() dto: CreateTurnoDto
     ): Promise<any> {
-        const userId = req.user.sub;
+        const userId = req.user.id;
         return this.turnoService.createTurnos(userId, dto);
     }
 
