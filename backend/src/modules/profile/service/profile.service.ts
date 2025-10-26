@@ -33,7 +33,8 @@ export class ProfileService {
                 categoria: jug.categoria ?? null,
                 posicion: jug.posicion ?? null,
                 fotoPerfil: jug.fotoPerfil ?? null,
-                telefono: jug.telefono,
+                telefono: jug.telefono ?? null,
+                puntuacion: jug.puntuacion ?? null,
             };
         }
 
@@ -48,6 +49,8 @@ export class ProfileService {
                 direccion: club.direccion,
                 telefono: club.telefonoContacto,
                 reglasBasicas: club.reglasBasicas ?? null,
+                precioBase: club.precioBase ?? null,
+                imagenClub: club.imagen ?? null,
             };
         }
 
@@ -67,6 +70,7 @@ export class ProfileService {
             if (dto.posicion !== undefined) jug.posicion = dto.posicion;
             if (dto.fotoPerfil !== undefined) jug.fotoPerfil = dto.fotoPerfil;
             if (dto.telefono !== undefined) jug.telefono = dto.telefono;
+            if (dto.puntuacion !== undefined) jug.puntuacion = dto.puntuacion;
 
             await this.jugadorRepo.save(jug);
             return this.getMe(userId);
@@ -80,6 +84,8 @@ export class ProfileService {
             if (dto.direccion !== undefined) club.direccion = dto.direccion;
             if (dto.telefono !== undefined) club.telefonoContacto = dto.telefono;
             if (dto.reglasBasicas !== undefined) club.reglasBasicas = dto.reglasBasicas;
+            if (dto.precioBase !== undefined) club.precioBase = dto.precioBase;
+            if (dto.imagen !== undefined) club.imagen = dto.imagen;
 
             await this.clubRepo.save(club);
             return this.getMe(userId);

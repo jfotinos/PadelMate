@@ -38,6 +38,9 @@ export class Jugador {
   @Column({ type: 'varchar', length: 50, name: 'telefono', nullable: true })
   telefono?: string;
 
+  @Column({ type: 'decimal', precision: 3, scale: 1, name: 'puntuacion', nullable: true })
+  puntuacion?: number;
+
   @OneToMany(() => DetalleTurno, (detalle) => detalle.jugador)
   detalles: DetalleTurno[];
 }

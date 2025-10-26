@@ -1,4 +1,4 @@
-import { IsOptional, IsString} from 'class-validator';
+import { IsOptional, IsString, IsDecimal } from 'class-validator';
 
 export class UpdateJugadorDto {
     @IsOptional()
@@ -16,4 +16,12 @@ export class UpdateJugadorDto {
     @IsOptional()
     @IsString()
     fotoPerfil?: string;
+
+    @IsOptional()
+    @IsString()
+    telefono?: string;
+
+    @IsOptional()
+    @IsDecimal()
+    puntuacion?: number;
 }

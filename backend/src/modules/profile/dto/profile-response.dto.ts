@@ -11,12 +11,14 @@ export class ProfileResponseDto {
     posicion?: string | null;
     fotoPerfil?: string | null;
     telefonoJugador?: string | null;
+    puntuacion?: number | null;
 
     // Datos club
     idClub?: number
     nombreClub?: string;
     direccion?: string | null;
     telefono?: string | null;
-    precioHora?: number | null;
+    imagenClub?: string | null;
+    precioBase?: number | null;
     reglasBasicas?: string | null;
 }

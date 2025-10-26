@@ -133,13 +133,14 @@ export class PlayerProfileComponent implements OnInit {
       categoria: formData.categoria,
       posicion: formData.posicion,
       fotoPerfil: formData.fotoPerfil,
-      telefonoJugador: formData.telefonoJugador,
+      telefono: formData.telefonoJugador,
     };
 
     this.profileService.updateMyProfile(formData).subscribe({
       next: () => {
         this.notificationService.success('Perfil actualizado con éxito.', 'Actualización Exitosa');
         this.isEditMode = false;
+        location.reload();
         this.loadProfile();
         this.router.navigate(['/player/home']);
       },

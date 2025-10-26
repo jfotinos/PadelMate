@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsNumber, IsNotEmpty } from 'class-validator';
+import { IsOptional, IsString, IsNumber, IsNotEmpty, IsDecimal } from 'class-validator';
 import { Club } from '../entity/club.entity';
 import { Ciudad } from 'src/modules/ciudad/entity/ciudad.entity';
 
@@ -9,6 +9,7 @@ export class ResponseClubDto {
     telefonoContacto?: string;
     reglasBasicas?: string;
     imagen?: string;
+    precioBase?: number;
     ciudad: Ciudad;
 
 
@@ -19,6 +20,7 @@ export class ResponseClubDto {
             direccion: club.direccion,
             telefonoContacto: club.telefonoContacto,
             reglasBasicas: club.reglasBasicas,
+            precioBase: club.precioBase,
             imagen: club.imagen,
             ciudad: club.ciudad
 
@@ -47,6 +49,10 @@ export class CreateClubDto {
     @IsOptional()
     @IsString()
     imagen?: string;
+
+    @IsOptional()
+    @IsDecimal()
+    precioBase?: number;
 
     // Relación con Ciudad
     @IsOptional()

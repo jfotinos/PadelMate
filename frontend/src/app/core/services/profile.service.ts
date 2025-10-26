@@ -21,10 +21,9 @@ export interface ProfileResponse {
   nombreClub?: string;
   direccion?: string | null;
   telefono?: string | null;
+  imagenClub?: string | null;
   reglasBasicas?: string | null;
   precioBase?: number | null;
-  correoContacto?: string | null;
-  reglasCancelacionAdmision?: string | null;
 }
 
 // Tipo para la actualización

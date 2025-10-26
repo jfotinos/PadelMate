@@ -21,10 +21,18 @@
   position: relative; 
   margin-bottom: v.$spacing-xl; 
 
-  .profile-avatar {
-    font-size: 4rem;
-    color: v.$color-primary;
+   .profile-avatar {
+  position: relative;
+  
+  img, fa-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: v.$border-radius-circle;
+    object-fit: cover;
+    color: v.$color-text-placeholder;
+    border: 3px solid v.$color-border;
   }
+}
   .profile-info {
     flex-grow: 1;
     h2 {

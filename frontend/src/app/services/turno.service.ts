@@ -62,7 +62,7 @@ export class TurnoService {
 
 
     return await firstValueFrom(
-      this.http.post(`http://localhost:3000/api/turnos/create`, body, {
+      this.http.post(`${this.apiUrl}/turnos/create`, body, {
         headers,
         withCredentials: true,
       })

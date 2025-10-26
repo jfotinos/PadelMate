@@ -12,6 +12,8 @@ export class JugadorSeed {
                 categoria: '1ra',
                 posicion: 'Drive',
                 fotoPerfil: 'https://tse1.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api',
+                telefono: '12346',
+                puntuacion: 5,
             },
             {
                 idUsuario: 10,
@@ -19,6 +21,8 @@ export class JugadorSeed {
                 categoria: '4ta',
                 posicion: 'Revés',
                 fotoPerfil: 'https://tse1.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api',
+                telefono: '12346',
+                puntuacion: 2,
                 
             },
             {
@@ -27,6 +31,8 @@ export class JugadorSeed {
                 categoria: 'Principiante',
                 posicion: 'Indistinto',
                 fotoPerfil: 'https://tse1.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api',
+                telefono: '12346',
+                puntuacion: 1,
                 
             },
         ];

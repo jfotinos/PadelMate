@@ -48,9 +48,8 @@ export class ProfileClubComponent implements OnInit {
       telefono: ['', [Validators.pattern('^[0-9+\\-()\\s]+$')]],
       direccion: [''],
       reglasBasicas: [''],
-      precioBase: [''],
-      correoContacto: [''],
-      reglasCancelacionAdmision: ['']
+      precioBase: ['', [Validators.required, Validators.min(0)]],
+      imagenClub: [''],
     });
     this.clubForm.disable();
   }
@@ -69,8 +68,7 @@ export class ProfileClubComponent implements OnInit {
             direccion: data.direccion,
             reglasBasicas: data.reglasBasicas,
             precioBase: data.precioBase,
-            correoContacto: data.correoContacto,
-            reglasCancelacionAdmision: data.reglasCancelacionAdmision
+            imagenClub: data.imagenClub
           });
         } else {
           this.notificationService.error('El perfil actual no corresponde a un club.', 'Error de Rol');
@@ -106,8 +104,7 @@ export class ProfileClubComponent implements OnInit {
         direccion: this.profileData.direccion,
         reglasBasicas: this.profileData.reglasBasicas,
         precioBase: this.profileData.precioBase,
-        correoContacto: this.profileData.correoContacto,
-        reglasCancelacionAdmision: this.profileData.reglasCancelacionAdmision
+        imagenClub: this.profileData.imagenClub
       });
     }
     this.toggleEditMode();
@@ -130,8 +127,7 @@ export class ProfileClubComponent implements OnInit {
       telefono: formData.telefono,
       reglasBasicas: formData.reglasBasicas,
       precioBase: formData.precioBase,
-      correoContacto: formData.correoContacto,
-      reglasCancelacionAdmision: formData.reglasCancelacionAdmision
+      imagenClub: formData.imagenClub,
     };
 
     this.profileService.updateMyProfile(formData).subscribe({
