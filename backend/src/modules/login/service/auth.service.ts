@@ -24,7 +24,7 @@ export class AuthService {
             throw new UnauthorizedException('Credenciales incorrectas');
         }
 
-        const payload = { sub: usuario.id, usuario: usuario.email };
+        const payload = { sub: usuario.id, usuario: usuario.email, role: usuario.rol };
 
         const accessToken = await this.jwtService.signAsync(payload, {
             secret: this.configService.get<string>('JWT_ACCESS_SECRET'),
@@ -39,7 +39,15 @@ export class AuthService {
         const hashedRefreshToken = await bcrypt.hash(refreshToken, 10);
         await this.usuariosService.updateRefreshToken(usuario.id, hashedRefreshToken);
 
-        return { accessToken, refreshToken };
+        return { 
+            accessToken, 
+            refreshToken,
+            user: {
+                id: usuario.id,
+                email: usuario.email,
+                rol: usuario.rol
+            }
+        };
     }
 
     async logout(userId: number): Promise<void> {

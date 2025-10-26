@@ -23,8 +23,20 @@ export class ProfileService {
         if (!usuario) throw new NotFoundException("Usuario no encontrado");
 
         if (usuario.rol === UserRole.JUGADOR) {
-            const jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } });
-            if (!jug) throw new NotFoundException("Jugador no encontrado");
+            let jug = await this.jugadorRepo.findOne({ where: { idUsuario: userId } });
+
+            // Creamos el jugador si no existe
+            if (!jug) {
+                jug = new Jugador();
+                jug.idUsuario = userId;
+                jug.nombre = usuario.nombre || 'Usuario';
+                jug.categoria = undefined;
+                jug.posicion = undefined;
+                jug.fotoPerfil = undefined;
+                jug.telefono = undefined;
+                jug = await this.jugadorRepo.save(jug);
+            }
+            
             return {
                 rol: UserRole.JUGADOR,
                 email: usuario.email,
@@ -38,8 +50,19 @@ export class ProfileService {
         }
 
         if (usuario.rol === UserRole.CLUB) {
-            const club = await this.clubRepo.findOne({ where: { idUsuario: userId } });
-            if (!club) throw new NotFoundException("Club no encontrado");
+            let club = await this.clubRepo.findOne({ where: { idUsuario: userId } });
+            
+            // Creamos club si no existe
+            if (!club) {
+                club = new Club();
+                club.idUsuario = userId;
+                club.nombreClub = usuario.nombre || 'Club';
+                club.direccion = undefined;
+                club.telefonoContacto = undefined;
+                club.reglasBasicas = undefined;
+                club = await this.clubRepo.save(club);
+            }
+            
             return {
                 rol: UserRole.CLUB,
                 email: usuario.email,

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, afterNextRender } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -43,11 +43,14 @@ export class SidebarComponent implements OnInit {
   faUser = faUser;
   faSignOutAlt = faSignOutAlt;
 
-  constructor() {}
-
-  ngOnInit(): void {
-    this.loadProfileData();
+  constructor() {
+    // Esto carga el perfil después de la primera renderización
+    afterNextRender(() => {
+      this.loadProfileData();
+    });
   }
+
+  ngOnInit(): void {}
 
   loadProfileData(): void {
     this.isLoadingProfile = true;
@@ -58,7 +61,13 @@ export class SidebarComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error cargando perfil en sidebar:', err);
-        this.notif.error('No se pudo cargar tu información de usuario.');
+        
+        if (err.status === 401) {
+          this.notif.error('Sesión no válida. Por favor, inicia sesión nuevamente.');
+          this.router.navigateByUrl('/login');
+        } else {
+          this.notif.error('No se pudo cargar tu información de usuario.');
+        }
         this.isLoadingProfile = false;
       },
     });

@@ -1,10 +1,14 @@
 import { BadRequestException, Inject, Injectable, InternalServerErrorException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { IUsuarioRepository } from '../interface/usuario-repository.interface';
-import { Usuario } from '../entity/usuario.entity';
+import { Usuario, UserRole } from '../entity/usuario.entity';
 import * as bcrypt from 'bcrypt';
 import { ConfigService } from '@nestjs/config';
 import { RegisterUsuarioDto, ResponseUsuarioDto } from '../dto/usuario.dto';
 import { plainToInstance } from 'class-transformer';
+import { Jugador } from '../../jugador/entities/jugador.entity';
+import { Club } from '../../club/entity/club.entity';
 
 @Injectable()
 export class UsuarioService {
@@ -12,7 +16,10 @@ export class UsuarioService {
         @Inject('IUsuarioRepository')
         private readonly usuarioRepository: IUsuarioRepository,
         private readonly configService: ConfigService,
-
+        @InjectRepository(Jugador)
+        private readonly jugadorRepo: Repository<Jugador>,
+        @InjectRepository(Club)
+        private readonly clubRepo: Repository<Club>,
     ) { }
 
     async getUser(userId: number): Promise<ResponseUsuarioDto> {
@@ -72,11 +79,40 @@ export class UsuarioService {
             });
 
             // Guarda en DB
-            return await this.usuarioRepository.save(usuario);
+            const newUsuario = await this.usuarioRepository.save(usuario);
+
+            if (dto.rol === UserRole.CLUB) {
+                await this.createClubForUser(newUsuario);
+            }
+            if (dto.rol === UserRole.JUGADOR) {
+                await this.createJugadorForUser(newUsuario);
+            }
+            return newUsuario;
 
         } catch (error: any) {
             // Manejo de errores inesperados
             throw new InternalServerErrorException('Error inesperado al registrar el usuario');
         }
+    }
+
+    private async createJugadorForUser(usuario: Usuario): Promise<Jugador> {
+        const jugador = new Jugador();
+        jugador.idUsuario = usuario.id;
+        jugador.nombre = usuario.nombre || 'Jugador';
+        jugador.categoria = undefined;
+        jugador.posicion = undefined;
+        jugador.fotoPerfil = undefined;
+        jugador.telefono = undefined;
+        return await this.jugadorRepo.save(jugador);
+    }
+
+    private async createClubForUser(usuario: Usuario): Promise<Club> {
+        const club = new Club();
+        club.idUsuario = usuario.id;
+        club.nombreClub = usuario.nombre || 'Club';
+        club.direccion = undefined;
+        club.telefonoContacto = undefined;
+        club.reglasBasicas = undefined;
+        return await this.clubRepo.save(club);
     }
 }

@@ -20,13 +20,13 @@ export class JugadorController {
   constructor(private readonly jugadorService: JugadorService) {}
 
   @Get('/')
-  // @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('jwt'))
   async getAllJugadores(): Promise<ResponseJugadorDto[]> {
     return this.jugadorService.findAll();
   }
 
   @Get('/usuario')
-//   @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('jwt'))
   async getJugadorByUsuario(@Request() req): Promise<ResponseJugadorDto> {
     const userId = req.user.id;
     if (!userId) throw new BadRequestException('Usuario no encontrado en el token');
@@ -40,13 +40,13 @@ export class JugadorController {
   }
 
   @Post('/')
-//   @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('jwt'))
   async createJugador(@Body() dto: CreateJugadorDto): Promise<ResponseJugadorDto> {
     return this.jugadorService.create(dto);
   }
 
   @Put('/:id')
-//   @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('jwt'))
   async updateJugador(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: CreateJugadorDto,
@@ -55,7 +55,7 @@ export class JugadorController {
   }
 
   @Delete('/:id')
-//   @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('jwt'))
   async deleteJugador(@Param('id', ParseIntPipe) id: number): Promise<{ message: string }> {
     await this.jugadorService.deleteById(id);
     return { message: `Jugador con ID ${id} eliminado correctamente` };
