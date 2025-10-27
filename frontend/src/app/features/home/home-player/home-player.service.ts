@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable, of, forkJoin } from "rxjs";
-import { catchError } from "rxjs";
+import { catchError, map } from "rxjs/operators";
 import { JugadorMe, ProximaReserva, TurnoAbiertoItem, StatsJugador } from "../../../shared/models/jugador.model";
 import { environment } from '../../../../../enviroments/enviroments';
 
@@ -14,7 +14,13 @@ export class HomePlayerService {
     private http = inject(HttpClient);
 
     me(): Observable<JugadorMe> {
-      return this.http.get<JugadorMe>(`${API_BASE}/player/me`).pipe(
+      return this.http.get<any>(`${API_BASE}/player/usuario`).pipe(
+        map(jugador => ({
+          id: jugador.id,
+          nombre: jugador.nombre,
+          email: jugador.usuario?.email || '',
+          avatarUrl: jugador.fotoPerfil || undefined
+        })),
         catchError(() => of({
           id: 0,
           nombre: 'Invitado',
@@ -31,14 +37,9 @@ export class HomePlayerService {
     }
 
     turnosAbiertos(limit = 3): Observable<TurnoAbiertoItem[]> {
-      return this.http.get<TurnoAbiertoItem[]>(`${API_BASE}/turnos/abiertos`, { params: { nearby: true as any, limit}})
-      .pipe(
-        catchError(() => of([
-          { id: 0, club: 'No hay turnos abiertos', hora: '', nivel: '' },
-          { id: 0, club: 'No hay turnos abiertos', hora: '', nivel: '' },
-          { id: 0, club: 'No hay turnos abiertos', hora: '', nivel: '' }
-        ]))
-      );
+      // Nota: Este método debería usar TurnoAbiertoService directamente, 
+      // pero por ahora retornamos array vacío ya que se carga en loadTurnosAbiertos()
+      return of([]);
     }
 
     stats(): Observable<StatsJugador> {

@@ -14,19 +14,7 @@ export class TurnoAbiertoService {
   private http = inject(HttpClient);
 
   getTurnosAbiertos(filtros?: TurnosAbiertosFiltros): Observable<TurnoAbierto[]> {
-    const hoy = new Date();
-    const enUnaSemana = new Date();
-    enUnaSemana.setDate(hoy.getDate() + 10);
-
-    const params: any = {
-      fechaDesde: filtros?.fechaDesde || this.formatDate(hoy),
-      fechaHasta: filtros?.fechaHasta || this.formatDate(enUnaSemana),
-    };
-
-    if (filtros?.limit) params.limit = filtros.limit;
-    if (filtros?.offset) params.offset = filtros.offset;
-    if (filtros?.ciudad) params.ciudad = filtros.ciudad;
-
+    // Usar el endpoint correcto del backend: /api/turnos/tipo/abierto
     return this.http.get<any[]>(`${API_BASE}/turnos/tipo/abierto`).pipe(
       map(turnos => this.mapTurnosToTurnosAbiertos(turnos)),
       catchError(err => {
@@ -37,12 +25,7 @@ export class TurnoAbiertoService {
   }
 
   solicitarUnirse(dto: SolicitudUnirseDto): Observable<DetalleTurno> {
-    return this.http.post<DetalleTurno>(`${API_BASE}/detalle-turno/solicitar`, dto, {
-      withCredentials: true,
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    }).pipe(
+    return this.http.post<DetalleTurno>(`${API_BASE}/detalle-turno/solicitar`, dto).pipe(
       catchError(err => {
         console.error('Error en solicitarUnirse:', err);
         return throwError(() => err);
@@ -51,21 +34,15 @@ export class TurnoAbiertoService {
   }
 
   getMisSolicitudes(idJugador: number): Observable<DetalleTurno[]> {
-    return this.http.get<DetalleTurno[]>(`${API_BASE}/detalle-turno/jugador/${idJugador}`, {
-      withCredentials: true
-    });
+    return this.http.get<DetalleTurno[]>(`${API_BASE}/detalle-turno/jugador/${idJugador}`);
   }
 
   cancelarSolicitud(idDetalle: number): Observable<DetalleTurno> {
-    return this.http.patch<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}/cancelar`, {}, {
-      withCredentials: true
-    });
+    return this.http.patch<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}/cancelar`, {});
   }
 
   getDetalleTurno(idDetalle: number): Observable<DetalleTurno> {
-    return this.http.get<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}`, {
-      withCredentials: true
-    });
+    return this.http.get<DetalleTurno>(`${API_BASE}/detalle-turno/${idDetalle}`);
   }
 
   private formatDate(date: Date): string {
