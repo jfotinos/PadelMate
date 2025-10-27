@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:3000/api' // La URL de tu backend cuando trabajas en tu máquina
+  apiUrl: '/api' // Fix: ruta relativa para que funcione el proxy 
 };

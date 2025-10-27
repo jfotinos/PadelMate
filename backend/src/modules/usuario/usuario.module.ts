@@ -5,9 +5,11 @@ import { UsuarioService } from './service/usuario.service';
 import { UsuarioRepository } from './repository/usuario.repository';
 import { UsuarioController } from './controller/usuario.controller';
 import { ConfigModule } from '@nestjs/config';
+import { Jugador } from '../jugador/entities/jugador.entity';
+import { Club } from '../club/entity/club.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Usuario]), ConfigModule],
+  imports: [TypeOrmModule.forFeature([Usuario, Jugador, Club]), ConfigModule],
   providers: [
     UsuarioService,
     {

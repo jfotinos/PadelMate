@@ -52,7 +52,10 @@ export class AuthController {
             maxAge: 1000 * 60 * 60 * 24 * 7, // 7 días
         });
 
-        return { message: 'Login exitoso' };
+        return { 
+            message: 'Login exitoso',
+            user: tokens.user 
+        };
     }
 
 

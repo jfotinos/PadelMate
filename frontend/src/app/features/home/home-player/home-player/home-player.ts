@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, afterNextRender } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DonutStats } from './ui/donut-stats/donut-stats';
 import { HomePlayerService } from '../home-player.service';
@@ -47,8 +47,10 @@ export class HomePlayer {
   });
 
   constructor() {
-    this.load();
-    this.loadTurnosAbiertos();
+    afterNextRender(() => {
+      this.load();
+      this.loadTurnosAbiertos();
+    });
   }
 
   load() {
@@ -96,7 +98,8 @@ export class HomePlayer {
   unirme(turnoId: number) {
     const jugador = this.me();
     
-    if (!jugador?.id) {
+    // Verificar que el jugador esté autenticado (id > 0, no es el mock)
+    if (!jugador || jugador.id <= 0) {
       this.notif.error('Debes iniciar sesión');
       return;
     }

@@ -161,6 +161,45 @@
     gap: v.$spacing-lg;
     margin-bottom: v.$spacing-lg;
   }
+
+  // Botón "Ver más"
+  .ver-mas-container {
+    display: flex;
+    justify-content: center;
+    margin-top: v.$spacing-lg;
+  }
+
+  .btn-ver-mas {
+    background: transparent;
+    border: none;
+    padding: v.$spacing-md v.$spacing-xl;
+    padding-top: 0;
+    color: white;
+    font-weight: v.$font-weight-medium;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-sm;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    .arrow {
+      font-size: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      color: v.$color-accent;
+      
+      .arrow {
+        transform: translateX(4px);
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
 }
 
 // 9. Spinner de Carga de Página

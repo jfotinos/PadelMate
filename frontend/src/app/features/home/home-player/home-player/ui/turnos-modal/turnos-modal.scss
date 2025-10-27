@@ -30,7 +30,7 @@
   border-radius: v.$border-radius-lg;
   width: 100%;
   max-width: v.$layout-max-width;
-  max-height: 75vh;
+  max-height: 90vh;
   display: flex;
   flex-direction: column;
   box-shadow: v.$box-shadow-strong;
@@ -64,11 +64,15 @@
   border: 1px solid v.$color-border-light;
   background: v.$color-bg-panel;
   border-radius: v.$border-radius-sm;
-  @include m.flex-center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 1.5rem;
+  line-height: 1;
   color: v.$color-text-muted;
+  padding: 0;
 
   &:hover {
     background: rgba(v.$color-accent, 0.1);

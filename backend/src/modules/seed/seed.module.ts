@@ -6,10 +6,12 @@ import { RunSeedsService } from './run-seeds.service';
 import { UsuarioRepository } from '../usuario/repository/usuario.repository';
 import { UsuarioService } from '../usuario/service/usuario.service';
 import { Cancha } from '../cancha/entity/cancha.entity';
+import { Jugador } from '../jugador/entities/jugador.entity';
+import { Club } from '../club/entity/club.entity';
 
 @Module({
     imports: [
-        TypeOrmModule.forFeature([Usuario]), // usamos la misma entity que UsuarioModule
+        TypeOrmModule.forFeature([Usuario, Jugador, Club]),
     ],
     providers: [
         RunSeedsService,
