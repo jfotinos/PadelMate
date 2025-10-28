@@ -47,7 +47,7 @@ export class DetalleTurnoRepository {
     try {
       return await this.detalleRepo.find({ 
         where: { idJugador }, 
-        relations: ['turno'],
+        relations: ['turno', 'turno.cancha', 'turno.cancha.club'],
         order: { fechaSolicitud: 'DESC' }
       });
     } catch (error) {

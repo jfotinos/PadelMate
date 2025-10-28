@@ -33,6 +33,25 @@ export class ResponseDetalleTurnoDto {
         nombre: string;
         categoria?: string;
     };
+    turno?: {
+        id: number;
+        fecha: string;
+        horaInicio: string;
+        horaFin: string;
+        tipo: 'abierto' | 'cerrado';
+        slotsTotal: number;
+        cancha?: {
+            id: number;
+            nombre: string;
+            tipo?: string;
+            club?: {
+                id: number;
+                nombreClub: string;
+                direccion?: string;
+                imagen?: string;
+            };
+        };
+    };
 
     static fromEntity(detalle: any): ResponseDetalleTurnoDto {
         return {
@@ -45,6 +64,25 @@ export class ResponseDetalleTurnoDto {
                 id: detalle.jugador.id,
                 nombre: detalle.jugador.nombre,
                 categoria: detalle.jugador.categoria,
+            } : undefined,
+            turno: detalle.turno ? {
+                id: detalle.turno.id,
+                fecha: detalle.turno.fecha,
+                horaInicio: detalle.turno.horaInicio,
+                horaFin: detalle.turno.horaFin,
+                tipo: detalle.turno.tipo,
+                slotsTotal: detalle.turno.slotsTotal,
+                cancha: detalle.turno.cancha ? {
+                    id: detalle.turno.cancha.id,
+                    nombre: detalle.turno.cancha.nombre,
+                    tipo: detalle.turno.cancha.tipo,
+                    club: detalle.turno.cancha.club ? {
+                        id: detalle.turno.cancha.club.id,
+                        nombreClub: detalle.turno.cancha.club.nombreClub,
+                        direccion: detalle.turno.cancha.club.direccion,
+                        imagen: detalle.turno.cancha.club.imagen,
+                    } : undefined,
+                } : undefined,
             } : undefined,
         };
     }

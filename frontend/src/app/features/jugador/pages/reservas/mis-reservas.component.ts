@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { DatePipe, CommonModule } from '@angular/common';
 import { NgForOf } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -45,18 +45,71 @@ export class MisReservasComponent implements OnInit {
   cargandoSolicitudes = signal(false);
   idJugador = signal<number>(0);
 
+  // Computed signals para filtrar solicitudes
+  solicitudesActivas = computed(() => {
+    const ahora = new Date();
+    console.log('Computed solicitudesActivas ejecutándose');
+    console.log('Fecha actual:', ahora);
+    
+    // Mostramos todas las solicitudes futuras
+    const futuras = this.misSolicitudes().filter(s => {
+      if (!s.turno?.fecha || !s.turno?.horaInicio) {
+        console.log('Solicitud sin fecha/hora:', s);
+        return false;
+      }
+      
+      const fechaTurno = new Date(`${s.turno.fecha}T${s.turno.horaInicio}`);
+      const yaOcurrio = fechaTurno < ahora;
+      
+      console.log(`Solicitud ID ${s.id}: Fecha=${fechaTurno}, YaOcurrió=${yaOcurrio}, Estado=${s.estado}`);
+      
+      return !yaOcurrio;
+    });
+
+    console.log('Solicitudes futuras filtradas:', futuras.length);
+
+    // Order by estado (seleccionado, disponible, cancelado) y fecha/hora
+    return futuras.sort((a, b) => {
+      const prioridadEstado = { 'seleccionado': 1, 'disponible': 2, 'cancelado': 3 };
+      const prioridadA = prioridadEstado[a.estado] || 999;
+      const prioridadB = prioridadEstado[b.estado] || 999;
+      
+      if (prioridadA !== prioridadB) {
+        return prioridadA - prioridadB;
+      }
+
+      const fechaA = new Date(`${a.turno!.fecha}T${a.turno!.horaInicio}`);
+      const fechaB = new Date(`${b.turno!.fecha}T${b.turno!.horaInicio}`);
+      return fechaA.getTime() - fechaB.getTime();
+    });
+  });
+
+  historialTurnos = computed(() => {
+    const ahora = new Date();
+    return this.misSolicitudes().filter(s => {
+      if (!s.turno?.fecha || !s.turno?.horaInicio) return false;
+      
+      const fechaTurno = new Date(`${s.turno.fecha}T${s.turno.horaInicio}`);
+      const yaOcurrio = fechaTurno < ahora;
+      // Se agregan al historial solo los que ya pasaron, con estado "seleccionado"
+      return yaOcurrio && s.estado === 'seleccionado';
+    });
+  });
+
   ngOnInit(): void {
     // Obtener id jugador actual
-    this.http.get<{ id: number }>('/api/jugador/me').subscribe({
+    this.http.get<{ id: number }>('/api/player/usuario').subscribe({
       next: (jugador) => {
+        console.log('Jugador obtenido:', jugador);
         this.idJugador.set(jugador.id);
         if (this.idJugador()) {
+          console.log('Cargando solicitudes para jugador ID:', this.idJugador());
           this.cargarMisSolicitudes();
         }
       },
       error: (err) => {
         console.error('Error al obtener usuario:', err);
-        this.notif.error('No se pudo obtener tu información', 'Error');
+        this.notif.error('No se pudo obtener tu información');
       }
     });
   }
@@ -65,7 +118,11 @@ export class MisReservasComponent implements OnInit {
     this.cargandoSolicitudes.set(true);
     this.turnoService.getMisSolicitudes(this.idJugador()).subscribe({
       next: (solicitudes) => {
+        console.log('Solicitudes recibidas del backend:', solicitudes);
+        console.log('Total de solicitudes:', solicitudes.length);
         this.misSolicitudes.set(solicitudes);
+        console.log('Solicitudes guardadas en signal:', this.misSolicitudes());
+        console.log('Solicitudes activas (computed):', this.solicitudesActivas());
         this.cargandoSolicitudes.set(false);
       },
       error: (err) => {

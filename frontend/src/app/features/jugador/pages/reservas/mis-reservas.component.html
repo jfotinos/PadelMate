@@ -15,50 +15,69 @@
           <div class="spinner"></div>
           <p>Cargando tus solicitudes...</p>
         </div>
-      } @else if (misSolicitudes().length === 0) {
+      } @else if (solicitudesActivas().length === 0) {
         <div class="empty-state">
           <div class="empty-icon">🎾</div>
-          <h3>No tienes solicitudes</h3>
+          <h3>No tienes solicitudes activas</h3>
           <p>Explora turnos abiertos en la página de inicio para unirte a partidos</p>
         </div>
       } @else {
-        @for (solicitud of misSolicitudes(); track solicitud.id) {
-          <div class="reserva solicitud-item">
-            <div class="info">
-              <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">
-                {{ getEstadoTexto(solicitud.estado) }}
-              </span>
-              <h4>Turno Abierto #{{ solicitud.idTurno }}</h4>
-              <p class="solicitud-meta">
-                <span class="meta-item">
-                  <strong>Solicitado:</strong> {{ solicitud.fechaSolicitud | date:'d/MM/yyyy HH:mm' }}
-                </span>
-              </p>
-              @if (solicitud.estado === 'disponible') {
-                <p class="estado-info info-pendiente">
-                  ⏳ Esperando confirmación del organizador
-                </p>
-              } @else if (solicitud.estado === 'seleccionado') {
-                <p class="estado-info info-confirmado">
-                  ✅ ¡Fuiste aceptado! Prepárate para jugar
-                </p>
-              } @else if (solicitud.estado === 'cancelado') {
-                <p class="estado-info info-cancelado">
-                  ❌ Esta solicitud fue cancelada
-                </p>
-              }
+        <div class="solicitudes-scroll-container">
+          @for (solicitud of solicitudesActivas(); track solicitud.id) {
+            <div class="solicitud-card" [class.cancelada]="solicitud.estado === 'cancelado'">
+              <div class="card-content">
+                <!-- Column Info del turno -->
+                <div class="info-column">
+                  @if (solicitud.turno) {
+                    <h3 class="club-name">{{ solicitud.turno.cancha?.club?.nombreClub || 'Club' }}</h3>
+                    <div class="turno-details">
+                      <span class="cancha">{{ solicitud.turno.cancha?.nombre || 'Cancha' }}</span>
+                      <span class="separator">•</span>
+                      <span class="fecha">{{ solicitud.turno.fecha | date:'dd/MM/yyyy' }}</span>
+                      <span class="separator">•</span>
+                      <span class="horario">{{ solicitud.turno.horaInicio.substring(0, 5) }} - {{ solicitud.turno.horaFin.substring(0, 5) }}</span>
+                    </div>
+                  } @else {
+                    <h3 class="club-name">Turno #{{ solicitud.idTurno }}</h3>
+                  }
+                  
+                  @if (solicitud.estado === 'disponible') {
+                    <p class="estado-message pendiente">
+                      <span class="icon">⏳</span>
+                      Esperando confirmación del organizador
+                    </p>
+                  } @else if (solicitud.estado === 'seleccionado') {
+                    <p class="estado-message confirmado">
+                      <span class="icon">✅</span>
+                      ¡Fuiste aceptado! Prepárate para jugar
+                    </p>
+                  } @else if (solicitud.estado === 'cancelado') {
+                    <p class="estado-message cancelado">
+                      <span class="icon">❌</span>
+                      Esta solicitud fue cancelada
+                    </p>
+                  }
+                </div>
+                
+                <!-- Column Badge y boton -->
+                <div class="actions-column">
+                  <span class="badge" [class]="'badge-' + solicitud.estado">
+                    {{ getEstadoTexto(solicitud.estado) }}
+                  </span>
+                  
+                  @if (puedeCancel(solicitud)) {
+                    <button 
+                      class="btn-cancelar" 
+                      (click)="cancelarSolicitud(solicitud)"
+                      [disabled]="cargandoSolicitudes()">
+                      Cancelar solicitud
+                    </button>
+                  }
+                </div>
+              </div>
             </div>
-            
-            @if (puedeCancel(solicitud)) {
-              <button 
-                class="btn-cancelar" 
-                (click)="cancelarSolicitud(solicitud)"
-                [disabled]="cargandoSolicitudes()">
-                Cancelar Solicitud
-              </button>
-            }
-          </div>
-        }
+          }
+        </div>
       }
     </section>
 
@@ -76,13 +95,40 @@
 
     <section class="pasadas">
       <h2>📅 Historial</h2>
-      <div class="reserva" *ngFor="let reserva of pasadasReservas">
-        <div class="info">
-          <span class="status cancelada">Cancelada</span>
-          <h4>{{ reserva.club }}</h4>
-          <p>{{ reserva.cancha }} · {{ reserva.fecha | date:'d \'de\' MMMM, HH:mm' }}</p>
+      
+      @if (historialTurnos().length === 0 && pasadasReservas.length === 0) {
+        <div class="empty-state">
+          <p class="text-muted">No hay turnos en el historial</p>
         </div>
-      </div>
+      } @else {
+        <!-- Turnos abiertos jugados (solicitudes aceptadas que ya pasaron) -->
+        @for (solicitud of historialTurnos(); track solicitud.id) {
+          <div class="reserva">
+            <div class="info">
+              <span class="status jugado">Jugado - Turno Abierto</span>
+              @if (solicitud.turno) {
+                <h4>{{ solicitud.turno.cancha?.club?.nombreClub || 'Club' }}</h4>
+                <p>
+                  <strong>{{ solicitud.turno.cancha?.nombre || 'Cancha' }}</strong> · 
+                  {{ solicitud.turno.fecha | date:'d \'de\' MMMM' }}, 
+                  {{ solicitud.turno.horaInicio.substring(0, 5) }} - {{ solicitud.turno.horaFin.substring(0, 5) }}
+                </p>
+              }
+            </div>
+          </div>
+        }
+        
+        <!-- Reservas pasadas (las que ya estaban hardcoded) -->
+        @for (reserva of pasadasReservas; track reserva.club) {
+          <div class="reserva">
+            <div class="info">
+              <span class="status cancelada">Cancelada</span>
+              <h4>{{ reserva.club }}</h4>
+              <p>{{ reserva.cancha }} · {{ reserva.fecha | date:'d \'de\' MMMM, HH:mm' }}</p>
+            </div>
+          </div>
+        }
+      }
     </section>
   </div>
 </div>
