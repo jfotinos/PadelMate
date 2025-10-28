@@ -1,4 +1,5 @@
 import { Component, ChangeDetectorRef, ViewChild, OnInit } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular';
@@ -11,7 +12,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 import { TurnoService } from '../../../../services/turno.service';
 import { ReservaService } from '../../../../services/reserva.service';
-import { CreateTurnosDTO, TurnoDto } from "../../../../services/turno.service";
+import { CreateTurnosDTO, TurnoDto, GetAllTurnosDTO, TurnoResponseDTO } from "../../../../services/turno.service";
 interface Slot {
   time: string;
   reserved: boolean;
@@ -40,8 +41,6 @@ interface SelectedReservation {
   tipo?: 'abierto' | 'cerrado';
 }
 
-
-
 @Component({
   selector: 'app-calendario',
   imports: [CommonModule, FormsModule, FullCalendarModule, ReservationTypeModalComponent],
@@ -68,7 +67,12 @@ export class Calendario implements OnInit {
     },
     plugins: [dayGridPlugin, interactionPlugin],
     events: [],
-    dateClick: (arg: any) => this.onDateClick(arg.dateStr),
+    dateClick: (arg: any) => {
+      this.selectedDate = arg.dateStr;
+      //Fuerzo a FullCalendar a volver a renderizar los días para actualizar las clases CSS
+      this.calendar?.getApi().render();
+      this.onDateClick(arg.dateStr);
+    },
     dayCellClassNames: this.getDayCellClassNames.bind(this),
     height: 'auto',
     contentHeight: 180,
@@ -86,26 +90,7 @@ export class Calendario implements OnInit {
   showReservationTypeModal = false;
   pendingReservation: { court: Court; slot: Slot } | null = null;
 
-  canchas: Court[] = [
-    //   {
-    //     id: 1,
-    //     name: 'Cancha 1',
-    //     price: 20,
-    //     slots: this.generateTimeSlots()
-    //   },
-    //   {
-    //     id: 2,
-    //     name: 'Cancha 2',
-    //     price: 25,
-    //     slots: this.generateTimeSlots()
-    //   },
-    //   {
-    //     id: 3,
-    //     name: 'Cancha 3',
-    //     price: 30,
-    //     slots: this.generateTimeSlots()
-    //   }
-  ];
+  canchas: Court[] = [];
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -116,56 +101,9 @@ export class Calendario implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.loadTurnos();
+
   }
 
-  private loadTurnos(): void {
-    this.turnoService.getAllTurnos().subscribe({
-      next: (turnos) => {
-        this.turnos = turnos;
-        this.updateCalendarEvents();
-
-      },
-      error: (err) => {
-        console.error('Error cargando turnos:', err);
-        this.notificationService.error('Error al cargar turnos');
-      }
-    });
-  }
-
-  private generateTimeSlots(): Slot[] {
-    const slots: Slot[] = [];
-    for (let hour = 10; hour <= 22; hour++) {
-      const time = `${hour.toString().padStart(2, '0')}:00 - ${(hour + 1).toString().padStart(2, '0')}:00`;
-      slots.push({ time, reserved: false });
-    }
-    return slots;
-  }
-
-  private updateCalendarEvents(): void {
-
-    this.cdr.detectChanges();
-  }
-
-  private updateReservedSlots(): void {
-    this.canchas.forEach(cancha => {
-      cancha.slots.forEach(slot => {
-        slot.reserved = false;
-        delete slot.eventId;
-      });
-
-      this.turnos.forEach(turno => {
-        if (turno.idCancha === cancha.id) {
-          const time = `${turno.horaInicio} - ${turno.horaFin}`;
-          const slot = cancha.slots.find(s => s.time === time);
-          if (slot) {
-            slot.reserved = true;
-            slot.eventId = turno.id;
-          }
-        }
-      });
-    });
-  }
 
   getDayCellClassNames(arg: any): string[] {
     const dateStr = arg.date.toISOString().split('T')[0];
@@ -177,45 +115,27 @@ export class Calendario implements OnInit {
     return classNames;
   }
 
-  onDateClick(dateStr: string): void {
-    // Convertir la fecha a formato YYYY-MM-DD
-    const date = new Date(dateStr);
-    this.selectedDate = date.toISOString().split('T')[0];
+  async onDateClick(dateStr: string) {
+    // 1️⃣ Actualizo la fecha seleccionada de inmediato
+    this.selectedDate = dateStr;
 
-    const getTurnos = [
-      { id_club: 1, id_cancha: 1, fecha: "2025-10-13", hora_inicio: "08:00:00", hora_fin: "09:00:00", estado: "Disponible" },
-      { id_club: 1, id_cancha: 1, fecha: "2025-10-13", hora_inicio: "09:00:00", hora_fin: "10:00:00", estado: "Reservado" },
-      { id_club: 1, id_cancha: 1, fecha: "2025-10-13", hora_inicio: "10:00:00", hora_fin: "11:00:00", estado: "Disponible" },
-      { id_club: 1, id_cancha: 2, fecha: "2025-10-13", hora_inicio: "08:00:00", hora_fin: "09:00:00", estado: "Reservado" },
-      { id_club: 1, id_cancha: 2, fecha: "2025-10-13", hora_inicio: "09:00:00", hora_fin: "10:00:00", estado: "Disponible" },
-      { id_club: 1, id_cancha: 2, fecha: "2025-10-13", hora_inicio: "10:00:00", hora_fin: "11:00:00", estado: "Reservado" }
-    ];
-    const canchaIds = Array.from(new Set(getTurnos.map(t => t.id_cancha)));
+    // 2️⃣ FullCalendar se renderiza con la clase .selected-day inmediatamente
+    //    (gracias a dayCellClassNames)
 
-    // Generamos el array de canchas
-    this.canchas = canchaIds.map(canchaId => {
-      const turnosCancha = getTurnos.filter(t => t.id_cancha === canchaId);
+    try {
+      const { canchas, turnosDTO } = await this.fetchTurnosYGenerarCanchas(
+        this.turnoService,
+        1,
+        this.selectedDate
+      );
 
-      const slots = turnosCancha.map(t => ({
-        time: `${t.hora_inicio.slice(0, 5)} - ${t.hora_fin.slice(0, 5)}`,
-        reserved: t.estado == "Disponible" ? true : false
-      }));
+      this.canchas = canchas;
+      this.turnos = turnosDTO;
+      console.log('Canchas cargadas para la fecha', this.selectedDate, this.canchas);
 
-      // Hardcodeamos el precio según el id de la cancha (puedes ajustar esto)
-      let price = 20;
-      if (canchaId === 2) price = 25;
-      if (canchaId === 3) price = 30;
-
-      return {
-        id: canchaId,
-        name: `Cancha ${canchaId}`,
-        price,
-        slots
-      };
-    });
-
-
-    console.log("Array canchas", this.canchas);
+    } catch (err) {
+      console.error('Error al cargar turnos', err);
+    }
   }
 
   updateSlotsAvailability(date: string): void {
@@ -296,10 +216,22 @@ export class Calendario implements OnInit {
       await this.turnoService.createTurno(result).then(() => {
         this.notificationService.success('Reservas creadas con éxito.')
         this.selectedReservations = [];
+
       }).catch((error: any) => {
         console.error('Error al crear reservas:', error);
         this.notificationService.error('Error al crear reservas.');
       });
+
+      const { canchas, turnosDTO } = await this.fetchTurnosYGenerarCanchas(
+        this.turnoService,
+        1,
+        this.selectedDate
+      );
+
+      this.canchas = canchas;
+
+      console.log('Array canchas', this.canchas);
+      console.log('DTO para crear turnos', turnosDTO);
 
     } else {
       this.notificationService.warn('Por favor, selecciona al menos una fecha, cancha y hora.');
@@ -326,5 +258,67 @@ export class Calendario implements OnInit {
   getPrecioCancha(courtName: string): number {
     const court = this.canchas.find(c => c.name === courtName);
     return court ? court.price : this.precio;
+  }
+
+  async fetchTurnosYGenerarCanchas(
+    turnoService: any, // tu servicio
+    idClub: number,
+    fecha: string
+  ): Promise<{ canchas: Court[]; turnosDTO: TurnoDto[] }> {
+    try {
+      // Obtener turnos del backend
+      const getTurnos: GetAllTurnosDTO = await firstValueFrom(
+        turnoService.getAllTurnos(idClub, fecha)
+      );
+
+      // Filtrar por fecha (si backend no lo hace)
+      const turnosFiltrados: TurnoResponseDTO[] = getTurnos.filter(
+        (t: TurnoResponseDTO) => t.fecha === fecha
+      );
+
+      // IDs únicos de canchas
+      const canchaIds: number[] = Array.from(
+        new Set(turnosFiltrados.map((t: TurnoResponseDTO) => t.id_cancha))
+      );
+
+      // Generar array de canchas con slots
+      const canchas: Court[] = canchaIds.map((canchaId: number) => {
+        const turnosCancha: TurnoResponseDTO[] = turnosFiltrados.filter(
+          (t: TurnoResponseDTO) => t.id_cancha === canchaId
+        );
+
+        const slots: Slot[] = turnosCancha.map((t: TurnoResponseDTO) => ({
+          time: `${t.hora_inicio.slice(0, 5)} - ${t.hora_fin.slice(0, 5)}`,
+          reserved: t.estado !== 'Disponible', // true si está reservado
+        }));
+
+        // Precio hardcodeado según idCancha
+        let price = 20;
+        if (canchaId === 2) price = 25;
+        if (canchaId === 3) price = 30;
+
+        return {
+          id: canchaId,
+          name: `Cancha ${canchaId}`,
+          price,
+          slots,
+        };
+      });
+
+      // Generar DTO para crear turnos
+      const turnosDTO: TurnoDto[] = turnosFiltrados.map((t: TurnoResponseDTO) => ({
+        idCancha: t.id_cancha,
+        fecha: t.fecha,
+        horaInicio: t.hora_inicio,
+        horaFin: t.hora_fin,
+        tipo: t.estado === 'Disponible' ? 'abierto' : 'cerrado',
+        slotsTotal: canchas.find(c => c.id === t.id_cancha)?.slots.length ?? 0,
+      }));
+
+      return { canchas, turnosDTO };
+    } catch (err) {
+      console.error('Error al obtener turnos', err);
+      return { canchas: [], turnosDTO: [] };
+    }
   }
 }
