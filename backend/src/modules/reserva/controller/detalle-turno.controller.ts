@@ -64,7 +64,7 @@ export class DetalleTurnoController {
         @Request() req,
         @Param('id', ParseIntPipe) id: number
     ): Promise<ResponseDetalleTurnoDto> {
-        const userId = req.user.id; // id jugador autenticado
+        const userId = req.user.id; // id usuario autenticado (NO el id_jugador)
         const detalle = await this.detalleTurnoService.cancelarPorJugador(id, userId);
         return ResponseDetalleTurnoDto.fromEntity(detalle);
     }
