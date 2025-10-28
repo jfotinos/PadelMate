@@ -11,8 +11,8 @@ import { CommonModule } from '@angular/common';
         <h2>{{ title }}</h2>
         <p>{{ message }}</p>
         <div class="modal-buttons">
-          <button class="btn btn-secondary" (click)="selectType('cerrado')">Cerrada</button>
-          <button class="btn btn-primary" (click)="selectType('abierto')">Abierta</button>
+          <button class="btn btn-secondary" (click)="selectType('cerrado')">NO</button>
+          <button class="btn btn-primary" (click)="selectType('abierto')">SI</button>
           <button class="btn btn-cancel" (click)="closeModal()">Cancelar</button>
         </div>
       </div>
@@ -98,7 +98,8 @@ import { CommonModule } from '@angular/common';
 export class ReservationTypeModalComponent {
   @Input() isVisible = false;
   @Input() title = 'Tipo de Reserva';
-  @Input() message = '¿Quieres que la reserva sea abierta (otros jugadores pueden unirse) o cerrada (solo para ti)?';
+  @Input() message = '¿Permitís que otros jugadores se unan a tu partido? (Sí = abierto, No = cerrado)';
+
 
   @Output() typeSelected = new EventEmitter<'abierto' | 'cerrado'>();
   @Output() closed = new EventEmitter<void>();

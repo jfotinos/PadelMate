@@ -11,7 +11,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 import { TurnoService } from '../../../../services/turno.service';
 import { ReservaService } from '../../../../services/reserva.service';
-
+import { CreateTurnosDTO, TurnoDto } from "../../../../services/turno.service";
 interface Slot {
   time: string;
   reserved: boolean;
@@ -40,6 +40,8 @@ interface SelectedReservation {
   tipo?: 'abierto' | 'cerrado';
 }
 
+
+
 @Component({
   selector: 'app-calendario',
   imports: [CommonModule, FormsModule, FullCalendarModule, ReservationTypeModalComponent],
@@ -59,9 +61,11 @@ export class Calendario implements OnInit {
       center: 'title',
       right: 'next'
     },
-    footerToolbar:{ left: 'today',
+    footerToolbar: {
+      left: 'today',
       center: '',
-      right: '' },
+      right: ''
+    },
     plugins: [dayGridPlugin, interactionPlugin],
     events: [],
     dateClick: (arg: any) => this.onDateClick(arg.dateStr),
@@ -83,24 +87,24 @@ export class Calendario implements OnInit {
   pendingReservation: { court: Court; slot: Slot } | null = null;
 
   canchas: Court[] = [
-    {
-      id: 1,
-      name: 'Cancha 1',
-      price: 20,
-      slots: this.generateTimeSlots()
-    },
-    {
-      id: 2,
-      name: 'Cancha 2',
-      price: 25,
-      slots: this.generateTimeSlots()
-    },
-    {
-      id: 3,
-      name: 'Cancha 3',
-      price: 30,
-      slots: this.generateTimeSlots()
-    }
+    //   {
+    //     id: 1,
+    //     name: 'Cancha 1',
+    //     price: 20,
+    //     slots: this.generateTimeSlots()
+    //   },
+    //   {
+    //     id: 2,
+    //     name: 'Cancha 2',
+    //     price: 25,
+    //     slots: this.generateTimeSlots()
+    //   },
+    //   {
+    //     id: 3,
+    //     name: 'Cancha 3',
+    //     price: 30,
+    //     slots: this.generateTimeSlots()
+    //   }
   ];
 
   constructor(
@@ -177,16 +181,41 @@ export class Calendario implements OnInit {
     // Convertir la fecha a formato YYYY-MM-DD
     const date = new Date(dateStr);
     this.selectedDate = date.toISOString().split('T')[0];
-    this.updateSlotsAvailability(this.selectedDate);
 
-    this.canchas = [...this.canchas];
-    // Usar la API del calendario para seleccionar el día y aplicar estilos inmediatamente
-    setTimeout(() => {
-      if (this.calendar) {
-        this.calendar.getApi().select(dateStr);
-      }
-    }, 0);
-    this.cdr.detectChanges();
+    const getTurnos = [
+      { id_club: 1, id_cancha: 1, fecha: "2025-10-13", hora_inicio: "08:00:00", hora_fin: "09:00:00", estado: "Disponible" },
+      { id_club: 1, id_cancha: 1, fecha: "2025-10-13", hora_inicio: "09:00:00", hora_fin: "10:00:00", estado: "Reservado" },
+      { id_club: 1, id_cancha: 1, fecha: "2025-10-13", hora_inicio: "10:00:00", hora_fin: "11:00:00", estado: "Disponible" },
+      { id_club: 1, id_cancha: 2, fecha: "2025-10-13", hora_inicio: "08:00:00", hora_fin: "09:00:00", estado: "Reservado" },
+      { id_club: 1, id_cancha: 2, fecha: "2025-10-13", hora_inicio: "09:00:00", hora_fin: "10:00:00", estado: "Disponible" },
+      { id_club: 1, id_cancha: 2, fecha: "2025-10-13", hora_inicio: "10:00:00", hora_fin: "11:00:00", estado: "Reservado" }
+    ];
+    const canchaIds = Array.from(new Set(getTurnos.map(t => t.id_cancha)));
+
+    // Generamos el array de canchas
+    this.canchas = canchaIds.map(canchaId => {
+      const turnosCancha = getTurnos.filter(t => t.id_cancha === canchaId);
+
+      const slots = turnosCancha.map(t => ({
+        time: `${t.hora_inicio.slice(0, 5)} - ${t.hora_fin.slice(0, 5)}`,
+        reserved: t.estado == "Disponible" ? true : false
+      }));
+
+      // Hardcodeamos el precio según el id de la cancha (puedes ajustar esto)
+      let price = 20;
+      if (canchaId === 2) price = 25;
+      if (canchaId === 3) price = 30;
+
+      return {
+        id: canchaId,
+        name: `Cancha ${canchaId}`,
+        price,
+        slots
+      };
+    });
+
+
+    console.log("Array canchas", this.canchas);
   }
 
   updateSlotsAvailability(date: string): void {
@@ -247,34 +276,31 @@ export class Calendario implements OnInit {
   }
 
   async confirmarReserva(): Promise<void> {
-    alert('Funcionalidad de reserva en desarrollo.');
+
     if (this.selectedReservations.length > 0) {
-      return await this.turnoService.createTurno();
+      const result: CreateTurnosDTO = {
+        turnos: this.selectedReservations.map(res => {
+          const [horaInicio, horaFin] = res.time.split(' - ').map(t => t + ':00');
+          return {
+            idCancha: res.court.id,
+            fecha: res.date,
+            horaInicio,
+            horaFin,
+            tipo: res.tipo,
+            slotsTotal: 4
+          } as TurnoDto;
+        })
+      };
 
-      // const turnoPromises = this.selectedReservations.map(async res => {
-      //   const [horaInicio, horaFin] = res.time.split(' - ');
-      //   const dto = {
-      //     idCancha: res.court.id,
-      //     fecha: res.date,
-      //     horaInicio,
-      //     horaFin,
-      //     tipo: res.tipo,
-      //     slotsTotal: res.tipo === 'abierto' ? 4 : 1 // Ejemplo: 4 slots para abierto, 1 para cerrado
-      //   };
+      console.log('Datos para enviar al backend:', result);
+      await this.turnoService.createTurno(result).then(() => {
+        this.notificationService.success('Reservas creadas con éxito.')
+        this.selectedReservations = [];
+      }).catch((error: any) => {
+        console.error('Error al crear reservas:', error);
+        this.notificationService.error('Error al crear reservas.');
+      });
 
-      // });
-
-      // Promise.all(turnoPromises).then(() => {
-      //   this.notificationService.success(`¡Reservas confirmadas exitosamente! Se crearon ${this.selectedReservations.length} turno(s).`);
-      //   this.selectedReservations = [];
-      //   this.loadTurnos();
-      //   if (this.selectedDate) {
-      //     this.updateSlotsAvailability(this.selectedDate);
-      //   }
-      // }).catch(err => {
-      //   console.error('Error creando turnos:', err);
-      //   this.notificationService.error('Error al crear turnos');
-      // });
     } else {
       this.notificationService.warn('Por favor, selecciona al menos una fecha, cancha y hora.');
     }
