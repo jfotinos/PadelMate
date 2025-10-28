@@ -1,118 +1,118 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy, computed } from '@angular/core';
 import { DatePipe, CommonModule } from '@angular/common';
-import { NgForOf } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { TurnoAbiertoService } from '../../../home/home-player/services/turno-abierto.service';
 import { NotificationService } from '../../../../core/services/notification.service';
-import { DetalleTurno } from '../../../../shared/models/turno.model';
+import { DetalleTurno, Turno } from '../../../../shared/models/turno.model';
+import { ReservaService } from '../../../../services/reserva.service';
+import { TurnoService } from '../../../../services/turno.service';
+import { forkJoin } from 'rxjs';
+import { ListaSolicitudesComponent } from '../../components/lista-solicitudes/lista-solicitudes';
+import { ListaReservasPropiasComponent } from '../../components/lista-reservas-propias/lista-reservas-propias';
 
 @Component({
   selector: 'app-mis-reservas',
   templateUrl: './mis-reservas.component.html',
   styleUrls: ['./mis-reservas.component.scss'],
   standalone: true,
-  imports: [CommonModule, NgForOf, DatePipe]
+  imports: [CommonModule, DatePipe, ListaSolicitudesComponent, ListaReservasPropiasComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MisReservasComponent implements OnInit {
-  private http = inject(HttpClient);
-  private turnoService = inject(TurnoAbiertoService);
+
   private notif = inject(NotificationService);
+  private reservaService = inject(ReservaService);
+  private turnoService = inject(TurnoService);
 
-  proximasReservas = [
-    {
-      club: 'Club de Pádel Central',
-      cancha: 'Cancha 3',
-      fecha: new Date(2024, 6, 15, 18, 0),
-      estado: 'confirmada'
-    },
-    {
-      club: 'Club de Pádel Norte',
-      cancha: 'Cancha 1',
-      fecha: new Date(2024, 6, 22, 19, 30),
-      estado: 'confirmada'
-    }
-  ];
-
-  pasadasReservas = [
-    {
-      club: 'Club de Pádel Sur',
-      cancha: 'Cancha 2',
-      fecha: new Date(2024, 6, 8, 20, 0),
-      estado: 'cancelada'
-    }
-  ];
   misSolicitudes = signal<DetalleTurno[]>([]);
-  cargandoSolicitudes = signal(false);
-  idJugador = signal<number>(0);
+  misTurnosPropios = signal<Turno[]>([]);
+  isLoading = signal(true);
+
+  // --- Señales Computadas (Solicitudes) ---
+  solicitudesPendientes = computed(() =>
+    this.misSolicitudes().filter(s => s.estado === 'disponible')
+  );
+  solicitudesConfirmadas = computed(() =>
+    this.misSolicitudes().filter(s => s.estado === 'seleccionado' && (s.turno && new Date(s.turno.fecha) >= new Date())
+)
+  );
+  solicitudesHistorial = computed(() =>
+    this.misSolicitudes().filter(s => s.estado === 'cancelado' || (s.turno && new Date(s.turno.fecha) < new Date())
+) // <-- Canceladas o pasadas
+  );
+
+  // --- Señales Computadas (Turnos Propios) ---
+  turnosPropiosFuturos = computed(() =>
+    this.misTurnosPropios().filter(t => new Date(t.fecha) >= new Date())
+  );
+  turnosPropiosPasados = computed(() =>
+    this.misTurnosPropios().filter(t => new Date(t.fecha) < new Date())
+  );
+
+  // --- Señal Computada para Estado Vacío ---
+  estaVacio = computed(() =>
+    !this.isLoading() &&
+    this.misSolicitudes().length === 0 &&
+    this.misTurnosPropios().length === 0
+  );
 
   ngOnInit(): void {
-    // Obtener id jugador actual
-    this.http.get<{ id: number }>('/api/jugador/me').subscribe({
-      next: (jugador) => {
-        this.idJugador.set(jugador.id);
-        if (this.idJugador()) {
-          this.cargarMisSolicitudes();
-        }
-      },
-      error: (err) => {
-        console.error('Error al obtener usuario:', err);
-        this.notif.error('No se pudo obtener tu información', 'Error');
-      }
-    });
+    this.cargarDatos();
   }
 
-  cargarMisSolicitudes(): void {
-    this.cargandoSolicitudes.set(true);
-    this.turnoService.getMisSolicitudes(this.idJugador()).subscribe({
-      next: (solicitudes) => {
+  cargarDatos(): void {
+    this.isLoading.set(true);
+
+    forkJoin({
+      solicitudes: this.reservaService.getMisReservas(),
+      turnosPropios: this.turnoService.getMisTurnosPropios()
+    }).subscribe({
+      next: ({ solicitudes, turnosPropios }) => {
+        // Carga de solicitudes
+        solicitudes.sort((a, b) => new Date(b.fechaSolicitud).getTime() - new Date(a.fechaSolicitud).getTime());
         this.misSolicitudes.set(solicitudes);
-        this.cargandoSolicitudes.set(false);
+
+        // Carga de reservas propias
+        turnosPropios.sort((a, b) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime());
+        this.misTurnosPropios.set(turnosPropios);
+
+        this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Error al cargar solicitudes:', err);
-        this.notif.error('No se pudieron cargar tus solicitudes', 'Error');
-        this.cargandoSolicitudes.set(false);
+        console.error('Error al cargar datos de reservas:', err);
+        this.notif.error('No se pudieron cargar tus reservas y solicitudes.', 'Error');
+        this.isLoading.set(false);
       }
     });
   }
 
+  // --- Manejador de Evento (Solicitud) ---
   cancelarSolicitud(solicitud: DetalleTurno): void {
-    if (!confirm(`¿Estás seguro de cancelar tu solicitud para unirte a este turno?`)) {
-      return;
-    }
+    if (!confirm(`¿Estás seguro de cancelar tu solicitud para este turno?`)) return;
 
-    this.turnoService.cancelarSolicitud(solicitud.id).subscribe({
+    this.reservaService.cancelarSolicitud(solicitud.id).subscribe({
       next: () => {
-        this.notif.success('Solicitud cancelada correctamente', 'Solicitud');
-        this.cargarMisSolicitudes(); 
+        this.notif.success('Solicitud cancelada correctamente');
+        // Actualiza la señal localmente
+        this.misSolicitudes.update(sols =>
+          sols.map(s =>
+            s.id === solicitud.id ? { ...s, estado: 'cancelado' } : s
+          )
+        );
       },
-      error: (err) => {
-        console.error('Error al cancelar solicitud:', err);
-        const mensaje = err.error?.message || 'No se pudo cancelar la solicitud';
-        this.notif.error(mensaje, 'Error');
-      }
+      error: (err) => this.notif.error(err.error?.message || 'No se pudo cancelar la solicitud'),
     });
   }
 
-  getEstadoBadgeClass(estado: string): string {
-    const clases: Record<string, string> = {
-      'disponible': 'pendiente',
-      'seleccionado': 'confirmada',
-      'cancelado': 'cancelada'
-    };
-    return clases[estado] || 'pendiente';
-  }
+  // --- Manejador de Evento (Reserva Propia) ---
+  cancelarReservaPropia(turno: Turno): void {
+    if (!confirm(`¿Estás seguro de cancelar esta reserva?`)) return;
 
-  getEstadoTexto(estado: string): string {
-    const textos: Record<string, string> = {
-      'disponible': 'Pendiente',
-      'seleccionado': 'Confirmado',
-      'cancelado': 'Cancelado'
-    };
-    return textos[estado] || estado;
-  }
-
-  puedeCancel(solicitud: DetalleTurno): boolean {
-    return solicitud.estado !== 'cancelado';
+    this.turnoService.deleteTurno(turno.id).subscribe({
+      next: () => {
+        this.notif.success('Reserva cancelada correctamente');
+        // Quita el turno de la lista local
+        this.misTurnosPropios.update(turnos => turnos.filter(t => t.id !== turno.id));
+      },
+      error: (err) => this.notif.error(err.error?.message || 'No se pudo cancelar la reserva'),
+    });
   }
 }

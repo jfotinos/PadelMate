@@ -1,0 +1,41 @@
+<section class="proximas">
+  <h2>🔒 Reservas Confirmadas (Cancha Propia)</h2>
+
+  @for (reserva of reservasFuturas; track reserva.id) {
+    <div class="reserva">
+      <div class="info">
+        <span class="status confirmada">Confirmada</span>
+        <h4>{{ reserva.cancha?.club?.nombreClub || 'Club' }}</h4>
+        <p>{{ reserva.cancha?.nombre || 'N/A' }} · {{ reserva.fecha | date:'d \'de\' MMMM' }}, {{ reserva.horaInicio | slice:0:5 }}hs</p>
+      </div>
+      <button class="btn-cancelar" (click)="onCancelar(reserva)" [disabled]="isLoading">
+        Cancelar Reserva
+      </button>
+    </div>
+  } @empty {
+    @if (!isLoading) {
+      <div class="empty-section-info">
+        <p>No tienes canchas reservadas.</p>
+      </div>
+    }
+  }
+</section>
+
+<section class="pasadas">
+  <h2>📅 Historial (Reservas Propias Jugadas)</h2>
+
+  @for (reserva of reservasPasadas; track reserva.id) {
+    <div class="reserva">
+      <div class="info">
+        <span class="status cancelada">Jugado</span> <h4>{{ reserva.cancha?.club?.nombreClub || 'Club' }}</h4>
+        <p>{{ reserva.cancha?.nombre || 'N/A' }} · {{ reserva.fecha | date:'d \'de\' MMMM' }}, {{ reserva.horaInicio | slice:0:5 }}hs</p>
+      </div>
+    </div>
+  } @empty {
+    @if (!isLoading) {
+      <div class="empty-section-info">
+        <p>No tienes historial de reservas propias.</p>
+      </div>
+    }
+  }
+</section>

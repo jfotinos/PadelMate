@@ -1,6 +1,6 @@
 export interface TurnoAbierto {
   id: number;
-  fecha: string; 
+  fecha: string;
   horaInicio: string;
   horaFin: string;
   tipo: 'abierto' | 'cerrado';
@@ -25,7 +25,7 @@ export interface TurnoAbierto {
 
 export interface DetalleTurno {
   id: number;
-  idTurno: number;
+  idTurno?: number;
   idJugador: number;
   fechaSolicitud: string;
   estado: 'disponible' | 'seleccionado' | 'cancelado';
@@ -34,6 +34,7 @@ export interface DetalleTurno {
     nombre: string;
     categoria?: string;
   };
+  turno?: Turno;
 }
 
 export interface SolicitudUnirseDto {
@@ -42,8 +43,55 @@ export interface SolicitudUnirseDto {
 }
 
 export interface TurnosAbiertosFiltros {
-  fechaDesde?: string; 
-  fechaHasta?: string; 
+  fechaDesde?: string;
+  fechaHasta?: string;
+  ciudad?: string;
+  limit?: number;
+  offset?: number;
+}
+
+
+
+
+export interface ClubSimple {
+  id: number;
+  nombreClub: string;
+  direccion?: string;
+  imagen?: string;
+}
+export interface CanchaSimple {
+  id: number;
+  nombre: string;
+  tipo?: string;
+  club?: ClubSimple;
+}
+
+export interface Turno {
+  id: number;
+  fecha: string;
+  horaInicio: string;
+  horaFin: string;
+  tipo: 'abierto' | 'cerrado';
+  slotsTotal?: number;
+  slotsOcupados?: number;
+
+  cancha?: CanchaSimple;
+
+  owner?: {
+    id: number;
+    nombre: string;
+  };
+}
+
+
+export interface SolicitudUnirseDto {
+  idTurno: number;
+  idJugador: number;
+}
+
+export interface TurnosAbiertosFiltros {
+  fechaDesde?: string;
+  fechaHasta?: string;
   ciudad?: string;
   limit?: number;
   offset?: number;

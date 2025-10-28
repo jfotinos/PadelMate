@@ -1,10 +1,8 @@
-
 @use '../../../../../styles/variables' as v;
 @use '../../../../../styles/mixins' as m;
-// 1. Variables de Color Adicionales
-$accent-blue: #667eea;
 
-// 2. Contenedor Principal
+
+// Contenedor Principal (Layout de la página)
 .mis-reservas-container {
   padding: v.$spacing-md;
   color: v.$color-text-light;
@@ -18,111 +16,26 @@ h1 {
   margin-bottom: v.$spacing-md;
 }
 
-section {
+p {
   margin-bottom: v.$spacing-xl;
-}
-
-h2 {
-  font-weight: v.$font-weight-bold;
-  font-size: 1.25rem;
-  border-bottom: 1px solid v.$color-border;
-  padding-bottom: v.$spacing-sm;
-  margin-bottom: v.$spacing-md;
-}
-
-// 4. Item de Reserva (Panel Base)
-.reserva {
-  @include m.panel-base($padding: v.$spacing-md, $radius: v.$border-radius-sm);
-  background-color: v.$color-bg-panel-alt;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  > *:not(:last-child) {
-    margin-bottom: v.$spacing-sm;
-  }
-}
-
-// 5. Badges de Estado
-.status {
-  padding: v.$spacing-xs v.$spacing-sm;
-  border-radius: v.$border-radius-pill;
-  font-size: 0.75rem;
-  font-weight: v.$font-weight-medium;
-  color: v.$color-text-light;
-  margin-right: v.$spacing-md;
-  white-space: nowrap;
-  max-width: 7.5rem;
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 100px;
-}
-
-.status.confirmada {
-  background-color: v.$color-success;
-}
-.status.cancelada {
-  background-color: v.$color-danger;
-}
-.status.pendiente {
-  background-color: v.$color-warning;
-}
-
-.reserva p {
   color: v.$color-text-icons;
-  margin: 0 v.$spacing-md 0 0;
-  white-space: nowrap;
 }
 
-// 6. Botón de Cancelar
-.btn-cancelar {
-  @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-sm);
-  @include m.button-variant(
-    $bg: v.$color-danger,
-    $text: v.$color-text-light,
-    $bg-hover: lighten(v.$color-danger, 10%)
-  );
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.loading-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: v.$spacing-xs v.$spacing-sm;
-  background: v.$color-border-light;
-  border-radius: v.$border-radius-pill;
-  margin-left: v.$spacing-sm;
-  animation: pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-// 8. Estados (Loading / Empty)
+// Estados Generales (Loading / Empty de *toda* la página)
 .loading-state, .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  padding: v.$spacing-xxl v.$spacing-md; 
+  padding: v.$spacing-xxl v.$spacing-md;
   text-align: center;
-  gap: 0;
+  gap: v.$spacing-md;
 
   .spinner {
     width: 32px;
     height: 32px;
     border: 3px solid v.$color-border;
-    border-top-color: $accent-blue;
+    border-top-color: v.$color-accent;
     border-radius: v.$border-radius-circle;
     animation: spin 1s linear infinite;
   }
@@ -148,77 +61,9 @@ h2 {
   to { transform: rotate(360deg); }
 }
 
-.solicitud-item {
-  border-left: 3px solid transparent;
-  transition: border-color 0.3s ease;
-  &:hover {
-    border-left-color: $accent-blue;
-  }
-}
-
-.solicitud-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: v.$spacing-md;
-  font-size: v.$font-size-sm;
-
-  .meta-item {
-    color: v.$color-text-icons;
-    strong {
-      color: v.$color-text-alt;
-      margin-right: v.$spacing-xs;
-    }
-  }
-}
-
-.estado-info {
-  margin-top: v.$spacing-sm;
-  padding: v.$spacing-sm;
-  border-radius: v.$border-radius-sm;
-  font-size: v.$font-size-sm;
-  font-weight: v.$font-weight-medium;
-
-  &.info-pendiente {
-    background: rgba(v.$color-warning, 0.15);
-    color: v.$color-warning;
-    border-left: 3px solid v.$color-warning;
-  }
-  &.info-confirmado {
-    background: rgba(v.$color-success, 0.15);
-    color: v.$color-success;
-    border-left: 3px solid v.$color-success;
-  }
-  &.info-cancelado {
-    background: rgba(v.$color-danger, 0.15);
-    color: v.$color-danger;
-    border-left: 3px solid v.$color-danger;
-  }
-}
-
-// 9. Responsive
+// Responsive (solo para el contenedor)
 @include m.breakpoint-down(m.$bp-md) {
   .mis-reservas-container {
     padding: v.$spacing-sm;
-    @include m.flex-center($direction: 'column');
-  }
-
-  .reserva {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .reserva p {
-    margin: v.$spacing-sm 0;
-    text-align: center;
-  }
-
-  .btn-cancelar {
-    align-self: stretch;
-    text-align: center;
-  }
-
-  .solicitud-meta {
-    flex-direction: column;
-    gap: v.$spacing-sm;
   }
 }

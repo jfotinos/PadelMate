@@ -3,14 +3,14 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { firstValueFrom, Observable } from 'rxjs';
 import { environment } from '../../../enviroments/enviroments';
-
+import { Turno } from '../shared/models/turno.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TurnoService {
 
-  private apiUrl = environment.apiUrl; 
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -83,5 +83,15 @@ export class TurnoService {
   // Eliminar un turno
   deleteTurno(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/turnos/${id}`, { withCredentials: true });
+  }
+
+  getMisTurnosPropios(): Observable<Turno[]> {
+    const url = `${this.apiUrl}/profile/me/turnos-propios`;
+    return this.http.get<Turno[]>(url, { withCredentials: true });
+  }
+
+  deleteTurnoPrueba(id: number): Observable<void> {
+    const url = `${this.apiUrl}/turno/${id}`;
+    return this.http.delete<void>(url, { withCredentials: true });
   }
 }

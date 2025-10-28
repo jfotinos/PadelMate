@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: '/api' // Fix: ruta relativa para que funcione el proxy 
+  apiUrl: 'http://localhost:3000/api' // Fix: ruta relativa para que funcione el proxy
 };
