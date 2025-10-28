@@ -35,6 +35,25 @@ export interface DetalleTurno {
     categoria?: string;
   };
   turno?: Turno;
+  turno?: {
+    id: number;
+    fecha: string;
+    horaInicio: string;
+    horaFin: string;
+    tipo: 'abierto' | 'cerrado';
+    slotsTotal: number;
+    cancha?: {
+      id: number;
+      nombre: string;
+      tipo?: string;
+      club?: {
+        id: number;
+        nombreClub: string;
+        direccion?: string;
+        imagen?: string;
+      };
+    };
+  };
 }
 
 export interface SolicitudUnirseDto {

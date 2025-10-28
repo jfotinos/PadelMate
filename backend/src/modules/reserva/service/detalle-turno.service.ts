@@ -1,15 +1,20 @@
 // src/modules/reserva/service/detalle-turno.service.ts
 import { Injectable, BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { DetalleTurnoRepository } from '../repository/detalle-turno.repository';
 import { CreateDetalleTurnoDto, UpdateEstadoDetalleDto } from '../dto/reserva.dto';
 import { DetalleTurno, EstadoDetalle } from '../entities/reserva.entity';
 import { TurnoService } from 'src/modules/turno/service/turno.service';
+import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 
 @Injectable()
 export class DetalleTurnoService {
     constructor(
         private readonly detalleRepository: DetalleTurnoRepository,
-        private readonly turnoService: TurnoService
+        private readonly turnoService: TurnoService,
+        @InjectRepository(Jugador)
+        private readonly jugadorRepository: Repository<Jugador>
     ) { }
 
     async getAll(): Promise<DetalleTurno[]> {
@@ -22,7 +27,13 @@ export class DetalleTurnoService {
         const detalle = await this.detalleRepository.findOneById(id);
         const turno = await this.turnoService.getById(detalle.idTurno);
         const esDuenoDelTurno = turno.idUsuario === idUsuario;
-        const esJugadorDeLaSolicitud = detalle.idJugador === idUsuario;
+        
+        // Buscar el jugador del usuario autenticado
+        const jugador = await this.jugadorRepository.findOne({
+            where: { idUsuario }
+        });
+        
+        const esJugadorDeLaSolicitud = jugador ? detalle.idJugador === jugador.id : false;
 
         if (!esDuenoDelTurno && !esJugadorDeLaSolicitud) {
             throw new ForbiddenException('No tienes permisos para ver este detalle de turno');
@@ -77,10 +88,19 @@ export class DetalleTurnoService {
     }
 
     // El jugador cancela su propia solicitud
-    async cancelarPorJugador(idDetalle: number, idJugador: number): Promise<DetalleTurno> {
+    async cancelarPorJugador(idDetalle: number, idUsuario: number): Promise<DetalleTurno> {
+        // Buscar el jugador del usuario autenticado
+        const jugador = await this.jugadorRepository.findOne({
+            where: { idUsuario }
+        });
+
+        if (!jugador) {
+            throw new NotFoundException('No se encontró el perfil de jugador');
+        }
+
         const detalle = await this.detalleRepository.findOneById(idDetalle);
 
-        if (detalle.idJugador !== idJugador) {
+        if (detalle.idJugador !== jugador.id) {
             throw new ForbiddenException('Solo puedes cancelar tus propias solicitudes');
         }
         if (detalle.estado === EstadoDetalle.CANCELADO) {

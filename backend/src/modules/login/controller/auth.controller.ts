@@ -42,6 +42,7 @@ export class AuthController {
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
             maxAge: 1000 * 60 * 15, // 15 minutos
+            path: '/',
         });
 
         // Setear cookie HttpOnly con refreshToken
@@ -50,6 +51,7 @@ export class AuthController {
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
             maxAge: 1000 * 60 * 60 * 24 * 7, // 7 días
+            path: '/',
         });
 
         return { 
@@ -75,6 +77,7 @@ export class AuthController {
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
             maxAge: 1000 * 60 * 15,
+            path: '/',
         });
 
         res.cookie('refresh_token', tokens.refreshToken, {
@@ -82,6 +85,7 @@ export class AuthController {
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
             maxAge: 1000 * 60 * 60 * 24 * 7,
+            path: '/',
         });
 
         return { message: 'Tokens actualizados' };
