@@ -1,9 +1,11 @@
-
 <div class="perfil-container" *ngIf="!isLoading; else loadingTemplate">
 
   <div class="club-header">
     <div class="profile-avatar">
-      <fa-icon [icon]="faBuilding"></fa-icon>
+      <img *ngIf="f['imagenClub'].value; else defaultAvatar" [src]="f['imagenClub'].value" alt="Imagen del Club">
+      <ng-template #defaultAvatar>
+        <fa-icon [icon]="faBuilding"></fa-icon>
+      </ng-template>
     </div>
     <div class="profile-info">
       <h2>{{ f['nombreClub'].value || 'Nombre del Club' }}</h2>
@@ -17,7 +19,7 @@
 
   <form [formGroup]="clubForm" (ngSubmit)="onSubmit()">
     <fieldset [disabled]="!isEditMode">
-    
+
       <div class="form-section">
         <h3>Información del Club</h3>
         <div class="form-row">
@@ -43,32 +45,27 @@
             <label for="telefono">Teléfono de Contacto</label>
             <input type="tel" id="telefono" formControlName="telefono" placeholder="+54 351 1234567">
             <div *ngIf="f['telefono'].touched && f['telefono'].errors" class="validation-message">
-                <span *ngIf="f['telefono'].errors?.['pattern']">Formato de teléfono no válido.</span>
-            </div>
-          </div>
-          <div class="form-group form-group-third">
-            <label for="correoContacto">Correo de Contacto</label>
-            <input type="email" id="correoContacto" formControlName="correoContacto" placeholder="contacto@padelcenter.com">
-             <div *ngIf="f['correoContacto'].touched && f['correoContacto'].errors" class="validation-message">
-                <span *ngIf="f['correoContacto'].errors?.['email']">Formato de correo no válido.</span>
+              <span *ngIf="f['telefono'].errors?.['pattern']">Formato de teléfono no válido.</span>
             </div>
           </div>
           <div class="form-group form-group-third">
             <label for="precioBase">Precio Base por Turno</label>
-            <input type="number" id="precioBase" formControlName="precioBase" placeholder="Ej: 5000">
-             <div *ngIf="f['precioBase'].touched && f['precioBase'].errors" class="validation-message">
-                <span *ngIf="f['precioBase'].errors?.['min']">El precio no puede ser negativo.</span>
+            <input type="number" id="precioBase" formControlName="precioBase" placeholder="Ej: 5000" min="0">
+            <div *ngIf="f['precioBase'].touched && f['precioBase'].errors" class="validation-message">
+              <span *ngIf="f['precioBase'].errors?.['min']">El precio no puede ser negativo.</span>
+              <span *ngIf="f['precioBase'].errors?.['required']">El precio es requerido.</span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="form-section">
-          <h3>Reglas y Políticas</h3>
-          <div class="form-group">
-              <label for="reglasCancelacionAdmision">Políticas de Cancelación y Admisión</label>
-              <textarea id="reglasCancelacionAdmision" formControlName="reglasCancelacionAdmision" rows="4" placeholder="Describe las reglas para cancelar turnos, políticas de seña, etc."></textarea>
-          </div>
+        <h3>Reglas y Políticas</h3>
+        <div class="form-group">
+          <label for="reglasBasicas">Políticas de Cancelación y Admisión</label>
+          <textarea id="reglasBasicas" formControlName="reglasBasicas" rows="4"
+            placeholder="Describe las reglas para cancelar turnos, políticas de seña, etc."></textarea>
+        </div>
       </div>
 
     </fieldset>

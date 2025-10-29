@@ -35,6 +35,9 @@ export class Club {
   @Column({ type: 'varchar', length: 50, name: 'telefono_contacto', nullable: true })
   telefonoContacto?: string;
 
+  @Column({ name: 'precio_base', nullable: true })
+  precioBase?: number;
+
   @Column({
     type: 'varchar',
     length: 255,

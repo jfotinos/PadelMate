@@ -1,13 +1,15 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {environment} from '../../../enviroments/enviroments';
+import { DetalleTurno } from '../shared/models/turno.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReservaService {
-  private apiUrl = environment.apiUrl; 
+
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
@@ -41,5 +43,15 @@ export class ReservaService {
   // Cancelar solicitud
   cancelarSolicitud(id: number): Observable<any> {
     return this.http.patch(`${this.apiUrl}/detalle-turno/${id}/cancelar`, {}, { withCredentials: true });
+  }
+
+  getMisReservas(): Observable<DetalleTurno[]> {
+    const url = `${this.apiUrl}/profile/me/reservas`;
+    return this.http.get<DetalleTurno[]>(url, { withCredentials: true });
+  }
+
+  cancelarSolicitudJug(idDetalleTurno: number): Observable<void> {
+    const url = `${this.apiUrl}/detalle-turno/${idDetalleTurno}`;
+    return this.http.delete<void>(url, { withCredentials: true });
   }
 }

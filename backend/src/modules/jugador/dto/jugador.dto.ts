@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsString, IsNumber } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsNumber, IsDecimal } from 'class-validator';
 import { PartialType } from '@nestjs/mapped-types';
 import { Jugador } from '../entities/jugador.entity';
 import { Usuario } from 'src/modules/usuario/entity/usuario.entity';
@@ -10,6 +10,7 @@ export class ResponseJugadorDto {
   posicion?: string;
   fotoPerfil?: string;
   telefono?: string;
+  puntuacion?: number;
   idUsuario: number;
   usuario?: Partial<Usuario>;
 
@@ -21,6 +22,7 @@ export class ResponseJugadorDto {
       posicion: jugador.posicion,
       fotoPerfil: jugador.fotoPerfil,
       telefono: jugador.telefono,
+      puntuacion: jugador.puntuacion,
       idUsuario: jugador.idUsuario,
       usuario: jugador.usuario
         ? {
@@ -53,6 +55,10 @@ export class CreateJugadorDto {
   @IsOptional()
   @IsString()
   telefono?: string;
+
+  @IsOptional()
+  @IsDecimal()
+  puntuacion?: number;
 
   @IsNotEmpty()
   @IsNumber()

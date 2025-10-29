@@ -1,4 +1,4 @@
-import { IsOptional , IsString } from 'class-validator';
+import { IsDecimal, IsOptional , IsString } from 'class-validator';
 
 export class UpdateClubDto {
     @IsOptional()
@@ -14,10 +14,14 @@ export class UpdateClubDto {
     telefono?: string;
 
     @IsOptional()
-    @IsString()
-    precioHora?: number;
+    @IsDecimal()
+    precioBase?: number;
 
     @IsOptional()
     @IsString()
     reglasBasicas?: string;
+
+    @IsOptional()
+    @IsString()
+    imagen?: string;
 }

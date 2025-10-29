@@ -10,7 +10,7 @@
     <div class="profile-info">
       <h2>{{ f['nombreJugador'].value || 'Nombre de Jugador' }}</h2>
       <p class="email-display">{{ f['email'].value }}</p>
-      <app-calificacion-estrellas [maxPuntuacion]="5" [puntuacion]="3.5" [editable]="true">
+      <app-calificacion-estrellas [maxPuntuacion]="5" [puntuacion]="puntuacion" [editable]="false">
       </app-calificacion-estrellas>
     </div>
     <button class="edit-btn" *ngIf="!isEditMode" (click)="toggleEditMode()">
