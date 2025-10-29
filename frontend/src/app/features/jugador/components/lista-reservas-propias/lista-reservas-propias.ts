@@ -14,7 +14,6 @@ export class ListaReservasPropiasComponent {
   @Input() reservasFuturas: Turno[] = [];
   @Input() reservasPasadas: Turno[] = [];
   @Input() isLoading: boolean = false;
-
   @Output() cancelarReserva = new EventEmitter<Turno>();
 
   onCancelar(reserva: Turno): void {

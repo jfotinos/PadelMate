@@ -2,13 +2,21 @@
 @use '../../../../../styles/mixins' as m;
 
 
-// Contenedor Principal (Layout de la página)
 .mis-reservas-container {
   padding: v.$spacing-md;
   color: v.$color-text-light;
   max-width: 900px;
   margin: 0 auto;
+
+  p {
+  margin-bottom: v.$spacing-xl;
+  color: v.$color-text-icons;
+  font-size: 1rem;
 }
+
+}
+
+
 
 h1 {
   font-weight: v.$font-weight-bold;
@@ -16,121 +24,9 @@ h1 {
   margin-bottom: v.$spacing-md;
 }
 
-p {
-  margin-bottom: v.$spacing-xl;
-}
 
-h2 {
-  font-weight: v.$font-weight-bold;
-  font-size: 1.25rem;
-  border-bottom: 1px solid v.$color-border;
-  padding-bottom: v.$spacing-sm;
-  margin-bottom: v.$spacing-md;
-}
-
-// 4. Item de Reserva (Panel Base)
-.reserva {
-  @include m.panel-base($padding: v.$spacing-sm, $radius: v.$border-radius-sm);
-  background-color: v.$color-bg-panel-alt;
-  margin-bottom: 0.75rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-
-  h4 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: v.$font-weight-medium;
-  }
-
-  p {
-    margin: 0;
-    font-size: 0.875rem;
-  }
-}
-
-// 5. Badges de Estado
-.status {
-  padding: v.$spacing-xs v.$spacing-sm;
-  border-radius: v.$border-radius-pill;
-  font-size: 0.75rem;
-  font-weight: v.$font-weight-medium;
-  color: v.$color-text-light;
-  margin-right: v.$spacing-md;
-  white-space: nowrap;
-  max-width: 7.5rem;
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 100px;
-}
-
-.status.confirmada {
-  background-color: v.$color-success;
-}
-.status.cancelada {
-  background-color: v.$color-danger;
-}
-.status.pendiente {
-  background-color: v.$color-warning;
-}
-.status.jugado {
-  background-color: v.$color-primary-dark;
-  min-width: auto;
-  max-width: none;
-}
-
-.reserva p {
-  color: v.$color-text-icons;
-}
 
 // Estados Generales (Loading / Empty de *toda* la página)
-.direccion {
-  color: v.$color-text-muted;
-  font-size: v.$font-size-sm;
-  margin-top: v.$spacing-xs;
-}
-
-.text-muted {
-  color: v.$color-text-muted;
-  text-align: center;
-  padding: v.$spacing-lg;
-}
-
-// 6. Botón de Cancelar
-.btn-cancelar {
-  @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-sm);
-  @include m.button-variant(
-    $bg: v.$color-danger,
-    $text: v.$color-text-light,
-    $bg-hover: lighten(v.$color-danger, 10%)
-  );
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.loading-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: v.$spacing-xs v.$spacing-sm;
-  background: v.$color-border-light;
-  border-radius: v.$border-radius-pill;
-  margin-left: v.$spacing-sm;
-  animation: pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-// 8. Estados (Loading / Empty)
 .loading-state, .empty-state {
   display: flex;
   flex-direction: column;
@@ -170,227 +66,8 @@ h2 {
   to { transform: rotate(360deg); }
 }
 
-// Responsive (solo para el contenedor)
 @include m.breakpoint-down(m.$bp-md) {
   .mis-reservas-container {
     padding: v.$spacing-sm;
-  }
-
-  .reserva {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .reserva p {
-    margin: v.$spacing-sm 0;
-    text-align: center;
-  }
-
-  .btn-cancelar {
-    align-self: stretch;
-    text-align: center;
-  }
-
-  .solicitud-meta {
-    flex-direction: column;
-    gap: v.$spacing-sm;
-  }
-
-  // Responsive solicitudes
-  .card-content {
-    flex-direction: column;
-    gap: v.$spacing-md;
-    min-height: auto;
-  }
-
-  .info-column {
-    min-height: auto;
-  }
-
-  .actions-column {
-    width: 100%;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    min-height: auto;
-    gap: v.$spacing-sm;
-  }
-
-  .btn-cancelar {
-    width: 100%;
-  }
-
-  .badge {
-    align-self: flex-start;
-  }
-}
-
-// 10. Scroll container con scroll personalizado verde
-.solicitudes-scroll-container {
-  max-height: 600px;
-  overflow-y: auto;
-  padding-right: v.$spacing-xs;
-
-  // Scroll personalizado verde (estilo del modal de turnos abiertos)
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: v.$color-bg-panel-alt;
-    border-radius: 4px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: v.$color-primary;
-    border-radius: 4px;
-
-    &:hover {
-      background: v.$color-primary-light;
-    }
-  }
-
-  // Firefox
-  scrollbar-width: thin;
-  scrollbar-color: v.$color-primary v.$color-bg-panel-alt;
-}
-
-// 11. Cards de solicitudes con layout horizontal
-.solicitud-card {
-  background: v.$color-bg-panel;
-  border: 1px solid v.$color-border;
-  border-radius: v.$border-radius-sm;
-  margin-bottom: v.$spacing-md;
-  overflow: hidden;
-  transition: all 0.3s ease;
-
-  &:hover {
-    border-color: rgba(v.$color-primary, 0.5);
-    transform: translateY(-2px);
-  }
-
-  &.cancelada {
-    opacity: 0.7;
-  }
-}
-
-.card-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: v.$spacing-md;
-  gap: v.$spacing-xl;
-  min-height: 100px;
-}
-
-.info-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: v.$spacing-sm;
-  min-height: 100px;
-}
-
-.actions-column {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-end;
-  min-width: 140px;
-  min-height: 100px;
-  gap: v.$spacing-md;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: v.$border-radius-pill;
-  font-size: 0.75rem;
-  font-weight: v.$font-weight-medium;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-
-  &.badge-disponible {
-    background: rgba(v.$color-warning, 0.2);
-    color: v.$color-warning;
-    border: 1px solid v.$color-warning;
-  }
-
-  &.badge-seleccionado {
-    background: rgba(v.$color-success, 0.2);
-    color: v.$color-success;
-    border: 1px solid v.$color-success;
-  }
-
-  &.badge-cancelado {
-    background: rgba(v.$color-danger, 0.2);
-    color: v.$color-danger;
-    border: 1px solid v.$color-danger;
-  }
-}
-
-.club-name {
-  font-size: 1.125rem;
-  font-weight: v.$font-weight-bold;
-  color: v.$color-text-light;
-  margin: 0 0 v.$spacing-sm 0;
-}
-
-.turno-details {
-  display: flex;
-  align-items: center;
-  gap: v.$spacing-sm;
-  font-size: 0.875rem;
-  color: v.$color-text-muted;
-  margin-bottom: v.$spacing-sm;
-  flex-wrap: wrap;
-
-  .cancha {
-    font-weight: v.$font-weight-medium;
-    color: v.$color-text-alt;
-  }
-
-  .separator {
-    color: v.$color-border;
-  }
-
-  .fecha,
-  .horario {
-    color: v.$color-text-icons;
-  }
-}
-
-.estado-message {
-  display: flex;
-  align-items: center;
-  gap: v.$spacing-sm;
-  margin: 0;
-  padding: v.$spacing-sm v.$spacing-md;
-  border-radius: v.$border-radius-sm;
-  font-size: 0.875rem;
-  font-weight: v.$font-weight-medium;
-
-  .icon {
-    font-size: 1.125rem;
-    flex-shrink: 0;
-  }
-
-  &.pendiente {
-    background: rgba(v.$color-warning, 0.1);
-    color: lighten(v.$color-warning, 15%);
-    border-left: 3px solid v.$color-warning;
-  }
-
-  &.confirmado {
-    background: rgba(v.$color-success, 0.1);
-    color: lighten(v.$color-success, 15%);
-    border-left: 3px solid v.$color-success;
-  }
-
-  &.cancelado {
-    background: rgba(v.$color-danger, 0.1);
-    color: lighten(v.$color-danger, 15%);
-    border-left: 3px solid v.$color-danger;
   }
 }

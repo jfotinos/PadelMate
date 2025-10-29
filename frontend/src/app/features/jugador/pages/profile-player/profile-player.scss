@@ -4,7 +4,7 @@
 
 .perfil-container {
   max-width: 800px;
-  margin: v.$spacing-xl auto; 
+  margin: v.$spacing-xl auto;
   animation: fadeIn 0.5s ease-in-out;
 }
 
@@ -26,7 +26,7 @@
 
 .profile-avatar {
   position: relative;
-  
+
   img, fa-icon {
     width: 80px;
     height: 80px;
@@ -48,7 +48,7 @@
   }
   .email-display {
     margin: 0;
-    color: v.$color-text-muted; 
+    color: v.$color-text-muted;
     font-size: v.$font-size-base;
   }
 }
@@ -70,7 +70,7 @@
   @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg);
   background: v.$color-bg-panel;
   margin-bottom: v.$spacing-xl;
-  
+
   h3 {
     font-size: 1.2rem;
     font-weight: v.$font-weight-medium;
@@ -95,13 +95,13 @@
   &.form-group-half {
     flex: 1 1 calc(50% - (v.$spacing-lg / 2));
   }
-  
+
   input, select {
     @include m.form-input-base;
     padding: v.$spacing-sm v.$spacing-md;
     background-color: v.$color-bg-panel-alt;
     border: 1px solid v.$color-border;
-    
+
     &:focus {
       outline: none;
       border-color: v.$color-primary;
@@ -141,8 +141,8 @@
   display: flex;
   justify-content: flex-end;
   gap: v.$spacing-md;
-  margin-top: v.$spacing-xl;
-  padding-top: v.$spacing-lg;
+  margin-top: v.$spacing-xs;
+  padding-top: v.$spacing-sm;
   border-top: 1px solid v.$color-border;
 }
 
@@ -160,8 +160,8 @@
   background-color: v.$color-bg-panel;
   color: v.$color-text-light;
   border: 1px solid v.$color-border;
-  &:hover:not(:disabled) { 
-    background-color: v.$color-border; 
+  &:hover:not(:disabled) {
+    background-color: v.$color-border;
   }
 }
 

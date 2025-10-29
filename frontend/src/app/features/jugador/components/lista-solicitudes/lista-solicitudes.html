@@ -1,70 +1,41 @@
 <section class="solicitudes">
   <h2>
-    📋 Mis Solicitudes a Turnos Abiertos
-    @if (isLoading) {
-      <span class="loading-badge">Actualizando...</span>
-    }
+    📋 Mis Solicitudes (Pendientes)
+    @if (isLoading) { <span class="loading-badge">Actualizando...</span> }
   </h2>
-
   @for (solicitud of solicitudesPendientes; track solicitud.id) {
     <div class="reserva solicitud-item">
       <div class="info">
-        <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">
-          {{ getEstadoTexto(solicitud.estado) }}
-        </span>
+        <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">{{ getEstadoTexto(solicitud.estado) }}</span>
         <h4>Turno en {{ solicitud.turno?.cancha?.club?.nombreClub || 'Club' }}</h4>
         <p class="solicitud-meta">
-          <span class="meta-item">
-            <strong>Cancha:</strong> {{ solicitud.turno?.cancha?.nombre || 'N/A' }}
-          </span>
-          <span class="meta-item">
-            <strong>Día:</strong> {{ solicitud.turno?.fecha | date:'dd/MM/yyyy' }} - {{ solicitud.turno?.horaInicio | slice:0:5 }}hs
-          </span>
-          <span class="meta-item">
-            <strong>Solicitado:</strong> {{ solicitud.fechaSolicitud | date:'dd/MM/yy HH:mm' }}
-          </span>
+          <span class="meta-item"><strong>Cancha:</strong> {{ solicitud.turno?.cancha?.nombre || 'N/A' }}</span>
+          <span class="meta-item"><strong>Día:</strong> {{ solicitud.turno?.fecha | date:'d/MM/yy' }} - {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</span>
+          <span class="meta-item"><strong>Solicitado:</strong> {{ solicitud.fechaSolicitud | date:'d/MM/yy HH:mm' }}</span>
         </p>
-        <p class="estado-info info-pendiente">
-          ⏳ Esperando confirmación del organizador
-        </p>
+        <p class="estado-info info-pendiente">⏳ Esperando confirmación...</p>
       </div>
-
       @if (puedeCancel(solicitud)) {
-        <button
-          class="btn-cancelar"
-          (click)="onCancelar(solicitud)"
-          [disabled]="isLoading">
-          Cancelar Solicitud
-        </button>
+        <button class="btn-cancelar" (click)="onCancelar(solicitud)" [disabled]="isLoading">Cancelar</button>
       }
     </div>
   } @empty {
-    @if (!isLoading) {
-      <div class="empty-section-info">
-        <p>No tienes solicitudes pendientes.</p>
-      </div>
-    }
+    @if (!isLoading) { <div class="empty-section-info"><p>No tienes solicitudes pendientes.</p></div> }
   }
 </section>
 
 <section class="proximas">
-  <h2>🤝 Solicitudes Confirmadas (Turnos Abiertos)</h2>
+  <h2>🤝 Solicitudes Confirmadas (Turnos Abiertos Futuros)</h2>
   @for (solicitud of solicitudesConfirmadas; track solicitud.id) {
     <div class="reserva">
       <div class="info">
-        <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">
-          {{ getEstadoTexto(solicitud.estado) }}
-        </span>
+        <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">{{ getEstadoTexto(solicitud.estado) }}</span>
         <h4>{{ solicitud.turno?.cancha?.club?.nombreClub || 'Club' }}</h4>
-        <p>{{ solicitud.turno?.cancha?.nombre || 'N/A' }} · {{ solicitud.turno?.fecha | date:'d\'de\' MMMM' }}, {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</p>
+        <p>{{ solicitud.turno?.cancha?.nombre || 'N/A' }} · {{ solicitud.turno?.fecha | date:'d \'de\' MMMM' }}, {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</p>
       </div>
     </div>
   } @empty {
-    @if (!isLoading) {
-      <div class="empty-section-info">
-        <p>No tienes solicitudes confirmadas.</p>
-      </div>
-    }
+    @if (!isLoading) { <div class="empty-section-info"><p>No tienes solicitudes confirmadas para futuros turnos.</p></div> }
   }
 </section>
 
@@ -74,17 +45,12 @@
     <div class="reserva">
       <div class="info">
         <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">
-          {{ getEstadoTexto(solicitud.estado) }}
-        </span>
+          {{ solicitud.estado === 'cancelado' ? 'Cancelado' : 'Jugado' }} </span>
         <h4>{{ solicitud.turno?.cancha?.club?.nombreClub || 'Club' }}</h4>
         <p>{{ solicitud.turno?.cancha?.nombre || 'N/A' }} · {{ solicitud.turno?.fecha | date:'d \'de\' MMMM' }}, {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</p>
       </div>
     </div>
   } @empty {
-    @if (!isLoading) {
-      <div class="empty-section-info">
-        <p>No tienes historial de solicitudes.</p>
-      </div>
-    }
+    @if (!isLoading) { <div class="empty-section-info"><p>No tienes historial de solicitudes.</p></div> }
   }
 </section>

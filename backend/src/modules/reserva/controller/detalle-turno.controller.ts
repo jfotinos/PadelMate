@@ -3,6 +3,7 @@ import { Controller, Get, Post, Patch, Delete, Body, Param, ParseIntPipe, UseGua
 import { AuthGuard } from '@nestjs/passport';
 import { CreateDetalleTurnoDto, UpdateEstadoDetalleDto, ResponseDetalleTurnoDto } from '../dto/reserva.dto';
 import { DetalleTurnoService } from '../service/detalle-turno.service';
+import { JwtAuthGuard } from 'src/modules/guards/jwt-auth.guard';
 
 @Controller('detalle-turno')
 export class DetalleTurnoController {
@@ -10,7 +11,8 @@ export class DetalleTurnoController {
 
     // Obtener un detalle por ID (solo dueño del turno o jugador de la solicitud)
     @Get(':id')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
+    @UseGuards(JwtAuthGuard)
     async getById(
         @Request() req,
         @Param('id', ParseIntPipe) id: number
@@ -22,7 +24,8 @@ export class DetalleTurnoController {
 
     // Obtener todas las solicitudes de jugadores para un turno específico
     @Get('turno/:idTurno')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
+    @UseGuards(JwtAuthGuard)
     async getByTurno(@Param('idTurno', ParseIntPipe) idTurno: number): Promise<ResponseDetalleTurnoDto[]> {
         const detalles = await this.detalleTurnoService.getByTurnoId(idTurno);
         return detalles.map(d => ResponseDetalleTurnoDto.fromEntity(d));
@@ -30,7 +33,8 @@ export class DetalleTurnoController {
 
     // Obtener todos los detalles de un jugador (sus solicitudes a turnos)
     @Get('jugador/:idJugador')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
+    @UseGuards(JwtAuthGuard)
     async getByJugador(@Param('idJugador', ParseIntPipe) idJugador: number): Promise<ResponseDetalleTurnoDto[]> {
         const detalles = await this.detalleTurnoService.getByJugadorId(idJugador);
         return detalles.map(d => ResponseDetalleTurnoDto.fromEntity(d));
@@ -38,7 +42,8 @@ export class DetalleTurnoController {
 
     // Un jugador solicita unirse a un turno abierto
     @Post('solicitar')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
+    @UseGuards(JwtAuthGuard)
     async solicitarUnirse(@Request() req, @Body() dto: CreateDetalleTurnoDto): Promise<ResponseDetalleTurnoDto> {
         const detalle = await this.detalleTurnoService.solicitarUnirse(dto);
         return ResponseDetalleTurnoDto.fromEntity(detalle);
@@ -46,7 +51,8 @@ export class DetalleTurnoController {
 
     // El dueño del turno actualiza el estado de una solicitud
     @Patch(':id/estado')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
+    @UseGuards(JwtAuthGuard)
     async actualizarEstado(
         @Request() req,
         @Param('id', ParseIntPipe) id: number,
@@ -59,7 +65,8 @@ export class DetalleTurnoController {
 
     // Un jugador cancela su propia solicitud
     @Patch(':id/cancelar')
-    @UseGuards(AuthGuard('jwt'))
+    // @UseGuards(AuthGuard('jwt'))
+    @UseGuards(JwtAuthGuard)
     async cancelarSolicitud(
         @Request() req,
         @Param('id', ParseIntPipe) id: number
