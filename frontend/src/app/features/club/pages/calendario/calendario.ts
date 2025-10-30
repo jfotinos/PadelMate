@@ -131,9 +131,12 @@ export class Calendario implements OnInit {
     //    (gracias a dayCellClassNames)
 
     try {
+      if (this.idClubSeleccionado === null) {
+        throw new Error('ID de club no seleccionado.');
+      }
       const { canchas, turnosDTO } = await this.fetchTurnosYGenerarCanchas(
         this.turnoService,
-        1,
+        this.idClubSeleccionado,
         this.selectedDate
       );
 
