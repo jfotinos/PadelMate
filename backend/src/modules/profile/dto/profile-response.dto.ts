@@ -3,6 +3,7 @@ export type Rol = 'jugador' | 'club' | 'admin';
 export class ProfileResponseDto {
     rol: Rol;
     email?: string;
+    idUsuario?: number;
 
     // Datos jugador
     idJugador?: number;

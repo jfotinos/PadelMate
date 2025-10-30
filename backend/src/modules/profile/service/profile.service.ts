@@ -40,6 +40,7 @@ export class ProfileService {
             return {
                 rol: UserRole.JUGADOR,
                 email: usuario.email,
+                idUsuario: userId,
                 idJugador: jug.id,
                 nombreJugador: jug.nombre,
                 categoria: jug.categoria ?? null,
@@ -67,6 +68,7 @@ export class ProfileService {
             return {
                 rol: UserRole.CLUB,
                 email: usuario.email,
+                idUsuario: userId,
                 idClub: club.id,
                 nombreClub: club.nombreClub,
                 direccion: club.direccion,
@@ -77,7 +79,7 @@ export class ProfileService {
             };
         }
 
-        return { rol: UserRole.ADMIN, email: usuario.email };
+        return { rol: UserRole.ADMIN, email: usuario.email, idUsuario: userId };
     }
 
     async updateMe(userId: number, dto: UpdateProfileDto): Promise<ProfileResponseDto> {

@@ -6,7 +6,7 @@ import { ReservaService } from '../../../../services/reserva.service';
 import { TurnoService } from '../../../../services/turno.service';
 import { forkJoin } from 'rxjs';
 
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'; // <--- 1. Importa esto
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 
 import { ListaSolicitudesComponent } from '../../components/lista-solicitudes/lista-solicitudes';

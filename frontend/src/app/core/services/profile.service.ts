@@ -6,6 +6,7 @@ import { environment } from '../../../../enviroments/enviroments';
 export interface ProfileResponse {
   rol: 'jugador' | 'club' | 'admin';
   email: string;
+  idUsuario?: number;
 
   // Datos del Jugador
   idJugador?: number;
