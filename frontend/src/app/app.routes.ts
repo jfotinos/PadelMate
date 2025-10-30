@@ -42,7 +42,7 @@ export const routes: Routes = [
       
 
       { path: 'canchas', component: CanchasPageComponent },
-      { path: 'canchas/reserva', component: Calendario },
+      { path: 'canchas/reserva/:idClub', component: Calendario },
     ],
   },
 

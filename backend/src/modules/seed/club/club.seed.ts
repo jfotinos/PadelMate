@@ -12,7 +12,7 @@ export class ClubSeed {
                 direccion: 'Av. Libertador 123',
                 telefonoContacto: '03456-123456',
                 reglasBasicas: 'Respetar horarios, limpieza de cancha, no fumar.',
-                imagen: 'https://tse2.mm.bing.net/th/id/OIP.IHTU8bsU1qYPPldx3bwW2wHaHa?pid=Api',
+                imagen: 'https://www.zonadepadel.es/blog/wp-content/uploads/2019/12/padel-social.jpg',
                 idCiudad: 1, // Buenos Aires
             },
             {
@@ -21,7 +21,7 @@ export class ClubSeed {
                 direccion: 'Calle Falsa 456',
                 telefonoContacto: '011-6543-7890',
                 reglasBasicas: 'Uso obligatorio de calzado adecuado, respetar turnos.',
-                imagen: 'https://tse3.mm.bing.net/th/id/OIP.7lJJYVQKkNkejdctuoj31gHaEa?pid=Api',
+                imagen: 'https://www.zonadepadel.es/blog/wp-content/uploads/2019/12/porque-gusta-el-padel.jpg',
                 idCiudad: 2, // Córdoba
             },
             {
@@ -30,7 +30,7 @@ export class ClubSeed {
                 direccion: 'Boulevard Siempreviva 789',
                 telefonoContacto: '0221-4321-5678',
                 reglasBasicas: 'Cuidar las instalaciones, puntualidad en los turnos.',
-                imagen: 'https://tse3.mm.bing.net/th/id/OIP.QbmUaDXRa4pd87UH5yIxDQHaDv?pid=Api',
+                imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXmRMdDlhB1Ktpa6zj76hMH4zgW1CqcggPFA&s',
                 idCiudad: 3, // Rosario
             },
             {
@@ -39,7 +39,7 @@ export class ClubSeed {
                 direccion: 'Av. Siempre Viva 742',
                 telefonoContacto: '011-9876-5432',
                 reglasBasicas: 'Reservas con 24 horas de anticipación, uso de equipamiento adecuado.',
-                imagen: 'https://tse1.mm.bing.net/th/id/OIP.pXYvbkOBO4EfQ6j8UclXawHaE8?pid=Api',
+                imagen: 'https://www.zonadepadel.es/blog/wp-content/uploads/2015/04/star-padel-club-de-padel.jpg',
                 idCiudad: 4, // Mendoza
             },
             {
@@ -48,7 +48,7 @@ export class ClubSeed {
                 direccion: 'Calle Principal 500',
                 telefonoContacto: '0345-567890',
                 reglasBasicas: 'Respetar horarios y mantener limpieza.',
-                imagen: 'https://tse1.mm.bing.net/th/id/OIP.concordia?pid=Api',
+                imagen: 'https://www.zonadepadel.es/blog/wp-content/uploads/2015/04/club-de-padel-bela.jpg',
                 idCiudad: 5, // Concordia
             },
             {
@@ -57,7 +57,7 @@ export class ClubSeed {
                 direccion: 'Av. San Martín 100',
                 telefonoContacto: '0376-123456',
                 reglasBasicas: 'Cumplir normas de higiene y seguridad.',
-                imagen: 'https://tse1.mm.bing.net/th/id/OIP.posadas?pid=Api',
+                imagen: 'https://www.zonadepadel.es/blog/wp-content/uploads/2015/10/marta-marrero-escuela-profesora-padel.jpg',
                 idCiudad: 6, // Posadas
             },
             {
@@ -66,7 +66,7 @@ export class ClubSeed {
                 direccion: 'Av. Paraná 200',
                 telefonoContacto: '0343-987654',
                 reglasBasicas: 'Puntualidad en los turnos.',
-                imagen: 'https://tse1.mm.bing.net/th/id/OIP.parana?pid=Api',
+                imagen: 'https://www.zonadepadel.es/blog/wp-content/uploads/2019/12/porque-gusta-el-padel.jpg',
                 idCiudad: 7, // Paraná
             },
         ];

@@ -16,7 +16,4 @@ export class CanchaListComponent {
 
   @Output() reservarCancha = new EventEmitter<number>();
 
-  onReservarCancha(id: number) {
-    this.reservarCancha.emit(id); // Emite al componente padre
-  }
 }

@@ -13,6 +13,8 @@ import { NotificationService } from '../../../../core/services/notification.serv
 import { TurnoService } from '../../../../services/turno.service';
 import { ReservaService } from '../../../../services/reserva.service';
 import { CreateTurnosDTO, TurnoDto, GetAllTurnosDTO, TurnoResponseDTO } from "../../../../services/turno.service";
+import { ActivatedRoute } from '@angular/router';
+
 interface Slot {
   time: string;
   reserved: boolean;
@@ -50,6 +52,8 @@ interface SelectedReservation {
 export class Calendario implements OnInit {
   @ViewChild('calendar') calendar: FullCalendarComponent | undefined;
 
+  idClubSeleccionado: number | null = null;
+
   // Turnos cargados desde el backend
   private turnos: any[] = [];
 
@@ -69,6 +73,8 @@ export class Calendario implements OnInit {
     events: [],
     dateClick: (arg: any) => {
       this.selectedDate = arg.dateStr;
+      console.log("idClubSeleccionado", this.idClubSeleccionado);
+
       //Fuerzo a FullCalendar a volver a renderizar los días para actualizar las clases CSS
       this.calendar?.getApi().render();
       this.onDateClick(arg.dateStr);
@@ -81,7 +87,7 @@ export class Calendario implements OnInit {
     selectable: true
   };
 
-  selectedDate: string = '';
+  selectedDate: string = new Date().toISOString().split('T')[0];
   selectedReservations: SelectedReservation[] = [];
   precio = 20;
   expandedCourts: Set<number> = new Set(); // Inicialmente todas plegadas
@@ -97,13 +103,15 @@ export class Calendario implements OnInit {
     private turnoService: TurnoService,
     private reservaService: ReservaService,
     private authService: AuthService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
-
+    this.route.params.subscribe(params => {
+      this.idClubSeleccionado = +params['idClub'];
+    });
   }
-
 
   getDayCellClassNames(arg: any): string[] {
     const dateStr = arg.date.toISOString().split('T')[0];
@@ -321,4 +329,11 @@ export class Calendario implements OnInit {
       return { canchas: [], turnosDTO: [] };
     }
   }
+
+  onReservarDesdeCard(idClub: number): void {
+    console.log('ID recibido desde CanchaCard:', idClub);
+    // Podés hacer lo que necesites con el ID, por ejemplo:
+    this.onDateClick(this.selectedDate); // o abrir un modal, o lo que quieras
+  }
+
 }
