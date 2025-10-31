@@ -33,8 +33,8 @@ export class DetalleTurnoRepository {
 
   async findByTurnoId(idTurno: number): Promise<DetalleTurno[]> {
     try {
-      return await this.detalleRepo.find({ 
-        where: { idTurno }, 
+      return await this.detalleRepo.find({
+        where: { idTurno },
         relations: ['jugador'],
         order: { fechaSolicitud: 'ASC' }
       });
@@ -45,8 +45,8 @@ export class DetalleTurnoRepository {
 
   async findByJugadorId(idJugador: number): Promise<DetalleTurno[]> {
     try {
-      return await this.detalleRepo.find({ 
-        where: { idJugador }, 
+      return await this.detalleRepo.find({
+        where: { idJugador },
         relations: ['turno', 'turno.cancha', 'turno.cancha.club'],
         order: { fechaSolicitud: 'DESC' }
       });
@@ -81,7 +81,6 @@ export class DetalleTurnoRepository {
       if (existe) {
         throw new BadRequestException('El jugador ya ha solicitado unirse a este turno');
       }
-      
       const detalle = this.detalleRepo.create(data);
       return await this.detalleRepo.save(detalle);
     } catch (error) {
@@ -110,4 +109,40 @@ export class DetalleTurnoRepository {
       throw new InternalServerErrorException('Error al eliminar el detalle');
     }
   }
+
+  async createDetalle({
+    id_turno,
+    id_jugador,
+    fecha_solicitud,
+    estado,
+  }: {
+    id_turno: number;
+    id_jugador: number;
+    fecha_solicitud?: Date;
+    estado?: EstadoDetalle;
+  }): Promise<DetalleTurno> {
+    try {
+      // Verificar si el jugador ya solicitó unirse a este turno
+      const existe = await this.existeJugadorEnTurno(id_turno, id_jugador);
+      if (existe) {
+        throw new BadRequestException('El jugador ya ha solicitado unirse a este turno');
+      }
+
+      // Crear instancia en memoria con valores por defecto si faltan
+      const detalle = this.detalleRepo.create({
+        idTurno: id_turno,
+        idJugador: id_jugador,
+        fechaSolicitud: fecha_solicitud ?? new Date(),
+        estado: estado ?? EstadoDetalle.DISPONIBLE,
+      });
+
+      // Guardar en base de datos
+      return await this.detalleRepo.save(detalle);
+    } catch (error) {
+      if (error instanceof BadRequestException) throw error;
+      throw new InternalServerErrorException('Error al crear el detalle de turno');
+    }
+  }
+
+
 }

@@ -1,5 +1,5 @@
 // src/modules/reserva/service/detalle-turno.service.ts
-import { Injectable, BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, ForbiddenException, NotFoundException, forwardRef, Inject } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { DetalleTurnoRepository } from '../repository/detalle-turno.repository';
@@ -10,11 +10,19 @@ import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
 
 @Injectable()
 export class DetalleTurnoService {
+    // constructor(
+    //     private readonly detalleRepository: DetalleTurnoRepository,
+    //     private readonly turnoService: TurnoService,
+    //     @InjectRepository(Jugador)
+    //     private readonly jugadorRepository: Repository<Jugador>
+    // ) { }
+
     constructor(
         private readonly detalleRepository: DetalleTurnoRepository,
+        @Inject(forwardRef(() => TurnoService))
         private readonly turnoService: TurnoService,
         @InjectRepository(Jugador)
-        private readonly jugadorRepository: Repository<Jugador>
+        private readonly jugadorRepository: Repository<Jugador>,
     ) { }
 
     async getAll(): Promise<DetalleTurno[]> {
@@ -22,17 +30,17 @@ export class DetalleTurnoService {
     }
 
 
-     // Obtener detalle por ID con validación de acceso (solo owner o jugador)
+    // Obtener detalle por ID con validación de acceso (solo owner o jugador)
     async getById(id: number, idUsuario: number): Promise<DetalleTurno> {
         const detalle = await this.detalleRepository.findOneById(id);
         const turno = await this.turnoService.getById(detalle.idTurno);
         const esDuenoDelTurno = turno.idUsuario === idUsuario;
-        
+
         // Buscar el jugador del usuario autenticado
         const jugador = await this.jugadorRepository.findOne({
             where: { idUsuario }
         });
-        
+
         const esJugadorDeLaSolicitud = jugador ? detalle.idJugador === jugador.id : false;
 
         if (!esDuenoDelTurno && !esJugadorDeLaSolicitud) {
@@ -53,7 +61,7 @@ export class DetalleTurnoService {
     // Un jugador solicita unirse a un turno abierto
     async solicitarUnirse(dto: CreateDetalleTurnoDto): Promise<DetalleTurno> {
         const turno = await this.turnoService.getById(dto.idTurno);
-        
+
         if (turno.tipo !== 'abierto') {
             throw new BadRequestException('Solo se puede solicitar unirse a turnos abiertos');
         }
@@ -110,5 +118,17 @@ export class DetalleTurnoService {
     }
     async deleteDetalle(id: number): Promise<void> {
         return this.detalleRepository.deleteById(id);
+    }
+
+    async createDetalleTurno(id_turno: number,
+        id_jugador: number,
+        fecha_solicitud: Date,
+        estado: EstadoDetalle): Promise<DetalleTurno> {
+        return this.detalleRepository.createDetalle({
+            id_turno,
+            id_jugador,
+            fecha_solicitud,
+            estado
+        });
     }
 }

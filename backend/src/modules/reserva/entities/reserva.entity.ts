@@ -8,6 +8,7 @@ export enum EstadoDetalle {
   DISPONIBLE = 'disponible',
   SELECCIONADO = 'seleccionado',
   CANCELADO = 'cancelado',
+  CONFIRMADO = 'confirmado',
 }
 
 @Entity({ name: 'Detalle_Turno' })

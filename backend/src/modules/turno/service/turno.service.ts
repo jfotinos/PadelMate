@@ -11,13 +11,23 @@ import {
 } from '../dto/turno.dto';
 import { Turno, TipoTurno } from '../entity/turno.entity';
 import { CanchaService } from 'src/modules/cancha/service/cancha.service';
+import { UsuarioService } from 'src/modules/usuario/service/usuario.service';
+import { UserRole } from 'src/modules/usuario/entity/usuario.entity';
+import { DetalleTurnoService } from 'src/modules/reserva/service/detalle-turno.service';
+import { EstadoDetalle } from 'src/modules/reserva/entities/reserva.entity';
+import { JugadorService } from 'src/modules/jugador/service/jugador.service';
+
 
 @Injectable()
 export class TurnoService {
   constructor(
     private readonly turnoRepository: TurnoRepository,
     private readonly canchaService: CanchaService,
-  ) {}
+    private readonly usuarioService: UsuarioService,
+    private readonly detalleTurnoService: DetalleTurnoService,
+    private readonly jugadorService: JugadorService,
+
+  ) { }
 
   /**
    * Obtener todos los turnos
@@ -62,10 +72,33 @@ export class TurnoService {
     return this.turnoRepository.findByTipo(tipo);
   }
 
+
   /**
-   * Crear un nuevo turno
+   * Eliminar un turno por ID
    */
+  async deleteById(id: number): Promise<void> {
+    await this.turnoRepository.deleteById(id);
+  }
+
+  getTurnos(idClub: number, fecha: string): Promise<ResponseGetTurnosDto[]> {
+    return this.turnoRepository.getTurnos(idClub, fecha);
+  }
+
+  async getTurnosByClubId(clubId: number): Promise<Turno[]> {
+    return this.turnoRepository.findByClubId(clubId);
+  }
+
+  async getTurnosCerradosByUsuario(idUsuario: number): Promise<Turno[]> {
+    return this.turnoRepository.findTurnosCerradosByUsuario(idUsuario);
+  }
+
+
   async createTurnos(idUsuario: number, dto: CreateTurnoDto): Promise<Turno[]> {
+    const user = await this.usuarioService.getUser(idUsuario);
+    if (!user) {
+      throw new NotFoundException('Usuario no encontrado');
+    }
+
     const turnosCreados: Turno[] = [];
 
     for (const turnoDto of dto.turnos) {
@@ -92,38 +125,34 @@ export class TurnoService {
         );
       }
 
+      const tipoTurno: TipoTurno = user.rol == UserRole.CLUB ? TipoTurno.CERRADO : (tipo || TipoTurno.CERRADO);
       const nuevoTurno = await this.turnoRepository.create({
         idCancha,
         fecha,
         horaInicio,
         horaFin,
-        tipo: tipo || TipoTurno.CERRADO,
+        tipo: tipoTurno,
         slotsTotal: slotsTotal || 4,
         idUsuario,
       });
+
+      if (user.rol === UserRole.JUGADOR) {
+        const jugador = await this.jugadorService.findOneById(idUsuario);
+        if (!jugador) {
+          throw new NotFoundException('No se encontró el perfil de jugador para el usuario');
+        }
+
+        await this.detalleTurnoService.createDetalleTurno(
+          nuevoTurno.id,
+          jugador.id,
+          new Date(),
+          EstadoDetalle.CONFIRMADO,
+        );
+      }
 
       turnosCreados.push(nuevoTurno);
     }
 
     return turnosCreados;
-  }
-
-  /**
-   * Eliminar un turno por ID
-   */
-  async deleteById(id: number): Promise<void> {
-    await this.turnoRepository.deleteById(id);
-  }
-
-  getTurnos(idClub: number, fecha: string): Promise<ResponseGetTurnosDto[]> {
-    return this.turnoRepository.getTurnos(idClub, fecha);
-  }
-
-  async getTurnosByClubId(clubId: number): Promise<Turno[]> {
-    return this.turnoRepository.findByClubId(clubId);
-  }
-
-  async getTurnosCerradosByUsuario(idUsuario: number): Promise<Turno[]> {
-    return this.turnoRepository.findTurnosCerradosByUsuario(idUsuario);
   }
 }

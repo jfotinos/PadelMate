@@ -12,4 +12,11 @@ export interface IDetalleTurnoRepository {
   create(data: Partial<DetalleTurno>): Promise<DetalleTurno>;
   updateEstado(id: number, estado: EstadoDetalle): Promise<DetalleTurno>;
   deleteById(id: number): Promise<void>;
+
+  // createDetalleTurno(data: {
+  //   id_turno: number;
+  //   id_jugador: number;
+  //   fecha_solicitud?: Date;
+  //   estado?: EstadoDetalle;
+  // }): Promise<void>;
 }
