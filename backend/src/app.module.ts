@@ -18,6 +18,7 @@ import { AuthModule } from './modules/login/auth.module';
 import { SeedModule } from './modules/seed/seed.module';
 import { CiudadModule } from './modules/ciudad/ciudad.module';
 import { ProfileModule } from './modules/profile/profile.module';
+import { AdminModule } from './modules/admin/admin.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { ProfileModule } from './modules/profile/profile.module';
     SeedModule,
     CiudadModule,
     ProfileModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [],

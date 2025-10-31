@@ -53,6 +53,9 @@ export class Usuario {
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime' })
   updatedAt: Date;
 
+  @Column({ type: 'boolean', default: false })
+  baneado: boolean;
+
   // Relaciones 1:1
   @OneToOne(() => Jugador, (jugador) => jugador.usuario)
   jugador?: Jugador;
