@@ -24,6 +24,10 @@ export class AuthService {
             throw new UnauthorizedException('Credenciales incorrectas');
         }
 
+        if (usuario?.baneado) {
+            throw new ForbiddenException('Usuario baneado por el administrador');
+        }
+
         const payload = { sub: usuario.id, usuario: usuario.email, role: usuario.rol };
 
         const accessToken = await this.jwtService.signAsync(payload, {
