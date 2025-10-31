@@ -10,7 +10,7 @@ export class JugadorRepository {
     this.jugadorRepository = this.dataSource.getRepository(Jugador);
   }
 
- 
+
   async findAll(): Promise<Jugador[]> {
     try {
       return await this.jugadorRepository.find({

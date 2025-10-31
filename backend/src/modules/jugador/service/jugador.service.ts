@@ -5,7 +5,7 @@ import { ResponseJugadorDto, CreateJugadorDto } from '../dto/jugador.dto';
 
 @Injectable()
 export class JugadorService {
-  constructor(private readonly jugadorRepository: JugadorRepository) {}
+  constructor(private readonly jugadorRepository: JugadorRepository) { }
 
   async findAll(): Promise<ResponseJugadorDto[]> {
     try {
@@ -17,7 +17,7 @@ export class JugadorService {
   }
 
   async findOneById(id: number): Promise<ResponseJugadorDto> {
-    const jugador = await this.jugadorRepository.findById(id);
+    const jugador = await this.jugadorRepository.findByUsuarioId(id);
     if (!jugador) throw new NotFoundException(`No se encontró jugador con ID ${id}`);
     return ResponseJugadorDto.fromEntity(jugador);
   }
