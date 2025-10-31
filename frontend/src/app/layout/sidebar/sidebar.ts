@@ -50,7 +50,9 @@ export class SidebarComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadProfileData();
+  }
 
   loadProfileData(): void {
     this.isLoadingProfile = true;
@@ -61,7 +63,6 @@ export class SidebarComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error cargando perfil en sidebar:', err);
-        
         if (err.status === 401) {
           this.notif.error('Sesión no válida. Por favor, inicia sesión nuevamente.');
           this.router.navigateByUrl('/login');
@@ -84,7 +85,7 @@ export class SidebarComponent implements OnInit {
       return [
         { path: '/club/home', label: 'Inicio', icon: this.faHome },
         { path: '/club/mis-reservas', label: 'Gestión', icon: this.faCalendarAlt },
-        { path: '/canchas/reserva', label: 'Reservar', icon: this.faSearch },
+        { path: `/canchas/reserva/${this.profile.idClub}`, label: 'Reservar', icon: this.faSearch },
         { path: '/club/me', label: 'Perfil', icon: this.faUser },
       ];
     } else if (rol === 'jugador') {
@@ -100,7 +101,8 @@ export class SidebarComponent implements OnInit {
         { path: '/admin/clubes', label: 'Clubes', icon: this.faSearch },
         { path: '/admin/jugadores', label: 'Jugadores', icon: this.faUser },
       ];
-    } else {
+    } else {      
+      this.notif.error('Rol de usuario no reconocido.');
       return [];
     }
   }
