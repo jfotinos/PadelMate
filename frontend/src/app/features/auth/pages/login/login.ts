@@ -43,7 +43,7 @@ export class LoginComponent {
         if (res?.user) localStorage.setItem('user', JSON.stringify(res.user));
 
         let userRole = res?.user?.rol?.toString().toLowerCase();
-        if (userRole === 'club' || userRole === 'jugador') {
+        if (userRole === 'club' || userRole === 'jugador' || userRole === 'admin') {
           localStorage.setItem('userRole', userRole);
           console.log('User role after login:', userRole);
           this.redirectByRole(userRole);
@@ -53,7 +53,7 @@ export class LoginComponent {
         this.profileService.getMyProfile().subscribe({
           next: (p) => {
             const role = p?.rol?.toString().toLowerCase();
-            if (role === 'club' || role === 'jugador') {
+            if (role === 'club' || role === 'jugador' || role === 'admin') {
               localStorage.setItem('userRole', role);
               console.log('User role (from profile):', role);
               this.redirectByRole(role);
@@ -74,6 +74,7 @@ export class LoginComponent {
   private redirectByRole(role: string) {
     if (role === 'club') this.router.navigateByUrl('/club/home');
     else if (role === 'jugador') this.router.navigateByUrl('/player/home');
+    else if (role === 'admin') this.router.navigateByUrl('/admin/users')
     else this.router.navigateByUrl('/home');
   }
 }

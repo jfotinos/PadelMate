@@ -18,6 +18,8 @@ import { GestionTurnosComponent } from './features/club/pages/gestion-turnos/ges
 import { CanchasPageComponent } from './features/canchas/components/pages/canchas-page';
 
 import { authGuard } from './core/guards/auth.guard';
+import { Admin } from './features/admin/admin';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -30,6 +32,8 @@ export const routes: Routes = [
     component: LayoutComponent,
     canActivateChild: [authGuard],
     children: [
+
+      { path: 'admin/users', component: Admin },
       
       { path: 'club/home', component: HomeClub },
       { path: 'club/mis-reservas', component: GestionTurnosComponent },

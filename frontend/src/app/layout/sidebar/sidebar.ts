@@ -97,9 +97,7 @@ export class SidebarComponent implements OnInit {
       ];
     } else if (rol === 'admin') {
       return [
-        { path: '/admin/dashboard', label: 'Dashboard', icon: this.faHome },
-        { path: '/admin/clubes', label: 'Clubes', icon: this.faSearch },
-        { path: '/admin/jugadores', label: 'Jugadores', icon: this.faUser },
+        { path: '/admin', label: 'Usuarios', icon: this.faUser },
       ];
     } else {      
       this.notif.error('Rol de usuario no reconocido.');
@@ -132,6 +130,7 @@ export class SidebarComponent implements OnInit {
     const rol = this.profile.rol?.toLowerCase();
     if (rol === 'club') this.router.navigate(['/club/home']);
     else if (rol === 'jugador') this.router.navigate(['/player/home']);
+    else if (rol === 'admin') this.router.navigate(['/admin/users'])
     else this.router.navigate(['/home']);
   }
 }
