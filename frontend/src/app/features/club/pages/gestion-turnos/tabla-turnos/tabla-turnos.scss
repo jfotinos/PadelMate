@@ -1,0 +1,116 @@
+// frontend/src/app/features/club/pages/gestion-turnos/tabla-turnos/tabla-turnos.component.scss
+
+// La ruta sube un nivel más (6 niveles en total)
+@use '../../../../../../styles/variables' as v;
+@use '../../../../../../styles/mixins' as m;
+
+// 6. Panel de la Tabla
+.table-responsive-wrapper {
+  @include m.panel-base(
+    $padding: v.$spacing-lg,
+    $radius: v.$border-radius-xl
+  );
+  box-shadow: v.$box-shadow-medium;
+  overflow-x: auto;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+// 7. Tabla
+.table-dark-custom {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    border: none;
+    padding: v.$spacing-md v.$spacing-lg;
+    vertical-align: middle;
+    color: v.$color-text-light;
+    background-color: transparent !important;
+  }
+
+  th {
+    color: v.$color-text-muted;
+    font-weight: v.$font-weight-medium;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-bottom: 1px solid v.$color-border-light;
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: v.$color-bg-hover !important;
+    }
+  }
+}
+
+.badge {
+  padding: v.$spacing-xs v.$spacing-md;
+  border-radius: v.$border-radius-pill;
+  font-weight: v.$font-weight-bold;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+}
+
+.badge-libre {
+  background-color: rgba(v.$color-accent, 0.2);
+  color: v.$color-accent;
+}
+
+.badge-ocupado {
+  background-color: rgba(v.$color-danger, 0.2);
+  color: v.$color-danger;
+}
+
+.detalle-turno-row {
+  td {
+    background-color: v.$color-bg-hover !important;
+    border-top: 2px solid v.$color-accent !important;
+    &:hover {
+      background-color: v.$color-bg-hover !important;
+    }
+  }
+  .list-group {
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  .list-group-item {
+    border: none;
+    padding: v.$spacing-sm 0;
+    color: v.$color-text-light;
+  }
+
+  h5 {
+    color: v.$color-accent;
+  }
+}
+
+.btn-cancelar {
+  @include m.button-base(
+    $padding: v.$spacing-xs v.$spacing-md,
+    $radius: v.$border-radius-pill
+  );
+
+  @include m.button-variant(
+    $bg: v.$color-danger,
+    $text: v.$color-text-light,
+    $bg-hover: rgba(v.$color-danger, 0.8)
+  );
+
+  font-weight: v.$font-weight-medium;
+  font-size: 0.8rem;
+  box-shadow: v.$box-shadow-soft;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: v.$box-shadow-medium;
+  }
+}

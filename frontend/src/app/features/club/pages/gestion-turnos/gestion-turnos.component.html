@@ -1,36 +1,57 @@
 <div class="gestion-turnos-container">
-  <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row">
-    <h1 class="title mb-3 mb-md-0">Gestión de Turnos</h1>
-    <div class="button-group d-flex flex-column flex-sm-row">
-      <button class="btn btn-secondary-custom mb-2 mb-sm-0 me-sm-3">Carga de Turnos Masiva</button>
-      <button class="btn btn-primary-custom">Cargar nuevo turno manualmente</button>
-    </div>
+
+  <div *ngIf="isLoading; else content" class="loading-container">
+    <fa-icon [icon]="faSpinner" class="fa-spin" size="3x"></fa-icon>
+    <p>Cargando turnos...</p>
   </div>
 
-  <div class="table-responsive-wrapper">
-    <table class="table table-dark-custom">
-      <thead>
-        <tr>
-          <th scope="col">Fecha</th>
-          <th scope="col">Hora</th>
-          <th scope="col">Cancha</th>
-          <th scope="col">Usuario</th>
-          <th scope="col">Estado</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let turno of turnos">
-          <td>{{ turno.fecha }}</td>
-          <td>{{ turno.hora }}</td>
-          <td>{{ turno.cancha }}</td>
-          <td>{{ turno.usuario }}</td>
-          <td>
-            <span class="badge" [ngClass]="{'badge-libre': turno.estado === 'Libre', 'badge-ocupado': turno.estado === 'Ocupado'}">
-              {{ turno.estado }}
-            </span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <ng-template #content>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row">
+      <h1 class="title mb-3 mb-md-0">Gestión de Turnos</h1>
+
+      <div class="filtros-container d-flex flex-column flex-md-row">
+
+        <div class="filtro-fecha me-md-3 mb-2 mb-md-0">
+          <label for="filtroFechaInput" class="form-label me-2">Fecha:</label>
+          <input
+            type="date"
+            class="form-control"
+            id="filtroFechaInput"
+            [(ngModel)]="fechaFiltro"
+            (change)="cargarTurnos()"
+          >
+        </div>
+
+        <div class="filtro-cancha">
+          <label for="filtroCanchaInput" class="form-label me-2">Cancha:</label>
+          <select
+            class="form-control"
+            id="filtroCanchaInput"
+            [(ngModel)]="canchaFiltro"
+            (change)="cargarTurnos()"
+          >
+            <option value="todas">Todas las canchas</option>
+
+            <option *ngFor="let cancha of canchas" [value]="cancha.id">
+              {{ cancha.nombre }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="button-group d-flex justify-content-end mb-4">
+      <button class="btn btn-primary-custom">Cargar nuevo turno</button>
+    </div>
+
+    <app-tabla-turnos
+      [turnos]="turnos"
+      (onToggleDetalle)="toggleDetalle($event)"
+      (onCancelarTurno)="cancelarTurno($event)">
+    </app-tabla-turnos>
+
+  </ng-template>
+
 </div>
