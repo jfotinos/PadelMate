@@ -17,6 +17,7 @@ export interface CreateTurnosDTO {
 }
 
 export interface TurnoResponseDTO {
+  id: number; //lo agregue por la tabla de turnos del club
   id_club: number;
   id_cancha: number;
   fecha: string;       // formato 'YYYY-MM-DD'
