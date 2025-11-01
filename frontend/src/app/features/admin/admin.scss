@@ -1,0 +1,375 @@
+/* ======================================================
+   PadelMate — Admin Panel (Legible)
+   Card centrada estilo "Gestión de Turnos"
+   ====================================================== */
+
+:root {
+    /* Paleta con contraste mejorado */
+    --pm-bg: #141515;
+    --pm-surface: #1b1c1b;
+    /* +clarito que antes */
+    --pm-surface-2: #242524;
+    /* +clarito que antes */
+    --pm-text: #f5f7fa;
+    /* texto principal más luminoso */
+    --pm-muted: #c0c7d6;
+    /* secundarios más legibles */
+    --pm-border: rgba(255, 255, 255, .14);
+    /* borde más visible */
+    --pm-shadow: 0 22px 55px rgba(0, 0, 0, .45);
+
+    --pm-accent: #a1ff0f;
+    --pm-accent-grad: linear-gradient(to right, #a1ff0f 0%, #a1ff0f 100%);
+    --pm-accent-ring: color-mix(in srgb, var(--pm-accent) 35%, transparent);
+    --pm-danger: #ff4949;
+}
+
+/* ============ LAYOUT GENERAL (card centrada) ============ */
+.admin-wrap {
+    color: var(--pm-text);
+    background: transparent;
+    padding: 24px 12px 48px;
+    display: grid;
+    gap: 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.admin-wrap .container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* ============ HEADER (título grande + acciones) ============ */
+.hero.card {
+    background: var(--pm-surface);
+    border-radius: 22px;
+    box-shadow: var(--pm-shadow);
+    padding: 20px 24px;
+    border: 1px solid var(--pm-border);
+    color: #fefcfb;
+}
+
+.hero-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-title h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: .3px;
+    color: var(--pm-text);
+}
+
+.hero-title .muted {
+    color: var(--pm-muted);
+    font-weight: 500;
+}
+
+/* Toolbar */
+.toolbar {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.toolbar .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar input,
+.toolbar select {
+    background: var(--pm-surface-2);
+    color: var(--pm-text);
+    border: 1px solid var(--pm-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 200px;
+    outline: none;
+}
+
+.toolbar input::placeholder {
+    color: var(--pm-muted);
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--pm-accent-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pm-accent) 22%, transparent);
+}
+
+/* Botones cápsula */
+.btn {
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 10px 16px;
+    transition: transform .08s ease, filter .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pm-accent) 28%, transparent);
+}
+
+.btn.ghost {
+    border: 1px solid color-mix(in srgb, var(--pm-accent) 50%, transparent);
+    background: transparent;
+    color: var(--pm-accent);
+}
+
+.btn.ok {
+    background: var(--pm-accent-grad);
+    color: #111;
+}
+
+.btn.warn {
+    background: color-mix(in srgb, var(--pm-danger) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--pm-danger) 45%, transparent);
+    color: #ffd1d1;
+}
+
+/* ============ CARD TABLA (Gestión de Turnos) ============ */
+.table-card {
+    background: var(--pm-surface);
+    border-radius: 22px;
+    box-shadow: var(--pm-shadow);
+    border: 1px solid var(--pm-border);
+    padding: 0;
+}
+
+/* Cabecera */
+.thead {
+    display: grid;
+    grid-template-columns: 80px 2fr 1fr 1.4fr 1fr .9fr 1fr 1.2fr;
+    padding: 14px 20px 12px;
+    color: #fefcfb;
+    font-weight: 800;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border-bottom: 1px solid var(--pm-border);
+    background: #202120;
+    /* leve lift para separar del body */
+}
+
+/* Filas planas */
+.tbody {
+    display: grid;
+}
+
+.tr {
+    display: grid;
+    grid-template-columns: 80px 2fr 1fr 1.4fr 1fr .9fr 1fr 1.2fr;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--pm-border);
+    background: transparent;
+}
+
+.tr:nth-child(even) {
+    background: rgba(255, 255, 255, .02);
+}
+
+/* zebra sutil para lectura */
+.tr:last-child {
+    border-bottom: 0;
+}
+
+.tr:hover {
+    background: rgba(161, 255, 15, .08);
+    /* hover con marca PadelMate */
+    box-shadow: inset 0 0 0 1px rgba(161, 255, 15, .18);
+}
+
+/* Celdas */
+.td,
+.th {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--pm-text);
+    color: #fefcfb;
+}
+
+.id {
+    justify-content: center;
+    font-weight: 800;
+}
+
+/* Usuario */
+.usercell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #2b2e2b;
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+
+.email {
+    color: var(--pm-muted);
+}
+
+/* Pills */
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 800;
+    border: 1px solid var(--pm-border);
+    background: var(--pm-surface-2);
+    color: var(--pm-text);
+}
+
+.pill.ok {
+    background: rgba(161, 255, 15, .18);
+    border-color: color-mix(in srgb, var(--pm-accent) 50%, transparent);
+    color: #eaffc7;
+}
+
+.pill.bad {
+    background: rgba(255, 73, 73, .16);
+    border-color: color-mix(in srgb, var(--pm-danger) 50%, transparent);
+    color: #ffc5c5;
+}
+
+/* Acciones */
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* Footer */
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid var(--pm-border);
+    color: var(--pm-muted);
+    color: #fefcfb;
+}
+
+/* Vacío */
+.empty {
+    display: grid;
+    place-items: center;
+    padding: 24px 12px;
+    text-align: center;
+    color: var(--pm-muted);
+}
+
+.empty .title {
+    font-weight: 900;
+    color: var(--pm-text);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px) {
+
+    .thead,
+    .tr {
+        grid-template-columns: 64px 2fr 1fr 1.2fr 1fr .9fr 1fr 1.1fr;
+    }
+}
+
+@media (max-width:900px) {
+
+    .thead,
+    .tr {
+        grid-template-columns: 56px 2fr 1fr 1.2fr 1fr .9fr 1fr;
+    }
+}
+
+@media (max-width:720px) {
+    .thead {
+        display: none;
+    }
+
+    .tbody {
+        display: grid;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .tr {
+        grid-template-columns: 1fr;
+        border: 1px solid var(--pm-border);
+        border-radius: 16px;
+        padding: 12px 14px;
+        background: var(--pm-surface-2);
+    }
+
+    .actions {
+        justify-content: flex-end;
+    }
+}
+
+/* ===== Overrides para “matar” blancos heredados ===== */
+.admin-wrap .td,
+.admin-wrap .th {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.admin-wrap .td>*,
+.admin-wrap .td *:where(:not(.btn, .pill, .avatar)) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: inherit;
+}
+
+:where(.admin-wrap) :where(.tbl, table) :where(td, th) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ===== Accesibilidad extra: alta preferencia de contraste ===== */
+@media (prefers-contrast: more) {
+    :root {
+        --pm-border: rgba(255, 255, 255, .22);
+    }
+
+    .tr:nth-child(even) {
+        background: rgba(255, 255, 255, .04);
+    }
+
+    .toolbar input:focus,
+    .toolbar select:focus {
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--pm-accent) 30%, transparent);
+    }
+}
