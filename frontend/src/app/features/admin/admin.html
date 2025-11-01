@@ -1,0 +1,106 @@
+<div class="admin-wrap">
+  <div class="container">
+    @if (!cargando()) {
+    <header class="hero card elev">
+      <div class="hero-title">
+        <h1>Panel de Administración</h1>
+        <p class="muted">Gestión de usuarios: activar/desactivar y ban lógico</p>
+      </div>
+    </header>
+
+    <section class="card elev table-card">
+      @if (error()) {
+      <div class="alert error">{{ error() }}</div>
+      }
+
+      @if (data(); as d) {
+      <div class="table">
+        <div class="thead">
+          <div class="th id">ID</div>
+          <div class="th user">Usuario</div>
+          <div class="th rol">Rol</div>
+          <div class="th reg">Registro</div>
+          <div class="th log">Login</div>
+          <div class="th st">Estado</div>
+          <div class="th ban">Ban</div>
+          <div class="th act">Acciones</div>
+        </div>
+
+        <div class="tbody">
+          @for (u of d.items; track u.id) {
+          <div class="tr">
+            <div class="td id">{{ u.id }}</div>
+
+            <div class="td user">
+              <div class="usercell">
+                <div class="avatar" aria-hidden="true">
+                  {{ ((u.nombre || u.email) || '').slice(0,2).toUpperCase() }}
+                </div>
+                <div class="txt">
+                  <div class="name">{{ u.nombre || '—' }}</div>
+                  <div class="email muted">{{ u.email }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="td rol caps">{{ u.rol }}</div>
+            <div class="td reg">{{ u.fechaRegistro || '—' }}</div>
+            <div class="td log">{{ u.lastLogin || '—' }}</div>
+
+            <div class="td st">
+              <span class="pill" [class.ok]="u.isActive" [class.bad]="!u.isActive">
+                {{ u.isActive ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+
+            <div class="td ban">
+              <span class="pill" [class.bad]="u.isBanned" [class.ok]="!u.isBanned">
+                {{ u.isBanned ? 'Baneado' : 'Sin ban' }}
+              </span>
+              @if (u.isBanned) {
+              <div class="muted tiny">
+                {{ u.bannedReason || '—' }}
+                @if (u.bannedUntil) { <span>/ hasta {{ u.bannedUntil }}</span> }
+              </div>
+              }
+            </div>
+
+            <div class="td act actions">
+              <button class="btn" type="button" (click)="toggleActive(u)">
+                {{ u.isActive ? 'Desactivar' : 'Activar' }}
+              </button>
+              @if (!u.isBanned) {
+              <button class="btn warn" type="button" (click)="ban(u)">Banear</button>
+              } @else {
+              <button class="btn ok" type="button" (click)="unban(u)">Quitar ban</button>
+              }
+            </div>
+          </div>
+          }
+
+          @if (d.items.length === 0) {
+          <div class="empty">
+            <div class="emoji">🎾</div>
+            <div class="title">No hay resultados</div>
+            <p class="muted">Ajustá los filtros para encontrar usuarios.</p>
+          </div>
+          }
+        </div>
+      </div>
+
+      <footer class="pager">
+        <div class="muted">Mostrando {{ d.items.length }} de {{ d.total }}</div>
+        <div class="controls">
+          <button class="btn ghost" type="button" (click)="prevPage()" [disabled]="page() <= 1">Anterior</button>
+          <span class="muted">Página {{ page() }} / {{ totalPages() }}</span>
+          <button class="btn ghost" type="button" (click)="nextPage()"
+            [disabled]="page() >= totalPages()">Siguiente</button>
+        </div>
+      </footer>
+      }
+    </section>
+    } @else {
+    <div class="loading card elev">Cargando panel de administración…</div>
+    }
+  </div>
+</div>
