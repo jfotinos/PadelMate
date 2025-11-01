@@ -155,4 +155,8 @@ export class TurnoService {
 
     return turnosCreados;
   }
+
+  async getTurnosByClub(clubId: number): Promise<Turno[]> {
+    return this.turnoRepository.findTurnoByClub(clubId);
+  }
 }

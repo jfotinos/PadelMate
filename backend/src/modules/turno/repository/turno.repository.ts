@@ -204,7 +204,7 @@ export class TurnoRepository {
       return await this.turnoRepository.find({
         where: {
           cancha: {
-            club: { id: clubId }, 
+            club: { id: clubId },
           },
         },
         relations: ['cancha', 'cancha.club', 'detalles', 'detalles.jugador'],
@@ -225,7 +225,7 @@ export class TurnoRepository {
           idUsuario: idUsuario,
           tipo: TipoTurno.CERRADO,
         },
-        relations: ['cancha', 'cancha.club'], 
+        relations: ['cancha', 'cancha.club'],
         order: {
           fecha: 'DESC',
           horaInicio: 'DESC',
@@ -233,6 +233,23 @@ export class TurnoRepository {
       });
     } catch (error) {
       throw new InternalServerErrorException('Error al obtener los turnos cerrados del usuario');
+    }
+  }
+
+  async findTurnoByClub(clubId: number): Promise<Turno[]> {
+    try {
+      return await this.turnoRepository
+        .createQueryBuilder('t')
+        .innerJoinAndSelect('t.cancha', 'c')
+        .innerJoinAndSelect('c.club', 'cl')
+        .leftJoinAndSelect('t.detalles', 'd')
+        .leftJoinAndSelect('d.jugador', 'j')
+        .where('cl.id = :clubId', { clubId })
+        .orderBy('t.fecha', 'DESC')
+        .addOrderBy('t.horaInicio', 'DESC')
+        .getMany();
+    } catch (error) {
+      throw new InternalServerErrorException('Error al obtener los turnos por club');
     }
   }
 }

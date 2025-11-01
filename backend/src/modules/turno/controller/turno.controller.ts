@@ -92,9 +92,17 @@ export class TurnoController {
     /**
      * * Obtener turnos disponibles/reservados para un club en una fecha específica 
      */
+    @UseGuards(AuthGuard('jwt'))
     @Post('getTurnos')
     async getTurnos(@Body() body: GetTurnosDto): Promise<ResponseGetTurnosDto[]> {
         const { idClub, fecha } = body;
         return await this.turnoService.getTurnos(idClub, fecha);
+    }
+
+    @UseGuards(AuthGuard('jwt'))
+    @Post('getTurnosClub')
+    async getTurnosClub(@Body('idClub', ParseIntPipe) idClub: number): Promise<any> {
+        const turnos = await this.turnoService.getTurnosByClub(idClub);
+        return turnos;
     }
 }
