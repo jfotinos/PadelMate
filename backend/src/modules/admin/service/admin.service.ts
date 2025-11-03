@@ -28,7 +28,7 @@ export class AdminService {
       order: { [q.sortBy || 'id']: q.order || 'ASC' } as any,
       skip,
       take,
-      select: ['id', 'email', 'rol', 'baneado', 'createdAt'] as any,
+      select: ['id', 'email', 'rol', 'baneado', 'createdAt', 'updatedAt'] as any,
     });
 
     return {
