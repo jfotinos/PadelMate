@@ -15,21 +15,21 @@ export class AdminService {
 
   constructor(private http: HttpClient) {}
 
-  list(query: AdminUsersQuery): Observable<AdminUsersPage> {
-    const params = new HttpParams({
-      fromObject: {
-        q: query.q ?? '',
-        role: query.role ?? '',
-        state: query.state ?? 'all',
-        page: Number(query.page ?? 1),
-        limit: Number((query as any).limit ?? query.pageSize ?? 10),
-      },
-    });
+list(query: AdminUsersQuery): Observable<AdminUsersPage> {
+  const params = new HttpParams({
+    fromObject: {
+      q: query.q ?? '',
+      role: query.role ?? '',
+      state: query.state ?? 'all',
+      page: String(query.page ?? 1),
+      limit: String(query.pageSize ?? 10),
+    }
+  });
 
-    return this.http
-      .get<any>(this.base, { params, withCredentials: true })
-      .pipe(map((api) => this.normalizePage(api)));
-  }
+  return this.http
+    .get<Paged<any>>(this.base, { params, withCredentials: true })
+    .pipe(map((res) => this.normalizePage(res)));
+}
 
 
   banUser(id: number, reason?: string, until?: string) {

@@ -166,6 +166,7 @@ export class Admin {
     this.api.deleteUser(u.id).subscribe({
       next: () => {
         this.notif.success(`Usuario ${u.email} eliminado correctamente.`);
+        this.fetch();
       },
       error: (err) => {
         this.rollback(prev);
@@ -173,7 +174,6 @@ export class Admin {
         console.error(err);
       },
     });
-    this.fetch();
   }
 
   private rollback(prev: AdminUser) {
