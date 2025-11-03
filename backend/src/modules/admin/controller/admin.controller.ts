@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Delete, Patch, Body, Query, UseGuards, ForbiddenException, Req } from '@nestjs/common';
+import { Controller, Get, Param, Delete, Patch, Body, Query, UseGuards, ForbiddenException, Req, UseInterceptors, ClassSerializerInterceptor } from '@nestjs/common';
 import { AdminService } from '../service/admin.service';
 import { QueryUsersDto } from '../dto/query-user.dto';
 import { AuthGuard } from '@nestjs/passport';
@@ -6,6 +6,7 @@ import { Request } from 'express';
 import { UserRole } from '../../usuario/entity/usuario.entity';
 
 
+@UseInterceptors(ClassSerializerInterceptor)
 @UseGuards(AuthGuard('jwt'))
 @Controller('admin/users')
 export class AdminController {

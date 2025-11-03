@@ -236,6 +236,23 @@ export class TurnoRepository {
     }
   }
 
+  async findTurnosPropiosByUsuario(idUsuario: number): Promise<Turno[]> {
+    try {
+      return await this.turnoRepository.find({
+        where: {
+          idUsuario: idUsuario,
+        },
+        relations: ['cancha', 'cancha.club', 'jugador'],
+        order: {
+          fecha: 'DESC',
+          horaInicio: 'DESC',
+        },
+      });
+    } catch (error) {
+      throw new InternalServerErrorException('Error al obtener los turnos propios del usuario');
+    }
+  }
+
   async findTurnoByClub(clubId: number): Promise<Turno[]> {
     try {
       return await this.turnoRepository

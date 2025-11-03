@@ -1,0 +1,50 @@
+@if (visible) {
+    <div class="modal-backdrop" (click)="onBackdropClick($event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Solicitudes del Turno</h2>
+                <button class="close-btn" (click)="onClose()" aria-label="Cerrar">
+                    <span>✕</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                @if (solicitudes.length === 0) {
+                    <div class="empty-state">
+                        <div class="empty-icon">👥</div>
+                        <h3>No hay solicitudes</h3>
+                        <p>Todavía no hay jugadores que hayan solicitado unirse a este turno</p>
+                    </div>
+                } @else {
+                <div class="solicitudes-list">
+                    @for (solicitud of solicitudesOrdenadas; track solicitud.id) {
+                        <div class="solicitud-item">
+                            <div class="jugador-avatar">
+                                {{ getInitials(solicitud.jugador?.nombre || 'Jugador') }}
+                            </div>
+                            <div class="jugador-info">
+                                <h4 class="jugador-nombre">{{ solicitud.jugador?.nombre || 'Jugador' }}</h4>
+                                <p class="solicitud-fecha">Solicitó: {{ solicitud.fechaSolicitud | date:'d/MM/yy HH:mm' }}</p>
+                                @if (solicitud.jugador?.categoria) {
+                                    <span class="jugador-categoria">{{ solicitud.jugador?.categoria }}</span>
+                                }
+                            </div>
+                            <div class="jugador-estado">
+                                <span [class]="getEstadoBadgeClass(solicitud.estado)">
+                                    {{ getEstadoTexto(solicitud.estado) }}
+                                </span>
+                            </div>
+                            @if (puedeModificar(solicitud.estado)) {
+                                <div class="acciones-solicitud">
+                                    <button class="btn-aceptar" (click)="onAceptar(solicitud.id)" [disabled]="procesando" title="Aceptar jugador">✓</button>
+                                    <button class="btn-rechazar" (click)="onRechazar(solicitud.id)" [disabled]="procesando" title="Rechazar jugador">✕</button>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+}

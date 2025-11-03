@@ -36,18 +36,10 @@ export class TurnoCardComponent {
 
   get fechaFormateada(): string {
     const fecha = new Date(this.turno.fecha + 'T00:00:00');
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    
-    const diff = fecha.getTime() - hoy.getTime();
-    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-
-    if (dias === 0) return 'Hoy';
-    if (dias === 1) return 'Mañana';
-    if (dias < 7) return `${dias} días`;
-
-    const opciones: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' };
-    return fecha.toLocaleDateString('es-AR', opciones);
+    const dia = fecha.getDate().toString().padStart(2, '0');
+    const mes = (fecha.getMonth() + 1).toString().padStart(2, '0');
+    const anio = fecha.getFullYear();
+    return `${dia}/${mes}/${anio}`;
   }
 
   get horaFormateada(): string {

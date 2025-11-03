@@ -1,32 +1,71 @@
 <section class="proximas">
-  <h2>🔒 Reservas Propias (Cancha Completa)</h2>
-  @for (reserva of reservasFuturas; track reserva.id) {
-    <div class="reserva">
-      <div class="info">
-        <span class="status confirmada">Confirmada</span>
-        <h4>{{ reserva.cancha?.club?.nombreClub || 'Club' }}</h4>
-        <p>{{ reserva.cancha?.nombre || 'N/A' }} · {{ reserva.fecha | date:'d \'de\' MMMM' }}, {{ reserva.horaInicio | slice:0:5 }}hs</p>
+  <h2>🔒 Mis Reservas</h2>
+  <div class="scroll-container">
+    @for (reserva of reservasFuturas; track reserva.id) {
+      <div class="reserva">
+        <div class="info">
+          <span class="status" [ngClass]="getTipoClase(reserva.tipo)">{{ getTipoTexto(reserva.tipo) }}</span>
+          <h4>{{ reserva.cancha?.club?.nombreClub || 'Club' }}</h4>
+          <p>{{ reserva.cancha?.nombre || 'N/A' }} · {{ reserva.fecha | date:'d \'de\' MMMM' }}, {{ reserva.horaInicio | slice:0:5 }}hs</p>
+        </div>
+        <div class="acciones">
+          @if (reserva.tipo === 'abierto') {
+            <button class="btn-ver-solicitudes" (click)="verSolicitudes(reserva)">
+              Ver solicitudes
+              <span class="arrow">→</span>
+            </button>
+          }
+          <button class="btn-cancelar" (click)="onCancelar(reserva)" [disabled]="isLoading">
+            Cancelar Reserva
+          </button>
+        </div>
       </div>
-      <button class="btn-cancelar" (click)="onCancelar(reserva)" [disabled]="isLoading">
-        Cancelar Reserva
-      </button>
-    </div>
-  } @empty {
-    @if (!isLoading) { <div class="empty-section-info"><p>No tienes canchas reservadas.</p></div> }
-  }
+    } @empty {
+      @if (!isLoading) { <div class="empty-section-info"><p>No tienes canchas reservadas.</p></div> }
+    }
+  </div>
 </section>
 
 <section class="pasadas">
-  <h2>📅 Historial (Reservas Propias Jugadas)</h2>
-  @for (reserva of reservasPasadas; track reserva.id) {
-    <div class="reserva">
-      <div class="info">
-        <span class="status cancelada">Jugado</span>
-        <h4>{{ reserva.cancha?.club?.nombreClub || 'Club' }}</h4>
-        <p>{{ reserva.cancha?.nombre || 'N/A' }} · {{ reserva.fecha | date:'d \'de\' MMMM' }}, {{ reserva.horaInicio | slice:0:5 }}hs</p>
-      </div>
+  <h2>📅 Historial de Partidos</h2>
+  
+  @if (reservasPasadas.length === 0 && solicitudesJugadas.length === 0) {
+    @if (!isLoading) { 
+      <div class="empty-section-info"><p>No tienes historial de partidos.</p></div> 
+    }
+  } @else {
+    <div class="scroll-container">
+      <!-- Turnos propios pasados -->
+      @for (reserva of reservasPasadas; track reserva.id) {
+        <div class="reserva">
+          <div class="info">
+            <span class="status cancelada">Jugado</span>
+            <h4>{{ reserva.cancha?.club?.nombreClub || 'Club' }}</h4>
+            <p>{{ reserva.cancha?.nombre || 'N/A' }} · {{ reserva.fecha | date:'d \'de\' MMMM' }}, {{ reserva.horaInicio | slice:0:5 }}hs</p>
+          </div>
+        </div>
+      }
+      
+      <!-- Partidos jugados como invitado -->
+      @for (solicitud of solicitudesJugadas; track solicitud.id) {
+        <div class="reserva">
+          <div class="info">
+            <span class="status confirmada">Jugado como invitado</span>
+            <h4>{{ solicitud.turno?.cancha?.club?.nombreClub || 'Club' }}</h4>
+            <p>{{ solicitud.turno?.cancha?.nombre || 'N/A' }} · {{ solicitud.turno?.fecha | date:'d \'de\' MMMM' }}, {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</p>
+          </div>
+        </div>
+      }
     </div>
-  } @empty {
-    @if (!isLoading) { <div class="empty-section-info"><p>No tienes historial de reservas propias.</p></div> }
   }
 </section>
+
+<app-solicitudes-turno-modal
+  [solicitudes]="solicitudesModal()"
+  [visible]="modalVisible()"
+  [isOwner]="isOwner"
+  [procesando]="procesandoAccion()"
+  (close)="cerrarModal()"
+  (aceptar)="aceptarSolicitud($event)"
+  (rechazar)="rechazarSolicitud($event)">
+</app-solicitudes-turno-modal>
