@@ -21,8 +21,8 @@ export class AdminService {
         q: query.q ?? '',
         role: query.role ?? '',
         state: query.state ?? 'all',
-        page: String(query.page ?? 1),
-        limit: String((query as any).limit ?? query.pageSize ?? 10),
+        page: Number(query.page ?? 1),
+        limit: Number((query as any).limit ?? query.pageSize ?? 10),
       },
     });
 
@@ -31,15 +31,6 @@ export class AdminService {
       .pipe(map((api) => this.normalizePage(api)));
   }
 
-  patchUser(id: number, payload: any): Observable<AdminUser> {
-    return this.http
-      .patch<any>(`${this.base}/${id}`, payload, { withCredentials: true })
-      .pipe(map((res) => this.normalizeUser(res)));
-  }
-
-  setActive(id: number, active: boolean) {
-    return this.patchUser(id, { isActive: active });
-  }
 
   banUser(id: number, reason?: string, until?: string) {
     const body = {
@@ -81,18 +72,36 @@ export class AdminService {
   }
 
   private normalizeUser(u: any): AdminUser {
+    const createdRaw = u.createdAt ?? u.created_at ?? null;
+    const updatedRaw = u.updatedAt ?? u.updated_at ?? null;
     return {
       id: Number(u.id ?? u.id_usuario ?? u.userId ?? 0),
       email: String(u.email ?? ''),
       rol: u.rol ?? u.role ?? 'jugador',
       nombre: u.nombre ?? u.name ?? null,
-      fechaRegistro: u.fechaRegistro ?? u.createdAt ?? null,
-      lastLogin: u.lastLogin ?? null,
+      fechaRegistro: this.toIso(createdRaw),
+      lastLogin: this.toIso(updatedRaw),
 
       isActive: Boolean(u.isActive ?? u.activo ?? true),
       isBanned: Boolean(u.isBanned ?? u.baneado ?? false),
       bannedReason: null,
       bannedUntil: null,
     };
+  }
+
+  deleteUser(id: number) {
+    return this.http.delete<any>(`${this.base}/${id}`, { withCredentials: true });
+  }
+
+  private toIso(v: any): string | null {
+    if (!v) return null;
+    if (v instanceof Date) return v.toISOString();
+    if (typeof v === 'string') {
+      const clean = v.split('.')[0]; // quita microsegundos
+      const iso = clean.replace(' ', 'T') + 'Z';
+      const d = new Date(iso);
+      return isNaN(d.getTime()) ? null : d.toISOString();
+    }
+    return null;
   }
 }

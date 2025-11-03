@@ -48,14 +48,14 @@ export class Admin {
       role: this.role(),
       state: this.state(),
       page: this.page(),
-      limit: this.pageSize(), // <- enviar siempre limit
+      limit: this.pageSize(), 
     };
 
     this.api.list(q).subscribe({
       next: (res) => {
         this.data.set(res);
-        this.page.set(res.page); // por si el BE normaliza
-        this.pageSize.set(res.limit); // mantener sincronizado
+        this.page.set(res.page);
+        this.pageSize.set(res.limit); 
         this.cargando.set(false);
       },
       error: (err) => {
@@ -73,26 +73,6 @@ export class Admin {
   clearSearch() {
     this.q.set('');
     this.page.set(1);
-  }
-  toggleActive(u: AdminUser) {
-    const next = !u.isActive;
-    if (!confirm(`¿Seguro que deseas ${next ? 'activar' : 'desactivar'} al usuario ${u.email}?`)) {
-      return;
-    }
-
-    const prev = { ...u };
-    this.optimisticUpdate(u.id, { isActive: next });
-    this.api.setActive(u.id, next).subscribe({
-      next: (saved) => {
-        this.notif.success(
-          `Usuario ${saved.email} ${next ? 'activado' : 'desactivado'} correctamente.`
-        );
-      },
-      error: (err) => {
-        this.notif.error(err?.error?.message || 'Error desconocido al actualizar el usuario');
-        this.optimisticUpdate(u.id, { isActive: prev.isActive });
-      },
-    });
   }
 
   ban(u: AdminUser) {
@@ -164,11 +144,36 @@ export class Admin {
     this.data.set({ ...d, items });
   }
 
-  private applyServerEcho(saved: AdminUser) {
-    const d = this.data();
-    if (!d) return;
-    const items = d.items.map((it) => (it.id === saved.id ? saved : it));
-    this.data.set({ ...d, items });
+  getDate(v: string | Date | null | undefined): Date | null {
+    if (!v) return null;
+    try {
+      return v instanceof Date ? v : new Date(v);
+    } catch {
+      return null;
+    }
+  }
+
+  getUpdated(u: any): string | Date | null {
+    return u?.updatedAt ?? u?.updated_at ?? u?.lastLogin ?? null;
+  }
+
+  deleteUser(u: any) {
+    if (!confirm(`¿Eliminar al usuario ${u.email}? Esta acción es irreversible.`)) {
+      return;
+    }
+    const prev = { ...u };
+    this.optimisticUpdate(u.id, { isActive: false });
+    this.api.deleteUser(u.id).subscribe({
+      next: () => {
+        this.notif.success(`Usuario ${u.email} eliminado correctamente.`);
+      },
+      error: (err) => {
+        this.rollback(prev);
+        this.notif.error('No se pudo eliminar el usuario');
+        console.error(err);
+      },
+    });
+    this.fetch();
   }
 
   private rollback(prev: AdminUser) {

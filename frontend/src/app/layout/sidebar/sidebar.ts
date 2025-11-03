@@ -97,7 +97,7 @@ export class SidebarComponent implements OnInit {
       ];
     } else if (rol === 'admin') {
       return [
-        { path: '/admin', label: 'Usuarios', icon: this.faUser },
+        { path: '/admin/users', label: 'Usuarios', icon: this.faUser },
       ];
     } else {      
       this.notif.error('Rol de usuario no reconocido.');
