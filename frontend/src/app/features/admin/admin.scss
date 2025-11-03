@@ -35,12 +35,10 @@
     }
 
     .btn-secondary-custom {
-        background-color: v.$color-bg-panel;
+        background-color: rgb(146, 1, 1);
         color: v.$color-text-light;
-        border: 1px solid v.$color-border-input;
-
         &:hover {
-            background-color: v.$color-bg-hover;
+            background-color: rgb(179, 3, 3);
             border-color: v.$color-border;
         }
     }
@@ -52,6 +50,8 @@
         $radius: v.$border-radius-xl );
     box-shadow: v.$box-shadow-medium;
     overflow-x: auto;
+    padding-top: 0;
+    margin-top: 2rem;
 }
 
 // 7. Tabla
