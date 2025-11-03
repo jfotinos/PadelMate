@@ -19,6 +19,7 @@ import { SeedModule } from './modules/seed/seed.module';
 import { CiudadModule } from './modules/ciudad/ciudad.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { HorarioClubModule } from './modules/horarioClub/horario-club.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { AdminModule } from './modules/admin/admin.module';
     CiudadModule,
     ProfileModule,
     AdminModule,
+    HorarioClubModule
   ],
   controllers: [AppController],
   providers: [],

@@ -1,59 +1,57 @@
-import { EntityRepository, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 import { HorarioClub } from '../entity/horario-club.entity';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
 
-@EntityRepository(HorarioClub)
-export class HorarioClubRepository extends Repository<HorarioClub> {
-    /**
-     * Obtiene todos los horarios con su relación al club
-     */
+@Injectable()
+export class HorarioClubRepository {
+    constructor(
+        @InjectRepository(HorarioClub)
+        private readonly repo: Repository<HorarioClub>,
+    ) { }
+
     async findAll(): Promise<HorarioClub[]> {
-        return this.find({ relations: ['club'] });
+        return this.repo.find({ relations: ['club'] });
     }
 
-    /**
-     * Busca un horario por su ID
-     */
     async findById(id: number): Promise<HorarioClub | null> {
-        return this.findOne({
+        return this.repo.findOne({
             where: { idHorario: id },
             relations: ['club'],
         });
     }
 
-    /**
-     * Obtiene todos los horarios de un club en particular
-     */
     async findByClub(idClub: number): Promise<HorarioClub[]> {
-        return this.find({
+        return this.repo.find({
             where: { idClub },
             relations: ['club'],
         });
     }
 
-    /**
-     * Crea y guarda un nuevo horario
-     */
     async createHorario(data: Partial<HorarioClub>): Promise<HorarioClub> {
-        const horario = this.create(data);
-        return this.save(horario);
+        const horario = this.repo.create(data);
+        return this.repo.save(horario);
     }
 
-    /**
-     * Actualiza un horario existente
-     */
     async updateHorario(id: number, data: Partial<HorarioClub>): Promise<HorarioClub> {
         const horario = await this.findById(id);
-        if (!horario) {
-            throw new Error(`HorarioClub con ID ${id} no encontrado`);
-        }
+        if (!horario) throw new Error(`HorarioClub con ID ${id} no encontrado`);
         Object.assign(horario, data);
-        return this.save(horario);
+        return this.repo.save(horario);
     }
 
-    /**
-     * Elimina un horario por su ID
-     */
     async deleteHorario(id: number): Promise<void> {
-        await this.delete(id);
+        await this.repo.delete(id);
+    }
+
+    //Eliminar todos los horarios de un club
+    async deleteByClub(idClub: number): Promise<{ deleted: boolean }> {
+        try {
+            await this.repo.delete({ idClub });
+            return { deleted: true };
+        } catch (error) {
+            console.error('Error al eliminar horarios por club:', error);
+            return { deleted: false };
+        }
     }
 }

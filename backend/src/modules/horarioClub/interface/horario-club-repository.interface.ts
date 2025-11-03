@@ -5,6 +5,5 @@ export interface HorarioClubInterface {
   horaInicio: string;
   horaFin: string;
   duracionTurno: number;
-  tipoTurno: 'cerrado' | 'abierto';
 
 }

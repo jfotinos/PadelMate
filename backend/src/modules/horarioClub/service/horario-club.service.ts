@@ -3,13 +3,24 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { HorarioClub } from '../entity/horario-club.entity';
 import { HorarioClubInterface } from '../interface/horario-club-repository.interface';
+import { HorarioClubRepository } from '../repository/horario-club.repository';
+import { UpdateHorarioClubDto } from '../dto/horario-club.dto';
+import { UsuarioService } from 'src/modules/usuario/service/usuario.service';
+import { UserRole } from 'src/modules/usuario/entity/usuario.entity';
+import { ResponseUsuarioDto } from 'src/modules/usuario/dto/usuario.dto';
+import { ClubService } from 'src/modules/club/service/club.service';
 
 
 @Injectable()
 export class HorarioClubService {
+
     constructor(
         @InjectRepository(HorarioClub)
         private readonly horarioClubRepository: Repository<HorarioClub>,
+        private readonly horarioRepository: HorarioClubRepository,
+        private readonly usuarioService: UsuarioService,
+        private readonly clubService: ClubService,
+
     ) { }
 
     async findAll(): Promise<HorarioClub[]> {
@@ -49,4 +60,32 @@ export class HorarioClubService {
             throw new NotFoundException(`HorarioClub con ID ${id} no encontrado`);
         }
     }
+
+
+    async UpdateHorarios(idUsuario: number, body: UpdateHorarioClubDto): Promise<void> {
+
+        const user: ResponseUsuarioDto = await this.usuarioService.getUser(idUsuario);
+
+        if (!user || user.rol !== UserRole.CLUB) {
+            throw new NotFoundException(`Usuario invalido para actualizar horarios`);
+        }
+
+        const club = await this.clubService.getClubByUsuario(idUsuario);
+
+        await this.horarioRepository.deleteByClub(club.id)
+
+        for (const horario of body.horarios) {
+            console.log(horario);
+            const nuevoHorario: HorarioClubInterface = {
+                idClub: club.id,
+                diaSemana: horario.dia as HorarioClubInterface['diaSemana'],
+                horaInicio: horario.horaInicio,
+                horaFin: horario.horaFin,
+                duracionTurno: horario.duracion,
+            };
+            await this.create(nuevoHorario);
+        }
+    }
+
+
 }
