@@ -25,35 +25,9 @@ export interface TurnoResponseDTO {
   hora_fin: string;    // formato 'HH:mm:ss'
   estado: string;      // ejemplo: 'Disponible', 'Reservado', etc.
 }
-//dto para filtrar turnos
-export interface QueryTurnoDto {
-  idClub: number;
-  fecha?: string;
-  idCancha?: number;
-  page?: number;
-  limit?: number;
-}
-
-export interface PaginatedTurnoResponse {
-  turnos: TurnoConDetalleDTO[];
-  total: number;
-}
-export interface TurnoConDetalleDTO {
-  id: number;
-  idCancha: number;         
-  cancha: CanchaSimple; 
-  fecha: string;
-  horaInicio: string;
-  horaFin: string;
-  tipo: 'abierto' | 'cerrado';
-  slotsTotal: number;
-  idUsuario: number;
-  detalles: DetalleTurno[];
-}
-
 // DTO para la lista de turnos
 export type GetAllTurnosDTO = TurnoResponseDTO[];
-import { CanchaSimple, DetalleTurno, Turno } from '../shared/models/turno.model';
+import { Turno } from '../shared/models/turno.model';
 
 @Injectable({
   providedIn: 'root'
@@ -108,14 +82,5 @@ export class TurnoService {
   deleteTurnoPrueba(id: number): Observable<void> {
     const url = `${this.apiUrl}/turno/${id}`;
     return this.http.delete<void>(url, { withCredentials: true });
-  }
-
-  searchTurnos(dto: QueryTurnoDto): Observable<PaginatedTurnoResponse> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post<PaginatedTurnoResponse>(
-      `${this.apiUrl}/turnos/getTurnosFiltrados`, 
-      dto, 
-      { headers, withCredentials: true }
-    );
   }
 }

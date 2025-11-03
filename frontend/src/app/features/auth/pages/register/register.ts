@@ -24,7 +24,7 @@ export class RegisterComponent {
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6)]],
         confirmarPassword: ['', Validators.required],
-        rol: ['jugador', Validators.required], // Valor por defecto: 'jugador'
+        rol: ['', Validators.required],
       },
       { validators: this.passwordMatchValidator }
     );

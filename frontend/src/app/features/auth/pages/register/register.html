@@ -47,7 +47,10 @@
       <label class="role-label">Selecciona tu rol</label>
       <div class="role-buttons">
         <button type="button" class="btn-role"
-          [ngClass]="{'active': registerForm.get('rol')?.value === 'jugador'}"
+          [ngClass]="{
+            'active': registerForm.get('rol')?.value === 'jugador',
+            'default-jugador': !registerForm.get('rol')?.value
+          }"
           (click)="registerForm.get('rol')?.setValue('jugador')">
           Jugador
         </button>

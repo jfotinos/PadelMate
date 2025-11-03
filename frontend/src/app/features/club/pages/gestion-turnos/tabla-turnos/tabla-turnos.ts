@@ -1,17 +1,21 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { DetalleTurno } from '../../../../../shared/models/turno.model';
-import { TurnoConDetalleDTO } from '../../../../../services/turno.service';
-export interface TurnoView extends TurnoConDetalleDTO {
+import { TurnoResponseDTO } from '../../../../../services/turno.service';
+
+export interface TurnoView extends TurnoResponseDTO {
   isExpanded?: boolean;
+  isLoadingDetalle?: boolean;
+  detalles?: DetalleTurno[];
 }
+
 
 @Component({
   selector: 'app-tabla-turnos',
   standalone: true,
   imports: [CommonModule, DatePipe],
   templateUrl: './tabla-turnos.html',
-  styleUrls: ['./tabla-turnos.scss'],
+  styleUrl: './tabla-turnos.scss'
 })
 export class TablaTurnosComponent {
   @Input() turnos: TurnoView[] = [];

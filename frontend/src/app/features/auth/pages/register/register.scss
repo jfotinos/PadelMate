@@ -137,6 +137,11 @@ input {
   flex: 1;
   text-align: center;
 
+  &.default-jugador {
+    background: v.$color-accent;
+    color: v.$color-bg-dark;
+  }
+
   &.active {
     background-color: v.$color-accent;
     color: v.$color-bg-dark;
@@ -144,7 +149,7 @@ input {
     box-shadow: v.$box-shadow-soft;
   }
 
-  &:not(.active) {
+  &:not(.active):not(.default-jugador) {
     background: v.$color-bg-dark;
     color: v.$color-text-light;
   }

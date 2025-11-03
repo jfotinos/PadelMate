@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsEnum, IsNumber, IsString, IsInt, IsArray, ValidateNested, IsDateString, Min } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsEnum, IsNumber, IsString, IsInt, IsArray, ValidateNested } from 'class-validator';
 import { Turno, TipoTurno } from '../entity/turno.entity';
 import { Type } from 'class-transformer';
 
@@ -142,33 +142,4 @@ export class ResponseGetTurnosDto {
     hora_inicio: string; // HH:mm:ss
     hora_fin: string;    // HH:mm:ss
     estado: 'Disponible' | 'Reservado';
-}
-
-//para el filtrado y paginacion
-export class QueryTurnoDto {
-    @IsNumber()
-    @IsNotEmpty()
-    @Type(() => Number)
-    idClub: number;
-
-    @IsOptional()
-    @IsDateString()
-    fecha?: string;
-
-    @IsOptional()
-    @IsNumber()
-    @Type(() => Number)
-    idCancha?: number;
-
-    @IsOptional()
-    @IsNumber()
-    @Type(() => Number)
-    @Min(1)
-    page?: number;
-
-    @IsOptional()
-    @IsNumber()
-    @Type(() => Number)
-    @Min(1)
-    limit?: number;
 }

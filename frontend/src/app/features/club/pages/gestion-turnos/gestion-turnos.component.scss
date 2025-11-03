@@ -12,13 +12,17 @@
   }
 }
 
+.filtros-container {
+  display: flex;
+  gap: v.$spacing-md;
+}
 
-.row.g-3 {
-  .form-label {
-    margin-bottom: v.$spacing-sm;
-    font-weight: v.$font-weight-medium;
-  }
-  .form-control, .form-select {
+.filtro-fecha {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+
+  .form-control {
     background-color: v.$color-bg-panel;
     color: v.$color-text-light;
     border: 1px solid v.$color-border-input;
@@ -30,23 +34,47 @@
       box-shadow: none;
     }
   }
+
+  @include m.breakpoint-down(m.$bp-md) {
+    width: 100%;
+    margin-bottom: v.$spacing-md;
+  }
 }
 
+.button-group {
+  .btn {
+    @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-xl);
+    box-shadow: v.$box-shadow-soft;
+    font-weight: v.$font-weight-medium;
 
-.pagination {
-  .page-link {
-    background-color: v.$color-bg-panel;
-    color: v.$color-accent;
-    border-color: v.$color-border-input;
-    
     &:hover {
-      background-color: v.$color-bg-hover;
+      transform: translateY(-2px);
+      box-shadow: v.$box-shadow-medium;
+    }
+
+    @include m.breakpoint-down(m.$bp-sm) {
+      width: 100%;
     }
   }
-  .page-item.disabled .page-link {
-    background-color: v.$color-bg-dark;
-    color: v.$color-text-muted;
-    border-color: v.$color-border-input;
+
+  .btn-primary-custom {
+    @include m.button-variant(
+      $bg: v.$color-accent,
+      $text: v.$color-bg-dark,
+      $bg-hover: v.$color-primary-light
+    );
+    font-weight: v.$font-weight-bold;
+  }
+
+  .btn-secondary-custom {
+    background-color: v.$color-bg-panel;
+    color: v.$color-text-light;
+    border: 1px solid v.$color-border-input;
+
+    &:hover {
+      background-color: v.$color-bg-hover;
+      border-color: v.$color-border;
+    }
   }
 }
 

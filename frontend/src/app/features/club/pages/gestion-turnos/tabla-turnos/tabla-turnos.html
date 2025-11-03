@@ -5,7 +5,8 @@
         <th scope="col">Fecha</th>
         <th scope="col">Hora</th>
         <th scope="col">Cancha</th>
-        <th scope="col">Tipo</th> <th scope="col">Acciones</th>
+        <th scope="col">Estado</th>
+        <th scope="col">Acciones</th>
       </tr>
     </thead>
 
@@ -13,14 +14,11 @@
 
       <tr (click)="handleToggle(turno)" style="cursor: pointer;">
         <td>{{ turno.fecha | date: 'dd/MM/yyyy' }}</td>
-        
-        <td>{{ turno.horaInicio | slice:0:5 }}</td> 
-        
-        <td>{{ turno.cancha?.nombre }}</td> 
-        
+        <td>{{ turno.hora_inicio | slice:0:5 }}</td>
+        <td>{{ turno.id_cancha }}</td>
         <td>
-          <span>
-            {{ turno.tipo | titlecase }}
+          <span class="badge" [ngClass]="{'badge-libre': turno.estado === 'Disponible', 'badge-ocupado': turno.estado !== 'Disponible'}">
+            {{ turno.estado }}
           </span>
         </td>
         <td>
@@ -32,17 +30,22 @@
 
       <tr *ngIf="turno.isExpanded" class="detalle-turno-row">
         <td colspan="5">
-          
-          <div *ngIf="turno.detalles && turno.detalles.length > 0" class="p-3">
+
+          <div *ngIf="turno.isLoadingDetalle" class="text-center p-3">
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            Cargando jugadores...
+          </div>
+
+          <div *ngIf="!turno.isLoadingDetalle && turno.detalles && turno.detalles.length > 0" class="p-3">
             <h5>Jugadores en este turno:</h5>
             <ul class="list-group list-group-flush">
               <li *ngFor="let detalle of turno.detalles" class="list-group-item bg-transparent text-white">
-                {{ detalle.jugador?.nombre || ('ID ' + detalle.idJugador) }} ({{ detalle.estado }})
+                ID Jugador: {{ detalle.idJugador }} (Estado: {{ detalle.estado }})
               </li>
             </ul>
           </div>
 
-          <div *ngIf="!turno.detalles || turno.detalles.length === 0" class="p-3 text-center">
+          <div *ngIf="!turno.isLoadingDetalle && (!turno.detalles || turno.detalles.length === 0)" class="p-3 text-center">
             No hay jugadores ni solicitudes para este turno.
           </div>
 
@@ -50,14 +53,11 @@
       </tr>
 
     </tbody>
-    
-    <tbody *ngIf="!turnos || turnos.length === 0">
+
+    <tbody *ngIf="turnos.length === 0">
       <tr>
-        <td colspan="5" class="text-center p-4">
-          No se encontraron turnos para los filtros seleccionados.
-        </td>
+        <td colspan="5" class="text-center">No hay turnos para la fecha seleccionada.</td>
       </tr>
     </tbody>
-
   </table>
 </div>
