@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../enviroments/enviroments';
+import { CanchaSimple } from '../shared/models/turno.model';
 
 export interface Cancha {
   id: number;
@@ -35,6 +36,13 @@ export class CanchaService {
     return this.http.delete(`${this.apiUrl}/cancha/delete/${id_cancha}`, {
       headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
       withCredentials: true
+    });
+  }
+
+
+  getCanchasByClub(clubId: number): Observable<CanchaSimple[]> {
+    return this.http.get<CanchaSimple[]>(`${this.apiUrl}/cancha/club/${clubId}`, {
+      withCredentials: true,
     });
   }
 }
