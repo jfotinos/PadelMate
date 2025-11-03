@@ -21,6 +21,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { Admin } from './features/admin/admin';
 import { adminGuard } from './core/guards/admin.guard';
 import { HorariosComponent } from './features/club/pages/gestion-horario/horarios.component';
+import { CanchaComponent } from './features/club/pages/gestion-cancha/cancha.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -39,7 +40,7 @@ export const routes: Routes = [
       { path: 'club/home', component: HomeClub },
       { path: 'club/mis-reservas', component: GestionTurnosComponent },
       { path: 'club/horarios/:idClub', component: HorariosComponent },
-      { path: 'club/canchas/:idClub', component: HorariosComponent },
+      { path: 'club/canchas/:idClub', component: CanchaComponent },
 
       { path: 'club/me', component: ProfileClubComponent },
       
