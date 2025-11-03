@@ -12,8 +12,6 @@ import { DetalleTurno } from '../../../../shared/models/turno.model';
 })
 export class ListaSolicitudesComponent {
   @Input() solicitudesPendientes: DetalleTurno[] = [];
-  @Input() solicitudesConfirmadas: DetalleTurno[] = [];
-  @Input() solicitudesHistorial: DetalleTurno[] = [];
   @Input() isLoading: boolean = false;
   @Output() cancelarSolicitud = new EventEmitter<DetalleTurno>();
 

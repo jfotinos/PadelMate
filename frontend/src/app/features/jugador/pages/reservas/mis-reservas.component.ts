@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, ChangeDetectionStrategy, computed } from '@angular/core';
-import { DatePipe, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { NotificationService } from '../../../../core/services/notification.service';
 import { DetalleTurno, Turno } from '../../../../shared/models/turno.model';
 import { ReservaService } from '../../../../services/reserva.service';
@@ -17,7 +17,7 @@ import { ListaReservasPropiasComponent } from '../../components/lista-reservas-p
   templateUrl: './mis-reservas.component.html',
   styleUrls: ['./mis-reservas.component.scss'],
   standalone: true,
-  imports: [CommonModule, DatePipe, ListaSolicitudesComponent, ListaReservasPropiasComponent, FontAwesomeModule],
+  imports: [CommonModule, ListaSolicitudesComponent, ListaReservasPropiasComponent, FontAwesomeModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MisReservasComponent implements OnInit {
@@ -36,18 +36,6 @@ export class MisReservasComponent implements OnInit {
   // --- Señales Computadas (Filtrado de Solicitudes) ---
   solicitudesPendientes = computed(() =>
     this.misSolicitudes().filter(s => s.estado === 'disponible')
-  );
-  solicitudesConfirmadas = computed(() =>
-    this.misSolicitudes().filter(s =>
-      s.estado === 'seleccionado' &&
-      (s.turno && new Date(s.turno.fecha) >= new Date()) // Solo futuras confirmadas
-    )
-  );
-  solicitudesHistorial = computed(() =>
-    this.misSolicitudes().filter(s =>
-      s.estado === 'cancelado' ||
-      (s.turno && new Date(s.turno.fecha) < new Date()) // Canceladas o ya pasadas
-    )
   );
 
   // --- Señales Computadas (Filtrado de Turnos Propios) ---

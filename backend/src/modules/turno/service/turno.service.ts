@@ -64,12 +64,21 @@ export class TurnoService {
 
   /**
    * Obtener turnos por tipo (abierto / cerrado)
+   * Si es tipo 'abierto' y se proporciona userId, excluye los turnos del usuario autenticado
    */
-  async getByTipo(tipo: TipoTurno): Promise<Turno[]> {
+  async getByTipo(tipo: TipoTurno, userId?: number): Promise<Turno[]> {
     if (!Object.values(TipoTurno).includes(tipo)) {
       throw new BadRequestException(`Tipo de turno inválido: ${tipo}`);
     }
-    return this.turnoRepository.findByTipo(tipo);
+    
+    const turnos = await this.turnoRepository.findByTipo(tipo);
+
+    // Si es tipo 'abierto' y se proporciona userId, filtrar turnos propios
+    if (tipo === TipoTurno.ABIERTO && userId) {
+      return turnos.filter(turno => turno.idUsuario !== userId);
+    }
+
+    return turnos;
   }
 
 
