@@ -7,24 +7,38 @@
 
   <ng-template #content>
 
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row">
+    <div class="d-flex justify-content-between align-items-center mb-4">
       <h1 class="title mb-3 mb-md-0">Gestión de Turnos</h1>
-
-      <div class="filtro-fecha me-3">
-        <label for="filtroFechaInput" class="form-label me-2">Seleccionar Fecha:</label>
+    </div>
+    
+    <div class="row g-3 mb-4 align-items-end">
+      
+      <div class="col-md-4">
+        <label for="filtroFechaInput" class="form-label">Seleccionar Fecha:</label>
         <input
           type="date"
           class="form-control"
           id="filtroFechaInput"
           [(ngModel)]="fechaFiltro"
-          (change)="cargarTurnos()"
+          (change)="onFilterChange()" 
         >
       </div>
-
-      <div class="button-group d-flex flex-column flex-sm-row">
-        <button class="btn btn-primary-custom" (click)="navigateToNewTurno()">Cargar nuevo turno manual</button>
+      
+      <div class="col-md-4">
+        <label for="filtroCanchaInput" class="form-label">Cancha:</label>
+        <select 
+          class="form-select" 
+          id="filtroCanchaInput" 
+          [(ngModel)]="canchaFiltro" 
+          (change)="onFilterChange()">
+          <option [ngValue]="null">Todas las canchas</option>
+          <option *ngFor="let cancha of canchasDelClub" [value]="cancha.id">
+            {{ cancha.nombre }}
+          </option>
+        </select>
       </div>
-    </div>
+      
+      </div>
 
     <app-tabla-turnos
       [turnos]="turnos"
@@ -32,6 +46,29 @@
       (onCancelarTurno)="cancelarTurno($event)">
     </app-tabla-turnos>
 
-  </ng-template>
+    <div *ngIf="totalItems > limit" class="d-flex justify-content-center mt-4">
+      <nav aria-label="Paginación de turnos">
+        <ul class="pagination">
+          
+          <li class="page-item" [class.disabled]="page === 1">
+            <a class="page-link" (click)="onPageChange(page - 1)" aria-label="Anterior">
+              &laquo;
+            </a>
+          </li>
+          
+          <li class="page-item disabled">
+            <a class="page-link">Página {{ page }} de {{ getTotalPages() }}</a>
+          </li>
 
+          <li class="page-item" [class.disabled]="page * limit >= totalItems">
+            <a class="page-link" (click)="onPageChange(page + 1)" aria-label="Siguiente">
+              &raquo;
+            </a>
+          </li>
+          
+        </ul>
+      </nav>
+    </div>
+
+  </ng-template>
 </div>

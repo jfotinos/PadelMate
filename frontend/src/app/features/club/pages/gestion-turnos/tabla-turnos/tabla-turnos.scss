@@ -1,10 +1,6 @@
-// frontend/src/app/features/club/pages/gestion-turnos/tabla-turnos/tabla-turnos.component.scss
-
-// La ruta sube un nivel más (6 niveles en total)
 @use '../../../../../../styles/variables' as v;
 @use '../../../../../../styles/mixins' as m;
 
-// 6. Panel de la Tabla
 .table-responsive-wrapper {
   @include m.panel-base(
     $padding: v.$spacing-lg,

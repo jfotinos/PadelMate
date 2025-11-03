@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+<<<<<<< HEAD
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../enviroments/enviroments';
@@ -11,10 +12,22 @@ export interface Cancha {
 
 @Injectable({
   providedIn: 'root'
+=======
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../../enviroments/enviroments';
+
+import { CanchaSimple } from '../shared/models/turno.model'; 
+
+
+@Injectable({
+  providedIn: 'root',
+>>>>>>> ef971b313c09015e4024f57807873fc0f4b3c1c3
 })
 export class CanchaService {
   private apiUrl = environment.apiUrl;
 
+<<<<<<< HEAD
   constructor(private http: HttpClient) { }
 
   getCanchas(): Observable<Cancha[]> {
@@ -38,3 +51,13 @@ export class CanchaService {
     });
   }
 }
+=======
+  constructor(private http: HttpClient) {}
+
+  getCanchasByClub(clubId: number): Observable<CanchaSimple[]> {
+    return this.http.get<CanchaSimple[]>(`${this.apiUrl}/cancha/club/${clubId}`, {
+      withCredentials: true,
+    });
+  }
+}
+>>>>>>> ef971b313c09015e4024f57807873fc0f4b3c1c3
