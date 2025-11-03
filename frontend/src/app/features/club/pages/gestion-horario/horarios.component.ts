@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActualizarHorariosDto, HorarioService } from '../../../../services/horarios.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 
 interface Horario {
   dia: string;
@@ -21,6 +23,11 @@ interface Horario {
 })
 export class HorariosComponent implements OnInit {
   horarios: Horario[] = [];
+  constructor(
+    private notificationService: NotificationService,
+    private horarioService: HorarioService
+
+  ) { }
 
   ngOnInit(): void {
     this.horarios = [
@@ -40,7 +47,16 @@ export class HorariosComponent implements OnInit {
     this.horarios[index] = { ...horario, [field]: value };
   }
 
-  guardarCambios(): void {
+  async guardarCambios(): Promise<void> {
     console.log('Horarios actualizados:', this.horarios);
+
+    try {
+      // Llamada al servicio inyectado
+      await this.horarioService.actualizarHorarios({ horarios: this.horarios }).toPromise();
+      this.notificationService.success('Horarios actualizados correctamente.', 'Éxito de Horario');
+    } catch (error: any) {
+      console.error('Error al actualizar horarios:', error);
+      this.notificationService.error('Error al actualizar horarios.', 'Error de Horarios');
+    }
   }
 }
