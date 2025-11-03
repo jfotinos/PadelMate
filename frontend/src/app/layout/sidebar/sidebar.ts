@@ -8,6 +8,10 @@ import {
   faSearch,
   faUser,
   faSignOutAlt,
+  faClock,
+  faTableTennisPaddleBall
+
+
 } from '@fortawesome/free-solid-svg-icons';
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -42,6 +46,8 @@ export class SidebarComponent implements OnInit {
   faSearch = faSearch;
   faUser = faUser;
   faSignOutAlt = faSignOutAlt;
+  faTableTennisPaddleBall = faTableTennisPaddleBall;
+  faClock = faClock;
 
   constructor() {
     // Esto carga el perfil después de la primera renderización
@@ -87,6 +93,8 @@ export class SidebarComponent implements OnInit {
         { path: '/club/mis-reservas', label: 'Gestión', icon: this.faCalendarAlt },
         { path: `/canchas/reserva/${this.profile.idClub}`, label: 'Reservar', icon: this.faSearch },
         { path: '/club/me', label: 'Perfil', icon: this.faUser },
+        { path: `/club/horarios/${this.profile.idClub}`, label: 'Horarios', icon: this.faClock },
+        { path: `/club/canchas/${this.profile.idClub}`, label: 'Canchas', icon: this.faTableTennisPaddleBall },
       ];
     } else if (rol === 'jugador') {
       return [
@@ -99,7 +107,7 @@ export class SidebarComponent implements OnInit {
       return [
         { path: '/admin/users', label: 'Usuarios', icon: this.faUser },
       ];
-    } else {      
+    } else {
       this.notif.error('Rol de usuario no reconocido.');
       return [];
     }

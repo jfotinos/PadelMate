@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Horarios de atención</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Día</th>
+        <th>Hora Inicio</th>
+        <th>Hora Fin</th>
+        <th>Duración (min)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let h of horarios; let i = index">
+        <td>{{ h.dia }}</td>
+
+        <td>
+          <input type="time" [value]="h.horaInicio.substring(0, 5)"
+            (change)="onInputChange(i, 'horaInicio', $event.target.value + ':00')" />
+        </td>
+
+        <td>
+          <input type="time" [value]="h.horaFin.substring(0, 5)"
+            (change)="onInputChange(i, 'horaFin', $event.target.value + ':00')" />
+        </td>
+
+        <td>
+          <input type="number" [value]="h.duracion" min="1"
+            (change)="onInputChange(i, 'duracion', $event.target.valueAsNumber)" />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <button (click)="guardarCambios()">💾 Guardar cambios</button>
+  </div>
+</div>
