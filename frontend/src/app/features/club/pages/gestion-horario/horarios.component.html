@@ -15,18 +15,28 @@
         <td>{{ h.dia }}</td>
 
         <td>
-          <input type="time" [value]="h.horaInicio.substring(0, 5)"
-            (change)="onInputChange(i, 'horaInicio', $event.target.value + ':00')" />
+          <input
+            type="time"
+            [(ngModel)]="h.horaInicio"
+            (ngModelChange)="onInputChange(i, 'horaInicio', h.horaInicio)"
+          />
         </td>
 
         <td>
-          <input type="time" [value]="h.horaFin.substring(0, 5)"
-            (change)="onInputChange(i, 'horaFin', $event.target.value + ':00')" />
+          <input
+            type="time"
+            [(ngModel)]="h.horaFin"
+            (ngModelChange)="onInputChange(i, 'horaFin', h.horaFin)"
+          />
         </td>
 
         <td>
-          <input type="number" [value]="h.duracion" min="1"
-            (change)="onInputChange(i, 'duracion', $event.target.valueAsNumber)" />
+          <input
+            type="number"
+            [(ngModel)]="h.duracion"
+            min="1"
+            (ngModelChange)="onInputChange(i, 'duracion', h.duracion)"
+          />
         </td>
       </tr>
     </tbody>

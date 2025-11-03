@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActualizarHorariosDto, HorarioService } from '../../../../services/horarios.service';
+import { HorarioService } from '../../../../services/horarios.service';
 import { NotificationService } from '../../../../core/services/notification.service';
+import { lastValueFrom } from 'rxjs';
 
 interface Horario {
   dia: string;
@@ -13,20 +14,17 @@ interface Horario {
 
 @Component({
   selector: 'app-horarios',
-  standalone: true, // 👈 importante si lo importás por rutas
-  imports: [
-    CommonModule, // 👈 habilita *ngFor, *ngIf, etc.
-    FormsModule   // 👈 habilita [(ngModel)] y binding en inputs
-  ],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './horarios.component.html',
   styleUrls: ['./horarios.component.scss']
 })
 export class HorariosComponent implements OnInit {
   horarios: Horario[] = [];
+
   constructor(
     private notificationService: NotificationService,
     private horarioService: HorarioService
-
   ) { }
 
   ngOnInit(): void {
@@ -44,15 +42,19 @@ export class HorariosComponent implements OnInit {
   onInputChange(index: number, field: keyof Horario, value: Horario[keyof Horario]): void {
     const horario = this.horarios[index];
     if (!horario) return;
+    // Reasignar objeto y array para que Angular detecte cambios
     this.horarios[index] = { ...horario, [field]: value };
+    this.horarios = [...this.horarios];
   }
 
   async guardarCambios(): Promise<void> {
+    if (!this.horarios.length) return;
+
     console.log('Horarios actualizados:', this.horarios);
 
     try {
-      // Llamada al servicio inyectado
-      await this.horarioService.actualizarHorarios({ horarios: this.horarios }).toPromise();
+      // Convertimos Observable a Promise de forma segura
+      await lastValueFrom(this.horarioService.actualizarHorarios({ horarios: this.horarios }));
       this.notificationService.success('Horarios actualizados correctamente.', 'Éxito de Horario');
     } catch (error: any) {
       console.error('Error al actualizar horarios:', error);
