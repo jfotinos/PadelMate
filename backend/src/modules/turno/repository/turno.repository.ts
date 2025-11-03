@@ -7,7 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Turno } from '../entity/turno.entity';
 import { TipoTurno } from '../entity/turno.entity';
-import { ResponseGetTurnosDto } from '../dto/turno.dto';
+import { ResponseGetTurnosDto, QueryTurnoDto } from '../dto/turno.dto';
 
 @Injectable()
 export class TurnoRepository {
@@ -267,6 +267,42 @@ export class TurnoRepository {
         .getMany();
     } catch (error) {
       throw new InternalServerErrorException('Error al obtener los turnos por club');
+    }
+  }
+
+  async getTurnoByFiltro(
+    dto: QueryTurnoDto,
+  ): Promise<{ turnos: Turno[]; total: number }> {
+    const { idClub, fecha, idCancha, page = 1, limit = 10 } = dto;
+
+    try {
+      const query = this.turnoRepository
+        .createQueryBuilder('t')
+        .innerJoinAndSelect('t.cancha', 'c')
+        .innerJoinAndSelect('c.club', 'cl')
+        .leftJoinAndSelect('t.detalles', 'd')
+        .leftJoinAndSelect('d.jugador', 'j')
+        .where('cl.id = :clubId', { clubId: idClub });
+
+      if (fecha) {
+        query.andWhere('t.fecha = :fecha', { fecha });
+      }
+
+      if (idCancha) {
+        query.andWhere('t.idCancha = :idCancha', { idCancha });
+      }
+      query
+        .orderBy('t.fecha', 'DESC')
+        .addOrderBy('t.horaInicio', 'ASC')
+        .skip((page - 1) * limit)
+        .take(limit);
+
+      const [turnos, total] = await query.getManyAndCount();
+      return { turnos, total };
+
+    } catch (error) {
+      console.error(error);
+      throw new InternalServerErrorException('Error al buscar los turnos');
     }
   }
 }
