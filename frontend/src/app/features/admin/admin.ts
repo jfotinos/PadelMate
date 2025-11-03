@@ -23,10 +23,20 @@ export class Admin {
   pageSize = signal<number>(10);
 
   cargando = signal<boolean>(false);
-  data = signal<AdminUsersPage | null>(null);
+  data = signal<{ items: any[]; total: number; meta?: any }>({ items: [], total: 0 });
   error = signal<string | null>(null);
 
-  totalPages = computed(() => this.data()?.page ?? 1);
+  totalPages(): number {
+    const meta = this.data().meta ?? {};
+    const pages = Number(meta.pages);
+    const total = Number(meta.total ?? this.data().total ?? 0);
+    const limit = Number(meta.limit ?? this.pageSize());
+    const lim = !Number.isNaN(limit) && limit > 0 ? limit : 10;
+    if (!Number.isNaN(pages) && pages > 0) return pages;
+    return Math.max(1, Math.ceil(total / lim));
+  }
+
+  private readonly ventana = 5;
 
   constructor() {
     effect(() => {
@@ -41,25 +51,30 @@ export class Admin {
 
   fetch() {
     this.cargando.set(true);
-    this.error.set(null);
-
-    const q: AdminUsersQuery = {
-      q: this.q(),
-      role: this.role(),
-      state: this.state(),
+    const q = {
       page: this.page(),
-      limit: this.pageSize(), 
+      pageSize: this.pageSize(), // o 'limit' si tu backend usa ese nombre
+      // ...otros filtros
     };
 
     this.api.list(q).subscribe({
-      next: (res) => {
-        this.data.set(res);
-        this.page.set(res.page);
-        this.pageSize.set(res.limit); 
+      next: (res: any) => {
+        const items = res?.data ?? res?.items ?? [];
+        const meta = res?.meta ?? {
+          total: res?.total,
+          pages: res?.pages,
+          limit: res?.limit,
+          page: res?.page,
+        };
+        const total = Number(meta?.total ?? items.length ?? 0);
+        if (!Number.isNaN(meta?.limit)) this.pageSize.set(Number(meta.limit));
+        if (!Number.isNaN(meta?.page)) this.page.set(Number(meta.page));
+        this.data.set({ items, total, meta });
         this.cargando.set(false);
       },
       error: (err) => {
-        this.error.set(err?.error?.message || 'Error desconocido al cargar usuarios');
+        console.error('[admin] list error', err);
+        this.error.set('No se pudo cargar la lista de usuarios');
         this.cargando.set(false);
       },
     });
@@ -125,10 +140,36 @@ export class Admin {
     }
   }
 
+  paginasVisibles(): number[] {
+    const total = this.totalPages();
+    const actual = this.page();
+    const win = Math.max(3, this.ventana);
+
+    if (total <= win) return Array.from({ length: total }, (_, i) => i + 1);
+
+    const half = Math.floor(win / 2);
+    let start = Math.max(1, actual - half);
+    let end = start + win - 1;
+
+    if (end > total) {
+      end = total;
+      start = Math.max(1, end - win + 1);
+    }
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i);
+  }
+
   nextPage() {
     if (this.page() < this.totalPages()) {
       this.page.set(this.page() + 1);
     }
+  }
+
+  cambiarPagina(nueva: number) {
+    const total = this.totalPages();
+    const destino = Math.min(Math.max(1, nueva), total);
+    if (destino === this.page()) return;
+    this.page.set(destino);
+    this.fetch(); // asegúrate de que envíe page/limit al servicio
   }
 
   goTo(p: number) {

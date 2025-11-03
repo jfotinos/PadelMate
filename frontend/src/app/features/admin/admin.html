@@ -84,15 +84,63 @@
     </table>
 
     <!-- Paginador -->
-    <footer style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center;">
-      <span>Mostrando {{ d.items.length }} de {{ d.total }}</span>
-      <div class="button-group" style="display:flex; gap:.5rem;">
-        <button class="btn btn-secondary-custom" (click)="prevPage()" [disabled]="page() <= 1">Anterior</button>
-        <span>Página {{ page() }} / {{ totalPages() }}</span>
-        <button class="btn btn-secondary-custom" (click)="nextPage()"
-          [disabled]="page() >= totalPages()">Siguiente</button>
-      </div>
-    </footer>
+<!-- NUEVO PAGINADOR (idéntico a turnos-modal, adaptado a admin) -->
+<footer class="admin-pagination-wrap">
+  <span class="pagination-summary">
+    Mostrando {{ d.items.length }} de {{ d.total }}
+  </span>
+
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      <!-- Prev -->
+      <button
+        class="pagination-btn"
+        [disabled]="page() === 1"
+        (click)="cambiarPagina(page() - 1)"
+        aria-label="Página anterior">
+        ‹
+      </button>
+
+      <!-- Primer página + elipsis izquierda -->
+      @if (paginasVisibles()[0] > 1) {
+        <button class="pagination-btn" (click)="cambiarPagina(1)">1</button>
+        @if (paginasVisibles()[0] > 2) {
+          <span class="pagination-ellipsis">…</span>
+        }
+      }
+
+      <!-- Ventana de páginas visibles -->
+      @for (p of paginasVisibles(); track p) {
+        <button
+          class="pagination-btn"
+          [class.active]="p === page()"
+          (click)="cambiarPagina(p)">
+          {{ p }}
+        </button>
+      }
+
+      <!-- Elipsis derecha + última página -->
+      @if (paginasVisibles()[paginasVisibles().length - 1] < totalPages()) {
+        @if (paginasVisibles()[paginasVisibles().length - 1] < totalPages() - 1) {
+          <span class="pagination-ellipsis">…</span>
+        }
+        <button class="pagination-btn" (click)="cambiarPagina(totalPages())">
+          {{ totalPages() }}
+        </button>
+      }
+
+      <!-- Next -->
+      <button
+        class="pagination-btn"
+        [disabled]="page() === totalPages()"
+        (click)="cambiarPagina(page() + 1)"
+        aria-label="Página siguiente">
+        ›
+      </button>
+    </div>
+  }
+</footer>
+
     }
   </div>
   } @else {
