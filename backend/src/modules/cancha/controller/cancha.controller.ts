@@ -1,8 +1,9 @@
 // src/modules/cancha/controller/cancha.controller.ts
-import { Controller, Get, Param, ParseIntPipe, Post, Body, Delete, Patch } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe, Post, Body, Delete, Patch, HttpStatus, HttpException, Request, UseGuards } from '@nestjs/common';
 import { CanchaService } from '../service/cancha.service';
 import { Cancha } from '../entity/cancha.entity';
-
+import { AuthGuard } from '@nestjs/passport';
+@UseGuards(AuthGuard('jwt'))
 @Controller('cancha')
 export class CanchaController {
     constructor(private readonly canchaService: CanchaService) { }
@@ -10,6 +11,21 @@ export class CanchaController {
     @Get('all')
     async getAllCanchas(): Promise<Cancha[]> {
         return this.canchaService.getAll();
+    }
+
+
+    @Get('user')
+    async getByuser(@Request() req): Promise<any> {
+        try {
+            const userId = req.user?.id;
+
+            return this.canchaService.getByUsuario(userId);
+        } catch (error) {
+            throw new HttpException(
+                { message: 'Error al obtener canchas', details: error.message },
+                HttpStatus.INTERNAL_SERVER_ERROR,
+            );
+        }
     }
 
     @Get(':id')
@@ -23,9 +39,19 @@ export class CanchaController {
     }
 
     @Post('create')
-    async createCancha(@Body() data: Partial<Cancha>): Promise<Cancha> {
-        return this.canchaService.createCancha(data);
+    async createCancha(@Request() req, @Body() data: any): Promise<any> {
+        try {
+            const userId = req.user?.id;
+            return this.canchaService.createCancha(userId, data);
+        } catch (error) {
+            throw new HttpException(
+                { message: 'Error al crear canchas', details: error.message },
+                HttpStatus.INTERNAL_SERVER_ERROR,
+            );
+        }
     }
+
+
 
     @Patch('update/:id')
     async updateCancha(@Param('id', ParseIntPipe) id: number, @Body() data: Partial<Cancha>): Promise<Cancha> {

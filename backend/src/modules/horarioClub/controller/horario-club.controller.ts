@@ -47,7 +47,7 @@ export class HorarioClubController {
     @Post('update')
     async updateHorarios(@Request() req, @Body() dto: UpdateHorarioClubDto) {
         try {
-            const userId = req.user?.id || 1; // fallback a 1 para pruebas
+            const userId = req.user?.id;
             return await this.horarioClubService.UpdateHorarios(userId, dto);
         } catch (error) {
             throw new HttpException(
