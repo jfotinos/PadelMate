@@ -1,0 +1,291 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(v.$color-bg-dark, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: v.$z-index-modal;
+    padding: v.$spacing-md;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-container {
+    background: v.$color-bg-panel-alt;
+    border: 1px solid rgba(v.$color-accent, 0.2);
+    border-radius: v.$border-radius-lg;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: v.$box-shadow-strong;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: v.$spacing-lg v.$spacing-xl;
+    border-bottom: 1px solid v.$color-border-light;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: v.$font-weight-bold;
+    color: v.$color-text-alt;
+}
+
+.close-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid v.$color-border-light;
+    background: v.$color-bg-panel;
+    border-radius: v.$border-radius-sm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: v.$color-text-muted;
+    padding: 0;
+
+    &:hover {
+        background: rgba(v.$color-accent, 0.1);
+        border-color: v.$color-accent;
+        color: v.$color-accent;
+    }
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+.modal-body {
+    padding: v.$spacing-xl; 
+    overflow-y: auto;
+    flex: 1;
+
+    &::-webkit-scrollbar { 
+        width: 8px; 
+    }
+    &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: #4caf50;
+        border-radius: 10px;
+        &:hover {
+            background: #45a049;
+        }
+    }
+}
+
+.empty-state {
+    @include m.flex-center($direction: 'column');
+    padding: v.$spacing-xxl v.$spacing-xl;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: v.$spacing-md;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    margin: 0 0 v.$spacing-sm;
+    font-size: 1.5rem;
+    font-weight: v.$font-weight-medium;
+    color: v.$color-text-alt;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: v.$font-size-base;
+    color: v.$color-text-muted;
+    max-width: 400px;
+}
+
+// Lista de solicitudes
+.solicitudes-list {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+}
+
+.solicitud-item {
+    @include m.panel-base($padding: v.$spacing-md, $radius: v.$border-radius-sm);
+    background-color: v.$color-bg-panel-alt;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-md;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: rgba(v.$color-accent, 0.05);
+        border-color: v.$color-accent;
+    }
+}
+
+.jugador-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, v.$color-accent, lighten(v.$color-accent, 15%));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: v.$font-weight-bold;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.jugador-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-xs;
+}
+
+.jugador-nombre {
+    margin: 0;
+    font-size: v.$font-size-base;
+    font-weight: v.$font-weight-medium;
+    color: v.$color-text-alt;
+}
+
+.solicitud-fecha {
+    margin: 0;
+    font-size: v.$font-size-sm;
+    color: v.$color-text-muted;
+}
+
+.jugador-categoria {
+    display: inline-block;
+    padding: v.$spacing-xs v.$spacing-sm;
+    background: rgba(v.$color-accent, 0.1);
+    color: v.$color-accent;
+    font-size: 0.7rem;
+    font-weight: v.$font-weight-medium;
+    border-radius: v.$border-radius-pill;
+    max-width: fit-content;
+}
+
+.jugador-estado {
+    flex-shrink: 0;
+}
+
+.status {
+    padding: v.$spacing-xs v.$spacing-sm;
+    border-radius: v.$border-radius-pill;
+    font-size: 0.75rem;
+    font-weight: v.$font-weight-medium;
+    color: v.$color-text-light;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.status.confirmada { 
+    background-color: v.$color-success; 
+}
+.status.cancelada { 
+    background-color: v.$color-danger; 
+}
+.status.pendiente { 
+    background-color: v.$color-warning; 
+}
+
+.acciones-solicitud {
+    display: flex;
+    gap: v.$spacing-sm;
+    margin-left: v.$spacing-sm;
+}
+
+.btn-aceptar,
+.btn-rechazar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: v.$font-weight-bold;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+        transform: scale(1.1);
+    }
+
+    &:not(:disabled):active {
+        transform: scale(0.95);
+    }
+    }
+
+    .btn-aceptar {
+    background: v.$color-success;
+    color: white;
+
+    &:not(:disabled):hover {
+        background: lighten(v.$color-success, 10%);
+        box-shadow: 0 2px 8px rgba(v.$color-success, 0.4);
+    }
+    }
+
+    .btn-rechazar {
+    background: v.$color-danger;
+    color: white;
+
+    &:not(:disabled):hover {
+        background: lighten(v.$color-danger, 10%);
+        box-shadow: 0 2px 8px rgba(v.$color-danger, 0.4);
+    }
+    }
+
+    // Responsive
+    @include m.breakpoint-down(m.$bp-sm) {
+    .modal-container {
+        max-width: 95vw;
+    }
+
+    .solicitud-item {
+        flex-wrap: wrap;
+    }
+
+    .jugador-estado {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}

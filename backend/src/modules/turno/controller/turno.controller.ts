@@ -59,10 +59,16 @@ export class TurnoController {
     /**
      * Obtener turnos por tipo (abierto / cerrado)
      * Ejemplo: GET /api/turnos/tipo/abierto
+     * Si el tipo es 'abierto', excluye los turnos creados por el usuario autenticado
      */
     @Get('tipo/:tipo')
-    async getTurnosByTipo(@Param('tipo') tipo: TipoTurno): Promise<ResponseTurnoDetalladoDto[]> {
-        const turnos = await this.turnoService.getByTipo(tipo);
+    @UseGuards(AuthGuard('jwt'))
+    async getTurnosByTipo(
+        @Param('tipo') tipo: TipoTurno,
+        @Request() req
+    ): Promise<ResponseTurnoDetalladoDto[]> {
+        const userId = req.user?.id;
+        const turnos = await this.turnoService.getByTipo(tipo, userId);
         return turnos.map((t) => ResponseTurnoDetalladoDto.fromEntity(t));
     }
 

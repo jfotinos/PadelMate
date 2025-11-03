@@ -16,6 +16,30 @@ h2 {
   align-items: center;
 }
 
+// Scroll custom
+.scroll-container {
+  max-height: 400px;
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #4caf50;
+    border-radius: 10px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #45a049;
+  }
+}
+
 .reserva {
   @include m.panel-base($padding: v.$spacing-md, $radius: v.$border-radius-sm);
   background-color: v.$color-bg-panel-alt;
