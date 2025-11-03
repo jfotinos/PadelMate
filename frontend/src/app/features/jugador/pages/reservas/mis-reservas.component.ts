@@ -4,6 +4,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
 import { DetalleTurno, Turno } from '../../../../shared/models/turno.model';
 import { ReservaService } from '../../../../services/reserva.service';
 import { TurnoService } from '../../../../services/turno.service';
+import { HomePlayerService } from '../../../home/home-player/home-player.service';
 import { forkJoin } from 'rxjs';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -27,24 +28,110 @@ export class MisReservasComponent implements OnInit {
   private notif = inject(NotificationService);
   private reservaService = inject(ReservaService);
   private turnoService = inject(TurnoService);
+  private homePlayerService = inject(HomePlayerService);
 
   // --- Señales de Datos Crudos ---
   misSolicitudes = signal<DetalleTurno[]>([]);
   misTurnosPropios = signal<Turno[]>([]);
   isLoading = signal(true);
+  currentUserId = signal<number>(0);
 
   // --- Señales Computadas (Filtrado de Solicitudes) ---
-  solicitudesPendientes = computed(() =>
-    this.misSolicitudes().filter(s => s.estado === 'disponible')
-  );
+  solicitudesPendientes = computed(() => {
+    const ahora = new Date();
+    const todasSolicitudes = this.misSolicitudes();
+    
+    const filtradas = todasSolicitudes.filter(s => {
+      if (!s.turno?.fecha || !s.turno?.horaInicio) return false;
+      
+      // Excluir solicitudes donde el jugador es el owner del turno
+      if (s.turno.owner?.id && s.idJugador === s.turno.owner.id) {
+        return false;
+      }
+      
+      const fechaHoraTurno = new Date(`${s.turno.fecha}T${s.turno.horaInicio}`);
+      const esFutura = fechaHoraTurno > ahora;
+      
+      return esFutura;
+    });
+    
+    return filtradas.sort((a, b) => {
+      // Order by seleccionado > disponible > cancelado
+      const ordenEstado: Record<string, number> = {
+        'seleccionado': 1,
+        'disponible': 2,
+        'cancelado': 3
+      };
+      const prioridadA = ordenEstado[a.estado] || 999;
+      const prioridadB = ordenEstado[b.estado] || 999;
+      
+      if (prioridadA !== prioridadB) {
+        return prioridadA - prioridadB;
+      }
+      
+      // Orderby fecha y hora
+      const fechaA = a.turno?.fecha && a.turno?.horaInicio 
+        ? new Date(`${a.turno.fecha}T${a.turno.horaInicio}`).getTime() 
+        : 0;
+      const fechaB = b.turno?.fecha && b.turno?.horaInicio 
+        ? new Date(`${b.turno.fecha}T${b.turno.horaInicio}`).getTime() 
+        : 0;
+      return fechaA - fechaB;
+    });
+  });
 
   // --- Señales Computadas (Filtrado de Turnos Propios) ---
-  turnosPropiosFuturos = computed(() =>
-    this.misTurnosPropios().filter(t => new Date(t.fecha) >= new Date())
-  );
-  turnosPropiosPasados = computed(() =>
-    this.misTurnosPropios().filter(t => new Date(t.fecha) < new Date())
-  );
+  turnosPropiosFuturos = computed(() => {
+    const ahora = new Date();
+    return this.misTurnosPropios()
+      .filter(t => {
+        if (!t.fecha || !t.horaInicio) return false;
+        const fechaHoraTurno = new Date(`${t.fecha}T${t.horaInicio}`);
+        return fechaHoraTurno >= ahora;
+      })
+      .sort((a, b) => {
+        const fechaA = new Date(`${a.fecha}T${a.horaInicio}`).getTime();
+        const fechaB = new Date(`${b.fecha}T${b.horaInicio}`).getTime();
+        return fechaA - fechaB;
+      });
+  });
+
+  turnosPropiosPasados = computed(() => {
+    const ahora = new Date();
+    return this.misTurnosPropios()
+      .filter(t => {
+        if (!t.fecha || !t.horaInicio) return false;
+        const fechaHoraTurno = new Date(`${t.fecha}T${t.horaInicio}`);
+        return fechaHoraTurno < ahora;
+      })
+      .sort((a, b) => {
+        const fechaA = new Date(`${a.fecha}T${a.horaInicio}`).getTime();
+        const fechaB = new Date(`${b.fecha}T${b.horaInicio}`).getTime();
+        return fechaB - fechaA;
+      });
+  });
+
+  // partidos jugados como invitado
+  solicitudesJugadasPasadas = computed(() => {
+    const ahora = new Date();
+    return this.misSolicitudes()
+      .filter(s => {
+        if (!s.turno?.fecha || !s.turno?.horaInicio) return false;
+        
+        const fechaHoraTurno = new Date(`${s.turno.fecha}T${s.turno.horaInicio}`);
+        return s.estado === 'seleccionado' && fechaHoraTurno < ahora;
+      })
+      .sort((a, b) => {
+        // Ordenar por fecha y hora
+        const fechaA = a.turno?.fecha && a.turno?.horaInicio 
+          ? new Date(`${a.turno.fecha}T${a.turno.horaInicio}`).getTime() 
+          : 0;
+        const fechaB = b.turno?.fecha && b.turno?.horaInicio 
+          ? new Date(`${b.turno.fecha}T${b.turno.horaInicio}`).getTime() 
+          : 0;
+        return fechaB - fechaA;
+      });
+  });
 
   // --- Señal Computada para Estado Vacío General ---
   estaVacio = computed(() =>
@@ -61,10 +148,12 @@ export class MisReservasComponent implements OnInit {
     this.isLoading.set(true);
 
     forkJoin({
+      me: this.homePlayerService.me(),
       solicitudes: this.reservaService.getMisReservas(),
       turnosPropios: this.turnoService.getMisTurnosPropios()
     }).subscribe({
-      next: ({ solicitudes, turnosPropios }) => {
+      next: ({ me, solicitudes, turnosPropios }) => {
+        this.currentUserId.set(me.id);
         this.misSolicitudes.set(solicitudes);
         this.misTurnosPropios.set(turnosPropios);
         this.isLoading.set(false);

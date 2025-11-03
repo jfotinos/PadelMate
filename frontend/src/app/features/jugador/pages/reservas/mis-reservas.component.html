@@ -27,8 +27,11 @@
       <app-lista-reservas-propias
         [reservasFuturas]="turnosPropiosFuturos()"
         [reservasPasadas]="turnosPropiosPasados()"
+        [solicitudesJugadas]="solicitudesJugadasPasadas()"
         [isLoading]="isLoading()"
-        (cancelarReserva)="cancelarReservaPropia($event)">
+        [currentUserId]="currentUserId()"
+        (cancelarReserva)="cancelarReservaPropia($event)"
+        (solicitudActualizada)="cargarDatos()">
       </app-lista-reservas-propias>
 
     }

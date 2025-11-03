@@ -73,7 +73,7 @@ export class ProfileController {
 
   // --- PARA RESERVAS PROPIAS ---
   @Get('me/turnos-propios') // (Reservas propias 'cerradas')
-  async getMyTurnosPropios(@Req() req: any): Promise<Turno[]> { 
+  async getMyTurnosPropios(@Req() req: any): Promise<any[]> { 
     const userId = req.user.id;
     const profile = await this.service.getMe(userId);
 
@@ -82,6 +82,14 @@ export class ProfileController {
     }
 
     // Toma el idUsuario del token para buscar en la tabla Turno
-    return this.turnoService.getTurnosCerradosByUsuario(userId);
+    const turnos = await this.turnoService.getTurnosCerradosByUsuario(userId);
+    return turnos.map(turno => ({
+      ...turno,
+      owner: turno.jugador ? {
+        id: turno.jugador.id,
+        nombre: turno.jugador.nombre
+      } : undefined,
+      jugador: undefined
+    }));
   }
 }

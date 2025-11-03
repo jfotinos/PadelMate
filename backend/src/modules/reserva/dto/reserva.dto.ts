@@ -40,6 +40,10 @@ export class ResponseDetalleTurnoDto {
         horaFin: string;
         tipo: 'abierto' | 'cerrado';
         slotsTotal: number;
+        owner?: {
+            id: number;
+            nombre: string;
+        };
         cancha?: {
             id: number;
             nombre: string;
@@ -72,6 +76,10 @@ export class ResponseDetalleTurnoDto {
                 horaFin: detalle.turno.horaFin,
                 tipo: detalle.turno.tipo,
                 slotsTotal: detalle.turno.slotsTotal,
+                owner: detalle.turno.jugador ? {
+                    id: detalle.turno.jugador.id,
+                    nombre: detalle.turno.jugador.nombre,
+                } : undefined,
                 cancha: detalle.turno.cancha ? {
                     id: detalle.turno.cancha.id,
                     nombre: detalle.turno.cancha.nombre,

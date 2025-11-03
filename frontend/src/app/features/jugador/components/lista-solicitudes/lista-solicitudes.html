@@ -3,23 +3,26 @@
     📋 Mis Solicitudes
     @if (isLoading) { <span class="loading-badge">Actualizando...</span> }
   </h2>
-  @for (solicitud of solicitudesPendientes; track solicitud.id) {
-    <div class="reserva solicitud-item">
-      <div class="info">
-        <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">{{ getEstadoTexto(solicitud.estado) }}</span>
-        <h4>Turno en {{ solicitud.turno?.cancha?.club?.nombreClub || 'Club' }}</h4>
-        <p class="solicitud-meta">
-          <span class="meta-item"><strong>Cancha:</strong> {{ solicitud.turno?.cancha?.nombre || 'N/A' }}</span>
-          <span class="meta-item"><strong>Día:</strong> {{ solicitud.turno?.fecha | date:'d/MM/yy' }} - {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</span>
-          <span class="meta-item"><strong>Solicitado:</strong> {{ solicitud.fechaSolicitud | date:'d/MM/yy HH:mm' }}</span>
-        </p>
-        <p class="estado-info info-pendiente">⏳ Esperando confirmación...</p>
+  
+  <div class="scroll-container">
+    @for (solicitud of solicitudesPendientes; track solicitud.id) {
+      <div class="reserva solicitud-item">
+        <div class="info">
+          <span class="status" [class]="getEstadoBadgeClass(solicitud.estado)">{{ getEstadoTexto(solicitud.estado) }}</span>
+          <h4>Turno en {{ solicitud.turno?.cancha?.club?.nombreClub || 'Club' }}</h4>
+          <p class="solicitud-meta">
+            <span class="meta-item"><strong>Cancha:</strong> {{ solicitud.turno?.cancha?.nombre || 'N/A' }}</span>
+            <span class="meta-item"><strong>Día:</strong> {{ solicitud.turno?.fecha | date:'d/MM/yy' }} - {{ solicitud.turno?.horaInicio | slice:0:5 }}hs</span>
+            <span class="meta-item"><strong>Solicitado:</strong> {{ solicitud.fechaSolicitud | date:'d/MM/yy HH:mm' }}</span>
+          </p>
+          <p class="estado-info" [class]="getEstadoInfoClass(solicitud.estado)">{{ getEstadoMensaje(solicitud.estado) }}</p>
+        </div>
+        @if (puedeCancel(solicitud)) {
+          <button class="btn-cancelar" (click)="onCancelar(solicitud)" [disabled]="isLoading">Cancelar</button>
+        }
       </div>
-      @if (puedeCancel(solicitud)) {
-        <button class="btn-cancelar" (click)="onCancelar(solicitud)" [disabled]="isLoading">Cancelar</button>
-      }
-    </div>
-  } @empty {
-    @if (!isLoading) { <div class="empty-section-info"><p>No tienes solicitudes pendientes.</p></div> }
-  }
+    } @empty {
+      @if (!isLoading) { <div class="empty-section-info"><p>No tienes solicitudes pendientes.</p></div> }
+    }
+  </div>
 </section>

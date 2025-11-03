@@ -40,6 +40,16 @@ export class ReservaService {
     return this.http.patch(`${this.apiUrl}/detalle-turno/${id}/estado`, dto, { headers, withCredentials: true });
   }
 
+  // Aceptar solicitud (owner)
+  aceptarSolicitud(id: number): Observable<any> {
+    return this.actualizarEstado(id, { estado: 'seleccionado' });
+  }
+
+  // Rechazar solicitud (owner)
+  rechazarSolicitud(id: number): Observable<any> {
+    return this.actualizarEstado(id, { estado: 'cancelado' });
+  }
+
   // Cancelar solicitud
   cancelarSolicitud(id: number): Observable<any> {
     return this.http.patch(`${this.apiUrl}/detalle-turno/${id}/cancelar`, {}, { withCredentials: true });

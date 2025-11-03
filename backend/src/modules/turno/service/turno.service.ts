@@ -64,7 +64,7 @@ export class TurnoService {
 
   /**
    * Obtener turnos por tipo (abierto / cerrado)
-   * Si es tipo 'abierto' y se proporciona userId, excluye los turnos del usuario autenticado
+   * Si es tipo 'abierto', excluye los turnos del usuario autenticado
    */
   async getByTipo(tipo: TipoTurno, userId?: number): Promise<Turno[]> {
     if (!Object.values(TipoTurno).includes(tipo)) {
@@ -98,7 +98,15 @@ export class TurnoService {
   }
 
   async getTurnosCerradosByUsuario(idUsuario: number): Promise<Turno[]> {
-    return this.turnoRepository.findTurnosCerradosByUsuario(idUsuario);
+    // idUsuario es el ID de Usuario (de JWT token)
+    // Uso Usuario.id para obtener el jugador y luego buscar los turnos con Jugador.idUsuario
+    const jugador = await this.jugadorService.findByUsuarioId(idUsuario);
+    
+    if (!jugador) {
+      return [];
+    }
+    
+    return this.turnoRepository.findTurnosPropiosByUsuario(jugador.idUsuario);
   }
 
 

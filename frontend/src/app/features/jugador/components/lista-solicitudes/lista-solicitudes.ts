@@ -29,8 +29,26 @@ export class ListaSolicitudesComponent {
     return textos[estado] || estado;
   }
 
+  getEstadoMensaje(estado: string): string {
+    const mensajes: Record<string, string> = {
+      'disponible': '⏳ Esperando confirmación del organizador',
+      'seleccionado': '✅ Confirmado por el organizador',
+      'cancelado': '❌ Solicitud cancelada'
+    };
+    return mensajes[estado] || '⏳ Esperando confirmación...';
+  }
+
+  getEstadoInfoClass(estado: string): string {
+    const clases: Record<string, string> = {
+      'disponible': 'info-pendiente',
+      'seleccionado': 'info-confirmado',
+      'cancelado': 'info-cancelado'
+    };
+    return clases[estado] || 'info-pendiente';
+  }
+
   puedeCancel(solicitud: DetalleTurno): boolean {
-    return solicitud.estado === 'disponible';
+    return solicitud.estado === 'disponible' || solicitud.estado === 'seleccionado';
   }
 
   onCancelar(solicitud: DetalleTurno): void {
