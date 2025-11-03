@@ -8,6 +8,7 @@ import {
   CreateTurnoDto,
   ResponseGetTurnosDto,
   ResponseTurnoDto,
+  QueryTurnoDto,
 } from '../dto/turno.dto';
 import { Turno, TipoTurno } from '../entity/turno.entity';
 import { CanchaService } from 'src/modules/cancha/service/cancha.service';
@@ -158,5 +159,12 @@ export class TurnoService {
 
   async getTurnosByClub(clubId: number): Promise<Turno[]> {
     return this.turnoRepository.findTurnoByClub(clubId);
+  }
+  
+  async getTurnosDetConFiltros(
+    clubId: number,
+    dto: QueryTurnoDto,
+  ): Promise<{ turnos: Turno[]; total: number }> {
+    return this.turnoRepository.getTurnoByFiltro(dto);
   }
 }

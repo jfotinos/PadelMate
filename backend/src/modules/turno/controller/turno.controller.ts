@@ -9,11 +9,12 @@ import {
     ParseIntPipe,
     UseGuards,
     InternalServerErrorException,
-    Request
+    Request,
+    ValidationPipe
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { TurnoService } from '../service/turno.service';
-import { CreateTurnoDto, GetTurnosDto, ResponseGetTurnosDto, ResponseTurnoDto, ResponseTurnoDetalladoDto } from '../dto/turno.dto';
+import { CreateTurnoDto, GetTurnosDto, ResponseGetTurnosDto, ResponseTurnoDto, ResponseTurnoDetalladoDto, QueryTurnoDto } from '../dto/turno.dto';
 import { TipoTurno } from '../entity/turno.entity';
 import { Turno } from '../entity/turno.entity';
 
@@ -104,5 +105,13 @@ export class TurnoController {
     async getTurnosClub(@Body('idClub', ParseIntPipe) idClub: number): Promise<any> {
         const turnos = await this.turnoService.getTurnosByClub(idClub);
         return turnos;
+    }
+
+    @UseGuards(AuthGuard('jwt'))
+    @Post('getTurnosFiltrados')
+    async searchTurnos(
+      @Body(new ValidationPipe()) dto: QueryTurnoDto
+    ): Promise<any> {
+        return await this.turnoService.getTurnosDetConFiltros(dto.idClub, dto);
     }
 }

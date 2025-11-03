@@ -4,34 +4,39 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { TurnoService } from '../../../../services/turno.service';
-import { ReservaService } from '../../../../services/reserva.service';
+import { TurnoService, QueryTurnoDto } from '../../../../services/turno.service';
 import { ProfileService } from '../../../../core/services/profile.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 import { TablaTurnosComponent } from './tabla-turnos/tabla-turnos';
 import { TurnoView } from './tabla-turnos/tabla-turnos';
-
+import { CanchaService } from '../../../../services/cancha.service'; 
+import { CanchaSimple } from '../../../../shared/models/turno.model';
 
 @Component({
   selector: 'app-gestion-turnos',
   standalone: true,
   imports: [CommonModule, FormsModule, DatePipe, TablaTurnosComponent, FontAwesomeModule],
-  providers: [TurnoService, ReservaService],
+  providers: [TurnoService, CanchaService], 
   templateUrl: './gestion-turnos.component.html',
-  styleUrl: './gestion-turnos.component.scss',
+  styleUrls: ['./gestion-turnos.component.scss'],
 })
 export class GestionTurnosComponent implements OnInit {
   public turnos: TurnoView[] = [];
-  public fechaFiltro: string;
-  private idClubActual: number | null = null;
   public isLoading = true;
   faSpinner = faSpinner;
+  private idClubActual: number | null = null;
+  public fechaFiltro: string;
+  public canchaFiltro: number | null = null;
+  public canchasDelClub: CanchaSimple[] = [];
+  public page = 1;
+  public limit = 10;
+  public totalItems = 0;
 
   constructor(
     private turnoService: TurnoService,
-    private reservaService: ReservaService,
     private profileService: ProfileService,
     private notificationService: NotificationService,
+    private canchaService: CanchaService,
     private cdr: ChangeDetectorRef,
     private router: Router
   ) {
@@ -39,41 +44,63 @@ export class GestionTurnosComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isLoading = true;
     this.profileService.getMyProfile().subscribe({
       next: (profile) => {
         if (profile.rol === 'club' && profile.idClub) {
           this.idClubActual = profile.idClub;
-          // Llama a cargarTurnos directamente
+          this.cargarCanchasDelClub();
           this.cargarTurnos();
         } else {
           this.notificationService.error('El usuario no está asociado a un club válido.');
           this.isLoading = false;
-          this.cdr.detectChanges();
         }
       },
       error: (err) => {
         this.notificationService.error('Error al obtener el perfil del club:', err);
         this.isLoading = false;
-        this.cdr.detectChanges();
       },
     });
   }
 
+  cargarCanchasDelClub(): void {
+    if (!this.idClubActual) return;
+    
+    this.canchaService.getCanchasByClub(this.idClubActual).subscribe({
+      next: (canchas) => {
+        this.canchasDelClub = canchas;
+      },
+      error: (err) => {
+        this.notificationService.warn('No se pudieron cargar las canchas para el filtro.');
+      }
+    });
+  }
   cargarTurnos(): void {
     this.isLoading = true;
     this.cdr.detectChanges();
 
-    if (!this.idClubActual || !this.fechaFiltro) {
-      this.notificationService.warn('ID del club o fecha no disponibles.');
+    if (!this.idClubActual) {
+      this.notificationService.warn('ID del club no disponible.');
       this.isLoading = false;
       this.cdr.detectChanges();
       return;
     }
 
-    // Usamos el endpoint original
-    this.turnoService.getAllTurnos(this.idClubActual, this.fechaFiltro).subscribe({
-      next: (data) => {
-        this.turnos = data.map((turno) => ({ ...turno, isExpanded: false, detalles: undefined }));
+    const filtros: QueryTurnoDto = {
+      idClub: this.idClubActual,
+      fecha: this.fechaFiltro,
+      idCancha: this.canchaFiltro || undefined, 
+      page: this.page,
+      limit: this.limit,
+    };
+
+    this.turnoService.searchTurnos(filtros).subscribe({
+      next: (response) => {
+        this.turnos = response.turnos.map((turno) => ({
+          ...turno,
+          isExpanded: false,
+        }));
+        this.totalItems = response.total; 
         this.isLoading = false;
         this.cdr.detectChanges();
       },
@@ -84,59 +111,42 @@ export class GestionTurnosComponent implements OnInit {
       },
     });
   }
-
-  navigateToNewTurno(): void {
-    if (this.idClubActual === null) {
-      this.notificationService.warn('El ID del club no está cargado. Intente recargar la página.');
-      return;
-    }
-    this.router.navigate(['/canchas/reserva', this.idClubActual]);
+  onFilterChange(): void {
+    this.page = 1;
+    this.cargarTurnos();
   }
 
+  onPageChange(newPage: number): void {
+    if (newPage < 1 || (newPage > this.getTotalPages() && this.getTotalPages() > 0)) {
+      return;
+    }
+    this.page = newPage;
+    this.cargarTurnos();
+  }
 
+  getTotalPages(): number {
+    return Math.ceil(this.totalItems / this.limit);
+  }
   toggleDetalle(turno: TurnoView): void {
-    console.log('TURNO CLICKEADO:', turno);
-
     if (!turno.id) {
-      console.error('Error: El turno no contiene un ID. Imposible cargar detalles.');
       this.notificationService.error('Detalles no disponibles: ID del turno no encontrado.');
       return;
     }
-
     turno.isExpanded = !turno.isExpanded;
-
-    if (turno.isExpanded && !turno.detalles) {
-      turno.isLoadingDetalle = true;
-      this.reservaService.getDetallesByTurno(turno.id).subscribe({
-        next: (detalles) => {
-          turno.detalles = detalles;
-          turno.isLoadingDetalle = false;
-          this.cdr.detectChanges();
-        },
-        error: (err) => {
-          this.notificationService.error('Error al cargar detalle del turno.');
-          turno.isLoadingDetalle = false;
-          this.cdr.detectChanges();
-        },
-      });
-    }
   }
 
   cancelarTurno(turnoId: number): void {
     if (!confirm('¿Estás seguro de que deseas cancelar (eliminar) este turno?')) {
       return;
     }
-
     this.turnoService.deleteTurno(turnoId).subscribe({
       next: () => {
         this.notificationService.success(`Turno ${turnoId} eliminado`);
-        this.cargarTurnos();
+        this.cargarTurnos(); 
       },
       error: (err) => {
         this.notificationService.error(`Error al eliminar el turno ${turnoId}:`, err);
       },
     });
   }
-
-
 }
