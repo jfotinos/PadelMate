@@ -73,6 +73,10 @@ export class Calendario implements OnInit {
     plugins: [dayGridPlugin, interactionPlugin],
     events: [],
     dateClick: (arg: any) => {
+      if (arg.dateStr < new Date().toISOString().split('T')[0]) {
+        this.notificationService.error('No se pueden seleccionar fechas pasadas.');
+        return;
+      }
       this.selectedDate = arg.dateStr;
       console.log("idClubSeleccionado", this.idClubSeleccionado);
 
