@@ -76,7 +76,7 @@ export class Admin {
   }
 
   ban(u: AdminUser) {
-    if (!confirm(`Deshabilitar al usuario ${u.email}?`)) {
+    if (!confirm(`¿Banear al usuario ${u.email}?`)) {
       return;
     }
     const prev = { ...u };
@@ -87,17 +87,17 @@ export class Admin {
     });
 
     this.api.banUser(u.id).subscribe({
-      next: (saved) => this.notif.success(`Usuario ${saved.email} deshabilitado correctamente.`),
+      next: (saved) => this.notif.success(`Usuario ${saved.email} baneado correctamente.`),
       error: (err) => {
         this.rollback(prev);
-        this.notif.error('No se pudo deshabilitar el usuario');
+        this.notif.error('No se pudo banear');
         console.error(err);
       },
     });
   }
 
   unban(u: AdminUser) {
-    if (!confirm(`¿Seguro que deseas habilitar al usuario ${u.email}?`)) {
+    if (!confirm(`¿Seguro que deseas desbanear al usuario ${u.email}?`)) {
       return;
     }
     const prev = { ...u };
@@ -105,10 +105,10 @@ export class Admin {
 
     this.api.unbanUser(u.id).subscribe({
       next: (saved) => {
-        this.notif.success(`Usuario ${saved.email} habilitado correctamente.`);
+        this.notif.success(`Usuario ${saved.email} desbaneado correctamente.`);
       },
       error: (err) => {
-        this.notif.error(err?.error?.message || 'Error desconocido al habilitar el usuario');
+        this.notif.error(err?.error?.message || 'Error desconocido al desbanear el usuario');
         this.optimisticUpdate(u.id, {
           isBanned: prev.isBanned,
           bannedReason: prev.bannedReason,
