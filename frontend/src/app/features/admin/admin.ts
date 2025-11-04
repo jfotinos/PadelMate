@@ -26,7 +26,7 @@ export class Admin {
   data = signal<AdminUsersPage | null>(null);
   error = signal<string | null>(null);
 
-  totalPages = computed(() => this.data()?.page ?? 1);
+  totalPages = computed(() => this.data()?.pages ?? 1);
 
   constructor() {
     effect(() => {
