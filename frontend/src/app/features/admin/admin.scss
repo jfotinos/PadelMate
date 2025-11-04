@@ -42,6 +42,13 @@
             border-color: v.$color-border;
         }
     }
+
+    .btn-pagination-custom {
+        @include m.button-variant($bg: v.$color-bg-dark,
+            $text: v.$color-text-light,
+            $bg-hover: v.$color-bg-hover );
+        font-weight: v.$font-weight-medium;
+    }
 }
 
 // 6. Panel de la Tabla

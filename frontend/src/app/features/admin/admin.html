@@ -54,17 +54,17 @@
 
           <td>
             <span class="badge" [ngClass]="u.isBanned ? 'badge-ocupado' : 'badge-libre'">
-              {{ u.isBanned ? 'Baneado' : 'Sin ban' }}
+              {{ u.isBanned ? 'Deshabilitado' : 'Habilitado' }}
             </span>
           </td>
 
           <td class="actions actions-center">
             <div class="button-group" style="display:flex; gap:.5rem; justify-content:center;">
               <button class="btn btn-primary-custom" type="button" (click)="ban(u)" *ngIf="!u.isBanned">
-                Banear
+                Deshabilitar
               </button>
-              <button class="btn btn-secondary-custom" type="button" (click)="unban(u)" *ngIf="u.isBanned">
-                Quitar ban
+              <button class="btn btn-primary-custom" type="button" (click)="unban(u)" *ngIf="u.isBanned">
+                Habilitar
               </button>
 
               <button class="btn btn-secondary-custom" type="button" (click)="deleteUser(u)">
@@ -87,9 +87,9 @@
     <footer style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center;">
       <span>Mostrando {{ d.items.length }} de {{ d.total }}</span>
       <div class="button-group" style="display:flex; gap:.5rem;">
-        <button class="btn btn-secondary-custom" (click)="prevPage()" [disabled]="page() <= 1">Anterior</button>
+        <button class="btn btn-pagination-custom" (click)="prevPage()" [disabled]="page() <= 1">Anterior</button>
         <span>Página {{ page() }} / {{ totalPages() }}</span>
-        <button class="btn btn-secondary-custom" (click)="nextPage()"
+        <button class="btn btn-pagination-custom" (click)="nextPage()"
           [disabled]="page() >= totalPages()">Siguiente</button>
       </div>
     </footer>
