@@ -6,6 +6,7 @@ import { Jugador } from '../jugador/entities/jugador.entity';
 import { DetalleTurnoService } from './service/detalle-turno.service';
 import { DetalleTurnoRepository } from './repository/detalle-turno.repository';
 import { DetalleTurnoController } from './controller/detalle-turno.controller';
+import { ReservaController } from './controller/reserva.controller';
 import { TurnoModule } from '../turno/turno.module';
 import { JugadorModule } from '../jugador/jugador.module';
 
@@ -16,7 +17,7 @@ import { JugadorModule } from '../jugador/jugador.module';
     JugadorModule,
   ],
   providers: [DetalleTurnoService, DetalleTurnoRepository],
-  controllers: [DetalleTurnoController],
+  controllers: [DetalleTurnoController, ReservaController],
   exports: [DetalleTurnoService],
 })
 export class ReservaModule { }

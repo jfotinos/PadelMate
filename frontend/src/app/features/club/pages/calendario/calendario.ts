@@ -10,6 +10,7 @@ import { ReservationTypeModalComponent } from '../../../../shared/components/mod
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../../../core/services/auth.service';
 import { NotificationService } from '../../../../core/services/notification.service';
+import { ProfileService } from '../../../../core/services/profile.service';
 import { TurnoService } from '../../../../services/turno.service';
 import { ReservaService } from '../../../../services/reserva.service';
 import { CreateTurnosDTO, TurnoDto, GetAllTurnosDTO, TurnoResponseDTO } from "../../../../services/turno.service";
@@ -104,12 +105,31 @@ export class Calendario implements OnInit {
     private reservaService: ReservaService,
     private authService: AuthService,
     private notificationService: NotificationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private profileService: ProfileService
   ) { }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      this.idClubSeleccionado = +params['idClub'];
+    // Primero obtenemos el perfil del usuario para obtener el idClub real
+    this.profileService.getMyProfile().subscribe({
+      next: (profile) => {
+        if (profile.rol === 'club' && profile.idClub) {
+          this.idClubSeleccionado = profile.idClub;
+          console.log('Club ID from profile:', this.idClubSeleccionado);
+        } else {
+          // Si es jugador, usamos el parámetro de la ruta
+          this.route.params.subscribe(params => {
+            this.idClubSeleccionado = +params['idClub'];
+            console.log('Club ID from route params:', this.idClubSeleccionado);
+          });
+        }
+      },
+      error: (err) => {
+        console.error('Error loading profile:', err);
+        this.route.params.subscribe(params => {
+          this.idClubSeleccionado = +params['idClub'];
+        });
+      }
     });
   }
 

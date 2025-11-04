@@ -4,6 +4,7 @@ import {
 import { Cancha } from 'src/modules/cancha/entity/cancha.entity';
 import { DetalleTurno } from 'src/modules/reserva/entities/reserva.entity';
 import { Jugador } from 'src/modules/jugador/entities/jugador.entity';
+import { Club } from 'src/modules/club/entity/club.entity';
 
 export enum TipoTurno {
   CERRADO = 'cerrado',
@@ -41,9 +42,19 @@ export class Turno {
   @Column({ type: 'int', name: 'id_usuario' })
   idUsuario: number;
 
-  @ManyToOne(() => Jugador, { nullable: true })
-  @JoinColumn({ name: 'id_usuario', referencedColumnName: 'idUsuario' })
-  jugador: Jugador;
+  @ManyToOne(() => Jugador, { nullable: true, createForeignKeyConstraints: false })
+  @JoinColumn({ 
+    name: 'id_usuario', 
+    referencedColumnName: 'idUsuario'
+  })
+  jugador?: Jugador;
+
+  @ManyToOne(() => Club, { nullable: true, createForeignKeyConstraints: false })
+  @JoinColumn({ 
+    name: 'id_usuario', 
+    referencedColumnName: 'idUsuario'
+  })
+  club?: Club;
 
   @OneToMany(() => DetalleTurno, (detalle) => detalle.turno)
   detalles: DetalleTurno[];

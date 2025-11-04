@@ -142,7 +142,20 @@ export class TurnoService {
         );
       }
 
+      // Determinar el idUsuario correcto según el rol
+      let idUsuarioParaTurno = idUsuario;
+      
+      if (user.rol === UserRole.JUGADOR) {
+        // Para jugadores, buscar su perfil y usar Jugador.idUsuario
+        const jugador = await this.jugadorService.findByUsuarioId(idUsuario);
+        if (!jugador) {
+          throw new NotFoundException('No se encontró el perfil de jugador para el usuario');
+        }
+        idUsuarioParaTurno = jugador.idUsuario;
+      }
+
       const tipoTurno: TipoTurno = user.rol == UserRole.CLUB ? TipoTurno.CERRADO : (tipo || TipoTurno.CERRADO);
+      
       const nuevoTurno = await this.turnoRepository.create({
         idCancha,
         fecha,
@@ -150,11 +163,11 @@ export class TurnoService {
         horaFin,
         tipo: tipoTurno,
         slotsTotal: slotsTotal || 4,
-        idUsuario,
+        idUsuario: idUsuarioParaTurno,
       });
 
       if (user.rol === UserRole.JUGADOR) {
-        const jugador = await this.jugadorService.findOneById(idUsuario);
+        const jugador = await this.jugadorService.findByUsuarioId(idUsuario);
         if (!jugador) {
           throw new NotFoundException('No se encontró el perfil de jugador para el usuario');
         }

@@ -189,11 +189,9 @@ export class TurnoRepository {
         estado: r.estado,
       }));
 
-      // console.log(formatted);
       return formatted;
 
     } catch (error) {
-      console.error(error);
       throw new InternalServerErrorException('Error al obtener los turnos por club y fecha');
     }
   }
@@ -242,7 +240,7 @@ export class TurnoRepository {
         where: {
           idUsuario: idUsuario,
         },
-        relations: ['cancha', 'cancha.club', 'jugador'],
+        relations: ['cancha', 'cancha.club', 'jugador', 'club'],
         order: {
           fecha: 'DESC',
           horaInicio: 'DESC',

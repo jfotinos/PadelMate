@@ -87,9 +87,15 @@ export class ProfileController {
       ...turno,
       owner: turno.jugador ? {
         id: turno.jugador.id,
-        nombre: turno.jugador.nombre
+        nombre: turno.jugador.nombre,
+        tipo: 'jugador'
+      } : turno.club ? {
+        id: turno.club.id,
+        nombre: turno.club.nombreClub,
+        tipo: 'club'
       } : undefined,
-      jugador: undefined
+      jugador: undefined,
+      club: undefined
     }));
   }
 }

@@ -79,6 +79,9 @@ export class ResponseDetalleTurnoDto {
                 owner: detalle.turno.jugador ? {
                     id: detalle.turno.jugador.id,
                     nombre: detalle.turno.jugador.nombre,
+                } : detalle.turno.club ? {
+                    id: detalle.turno.club.id,
+                    nombre: detalle.turno.club.nombreClub,
                 } : undefined,
                 cancha: detalle.turno.cancha ? {
                     id: detalle.turno.cancha.id,

@@ -131,4 +131,47 @@ export class DetalleTurnoService {
             estado
         });
     }
+
+    async getProximaReserva(idUsuario: number): Promise<any> {
+        // Buscar el jugador del usuario autenticado
+        const jugador = await this.jugadorRepository.findOne({
+            where: { idUsuario }
+        });
+
+        if (!jugador) {
+            return null;
+        }
+
+        // Buscar los detalles aceptados del jugador con relaciones
+        const detalles = await this.detalleRepository.findByJugadorId(jugador.id);
+        
+        // Filtrar solo los aceptados y ordenar por fecha/hora más próxima
+        const now = new Date();
+        const proximoDetalle = detalles
+            .filter(d => d.estado === EstadoDetalle.SELECCIONADO && d.turno)
+            .filter(d => {
+                const fechaTurno = new Date(`${d.turno.fecha}T${d.turno.horaInicio}`);
+                return fechaTurno > now;
+            })
+            .sort((a, b) => {
+                const fechaA = new Date(`${a.turno.fecha}T${a.turno.horaInicio}`);
+                const fechaB = new Date(`${b.turno.fecha}T${b.turno.horaInicio}`);
+                return fechaA.getTime() - fechaB.getTime();
+            })[0];
+
+        if (!proximoDetalle || !proximoDetalle.turno || !proximoDetalle.turno.cancha) {
+            return null;
+        }
+
+        const turno = proximoDetalle.turno;
+        const cancha = turno.cancha;
+        const club = cancha.club;
+
+        return {
+            club: club ? club.nombreClub : 'Club desconocido',
+            cancha: cancha.nombre,
+            fecha: turno.fecha,
+            hora: `${turno.horaInicio.substring(0, 5)} - ${turno.horaFin.substring(0, 5)}`
+        };
+    }
 }

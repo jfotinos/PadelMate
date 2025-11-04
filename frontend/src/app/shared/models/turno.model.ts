@@ -20,6 +20,7 @@ export interface TurnoAbierto {
   owner: {
     id: number;
     nombre: string;
+    tipo?: 'jugador' | 'club';
   };
 }
 
@@ -80,6 +81,7 @@ export interface Turno {
   owner?: {
     id: number;
     nombre: string;
+    tipo?: 'jugador' | 'club';
   };
 }
 
