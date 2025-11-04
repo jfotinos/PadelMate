@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, afterNextRender } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component, computed, inject, signal, OnInit, OnDestroy } from '@angular/core';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { DonutStats } from './ui/donut-stats/donut-stats';
 import { HomePlayerService } from '../home-player.service';
 import { TurnoAbiertoService } from '../services/turno-abierto.service';
@@ -10,6 +12,7 @@ import { JugadorMe, ProximaReserva, StatsJugador } from '../../../../shared/mode
 import { TurnoCardComponent } from './ui/turno-card/turno-card';
 import { TurnosModalComponent } from './ui/turnos-modal/turnos-modal';
 import { NotificationService } from '../../../../core/services/notification.service';
+import { TurnoEventsService } from '../../../../core/services/turno-events.service';
 
 @Component({
   selector: 'app-home-player',
@@ -18,10 +21,13 @@ import { NotificationService } from '../../../../core/services/notification.serv
   templateUrl: './home-player.html',
   styleUrl: './home-player.scss',
 })
-export class HomePlayer {
+export class HomePlayer implements OnInit, OnDestroy {
   private api = inject(HomePlayerService);
   private turnoService = inject(TurnoAbiertoService);
   private notif = inject(NotificationService);
+  private router = inject(Router);
+  private turnoEvents = inject(TurnoEventsService);
+  private subscriptions = new Subscription();
 
   cargando = signal(true);
   cargandoTurnos = signal(false);
@@ -46,11 +52,28 @@ export class HomePlayer {
       : `Buenas noches, ${nombre}`;
   });
 
-  constructor() {
-    afterNextRender(() => {
-      this.load();
+  ngOnInit() {
+    this.load();
+    this.loadTurnosAbiertos();
+    
+    // Recargar turnos abiertos al ir al home
+    const navSub = this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        if (event.url === '/home' || event.url === '/jugador/home') {
+          this.loadTurnosAbiertos();
+        }
+      });
+    const eventSub = this.turnoEvents.solicitudActualizada$.subscribe((turnoId) => {
       this.loadTurnosAbiertos();
     });
+    
+    this.subscriptions.add(navSub);
+    this.subscriptions.add(eventSub);
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.unsubscribe();
   }
 
   load() {

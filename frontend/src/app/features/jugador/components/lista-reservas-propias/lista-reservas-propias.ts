@@ -4,6 +4,7 @@ import { Turno, DetalleTurno } from '../../../../shared/models/turno.model';
 import { SolicitudesTurnoModalComponent } from '../solicitudes-turno-modal/solicitudes-turno-modal';
 import { ReservaService } from '../../../../services/reserva.service';
 import { NotificationService } from '../../../../core/services/notification.service';
+import { TurnoEventsService } from '../../../../core/services/turno-events.service';
 
 @Component({
   selector: 'app-lista-reservas-propias',
@@ -16,6 +17,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
 export class ListaReservasPropiasComponent {
   private reservaService = inject(ReservaService);
   private notif = inject(NotificationService);
+  private turnoEvents = inject(TurnoEventsService);
 
   @Input() reservasFuturas: Turno[] = [];
   @Input() reservasPasadas: Turno[] = [];
@@ -65,6 +67,11 @@ export class ListaReservasPropiasComponent {
         );
         this.procesandoAccion.set(false);
         this.solicitudActualizada.emit();
+
+        const turno = this.turnoActual();
+        if (turno) {
+          this.turnoEvents.notificarSolicitudActualizada(turno.id);
+        }
       },
       error: (err) => {
         console.error('Error al aceptar solicitud:', err);
@@ -85,6 +92,11 @@ export class ListaReservasPropiasComponent {
         );
         this.procesandoAccion.set(false);
         this.solicitudActualizada.emit();
+
+        const turno = this.turnoActual();
+        if (turno) {
+          this.turnoEvents.notificarSolicitudActualizada(turno.id);
+        }
       },
       error: (err) => {
         console.error('Error al rechazar solicitud:', err);

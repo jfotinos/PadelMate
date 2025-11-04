@@ -69,7 +69,8 @@ export class TurnoAbiertoService {
         horaFin: t.horaFin,
         tipo: t.tipo,
         slotsTotal: t.slotsTotal || 4,
-        slotsOcupados: t.detalles?.filter((d: any) => d.estado === 'seleccionado').length || 0,
+        // Contamos los jugadores seleccionados + 1 (el owner)
+        slotsOcupados: (t.detalles?.filter((d: any) => d.estado === 'seleccionado').length || 0) + 1,
         cancha: {
           id: t.cancha?.id || t.idCancha,
           nombre: t.cancha?.nombre || `Cancha ${t.idCancha}`,

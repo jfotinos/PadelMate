@@ -172,11 +172,12 @@ export class TurnoService {
           throw new NotFoundException('No se encontró el perfil de jugador para el usuario');
         }
 
+        // Crear DetalleTurno para el owner con estado SELECCIONADO
         await this.detalleTurnoService.createDetalleTurno(
           nuevoTurno.id,
           jugador.id,
           new Date(),
-          EstadoDetalle.CONFIRMADO,
+          EstadoDetalle.SELECCIONADO,
         );
       }
 
