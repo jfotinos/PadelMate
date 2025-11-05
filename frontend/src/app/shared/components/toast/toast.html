@@ -1,0 +1,13 @@
+<div class="toast-container" aria-live="polite" aria-atomic="true">
+    @for (t of toasts; track t.id) {
+      <div class="toast" [ngClass]="t.type" (mouseenter)="pause(t.id)" (mouseleave)="resume(t.id)">
+          <div class="toast-body">
+              @if (t.title) {
+                <strong>{{ t.title }}</strong>
+              }
+              <div class="toast-message">{{ t.message }}</div>
+          </div>
+          <button class="toast-close" (click)="close(t.id)" aria-label="Cerrar">✕</button>
+      </div>
+    }
+</div>

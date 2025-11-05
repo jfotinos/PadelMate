@@ -1,0 +1,15 @@
+/* =========================================================================
+   ARCHIVO PRINCIPAL DE ESTILOS (styles.scss)
+   ========================================================================= */
+
+// 1. Configuración global (Variables)
+// (todo depende de esto)
+@use './styles/variables' as v;
+
+// 2. Importo la base y la tipografía
+// (Estos se aplican globalmente)
+@use './styles/base';
+@use './styles/typography';
+
+// 3. Importa los mixins si necesitas usarlos aquí
+// @use 'src/styles/mixins' as m;

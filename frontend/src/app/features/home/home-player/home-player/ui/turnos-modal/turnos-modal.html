@@ -1,0 +1,82 @@
+@if (visible) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="modal-title">Todos los Turnos Abiertos</h2>
+        <button class="close-btn" (click)="onClose()" aria-label="Cerrar">
+          <span>✕</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        @if (turnos.length === 0) {
+          <div class="empty-state">
+            <div class="empty-icon">🎾</div>
+            <h3>No hay turnos disponibles</h3>
+            <p>No se encontraron turnos abiertos en tu zona para los próximos días</p>
+          </div>
+        } @else {
+          <div class="turnos-grid">
+            @for (turno of turnosPaginados; track turno.id) {
+              <app-turno-card 
+                [turno]="turno" 
+                (unirse)="onUnirse($event)">
+              </app-turno-card>
+            }
+          </div>
+
+          @if (totalPaginas > 1) {
+            <div class="pagination">
+              <button 
+                class="pagination-btn" 
+                [disabled]="paginaActual === 1"
+                (click)="cambiarPagina(paginaActual - 1)"
+                aria-label="Página anterior">
+                ‹
+              </button>
+
+              @if (paginasVisibles[0] > 1) {
+                <button 
+                  class="pagination-btn" 
+                  (click)="cambiarPagina(1)">
+                  1
+                </button>
+                @if (paginasVisibles[0] > 2) {
+                  <span class="pagination-ellipsis">...</span>
+                }
+              }
+
+              @for (pagina of paginasVisibles; track pagina) {
+                <button 
+                  class="pagination-btn" 
+                  [class.active]="pagina === paginaActual"
+                  (click)="cambiarPagina(pagina)">
+                  {{ pagina }}
+                </button>
+              }
+
+              @if (paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
+                @if (paginasVisibles[paginasVisibles.length - 1] < totalPaginas - 1) {
+                  <span class="pagination-ellipsis">...</span>
+                }
+                <button 
+                  class="pagination-btn" 
+                  (click)="cambiarPagina(totalPaginas)">
+                  {{ totalPaginas }}
+                </button>
+              }
+
+              <button 
+                class="pagination-btn" 
+                [disabled]="paginaActual === totalPaginas"
+                (click)="cambiarPagina(paginaActual + 1)"
+                aria-label="Página siguiente">
+                ›
+              </button>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}

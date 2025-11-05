@@ -1,0 +1,239 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-xl;
+}
+
+.welcome {
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg); // 20px, 16px
+  background: v.$color-bg-panel-alt;
+  box-shadow: v.$box-shadow-medium;
+  
+  h1 {
+    margin: 0 0 v.$spacing-xs 0;
+    font-weight: v.$font-weight-black;
+  }
+  p {
+    margin: 0;
+    color: v.$color-text-muted;
+  }
+}
+
+// 5. Paneles (Cards)
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: v.$spacing-lg;
+}
+
+.card {
+  @include m.panel-base($padding: v.$spacing-lg, $radius: v.$border-radius-lg); // 18px, 16px
+  box-shadow: v.$box-shadow-medium;
+  
+  h3 {
+    margin: 0 0 v.$spacing-md 0;
+    font-weight: v.$font-weight-black;
+    color: v.$color-text-light;
+  }
+  p {
+    margin: v.$spacing-xs 0;
+    color: v.$color-text-light;
+  }
+}
+
+.muted {
+  color: v.$color-text-muted;
+}
+
+// 6. Botones
+.btn-accent {
+  @include m.button-base($padding: v.$spacing-sm, $radius: v.$border-radius-md); // 12px
+  @include m.button-variant(
+    $bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-primary-light
+  );
+  margin-top: v.$spacing-md;
+  font-weight: v.$font-weight-black;
+}
+
+// 7. Estadísticas
+.stats {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: v.$spacing-lg;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$spacing-sm;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: v.$spacing-xs 0;
+  border-bottom: none;
+  color: v.$color-text-light;
+}
+
+.list span {
+  color: v.$color-text-light;
+}
+
+.list b {
+  color: v.$color-accent;
+}
+
+.streak {
+  color: v.$color-accent;
+  text-decoration: underline;
+  font-weight: v.$font-weight-black;
+}
+
+// 8. Sección de Turnos
+.turnos-section {
+  margin-top: v.$spacing-sm;
+
+  .section-header {
+    margin-bottom: v.$spacing-lg;
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: v.$font-weight-bold;
+      margin-bottom: v.$spacing-sm;
+      display: flex;
+      align-items: center;
+      gap: v.$spacing-sm;
+    }
+    .section-subtitle {
+      color: v.$color-text-muted;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+  }
+
+  // Estados de Carga / Vacío
+  .turnos-loading,
+  .turnos-empty {
+    @include m.panel-base($padding: v.$spacing-xxl v.$spacing-xl, $radius: v.$border-radius-lg);
+    text-align: center;
+    border: 1px solid v.$color-border-light;
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(v.$color-accent, 0.2);
+      border-top-color: v.$color-accent;
+      border-radius: v.$border-radius-circle;
+      animation: spin 1s linear infinite;
+      margin: 0 auto v.$spacing-md;
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: v.$spacing-md;
+      opacity: 0.5;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: v.$spacing-sm;
+    }
+    p {
+      color: v.$color-text-muted;
+      font-size: 0.95rem;
+    }
+  }
+
+  .turnos-top3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: v.$spacing-lg;
+    margin-bottom: v.$spacing-lg;
+  }
+
+  // Botón "Ver más"
+  .ver-mas-container {
+    display: flex;
+    justify-content: center;
+    margin-top: v.$spacing-lg;
+  }
+
+  .btn-ver-mas {
+    background: transparent;
+    border: none;
+    padding: v.$spacing-md v.$spacing-xl;
+    padding-top: 0;
+    color: white;
+    font-weight: v.$font-weight-medium;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-sm;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    .arrow {
+      font-size: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      color: v.$color-accent;
+      
+      .arrow {
+        transform: translateX(4px);
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// 9. Spinner de Carga de Página
+.loading {
+  min-height: 60vh;
+  @include m.flex-center();
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: v.$border-radius-circle;
+  border: 3px solid v.$color-border;
+  border-top-color: v.$color-accent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// 10. Responsive
+@include m.breakpoint-down(m.$bp-lg) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@include m.breakpoint-down(m.$bp-md) {
+  .turnos-top3 {
+    grid-template-columns: 1fr;
+  }
+}

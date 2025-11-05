@@ -1,0 +1,197 @@
+
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.layout {
+    min-height: 100vh;
+    display: flex;
+}
+
+.main {
+    flex: 1;
+    padding: v.$spacing-xl;
+}
+
+// 5. Estilo base para todos los paneles
+.card {
+  @include m.panel-base($padding: 0, $radius: v.$border-radius-lg);
+  background: v.$color-bg-panel-alt;
+  border: 1px solid v.$color-border-light;
+}
+
+.elev {
+    box-shadow: 0 0 0 1px v.$color-border-light inset;
+}
+
+// 6. Panel Hero
+.hero {
+    max-width: v.$layout-max-width;
+    margin: 0 auto;
+    padding: v.$spacing-lg;
+
+    .hero-title h1 {
+        font-size: 28px;
+        font-weight: v.$font-weight-black;
+        letter-spacing: -0.02em;
+        color: v.$color-text-light;
+    }
+
+    .muted {
+        color: v.$color-text-muted;
+        margin-top: v.$spacing-xs;
+    }
+
+    .hero-stats {
+        margin-top: v.$spacing-lg;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: v.$spacing-md;
+
+        .stat {
+            @include m.panel-base(
+              $padding: v.$spacing-md,
+              $radius: v.$border-radius-md 
+            );
+            background: v.$color-bg-panel;
+            border: 1px solid v.$color-border-light;
+
+            .stat-label {
+                color: v.$color-text-muted;
+                font-size: v.$font-size-sm; 
+            }
+
+            .stat-value {
+                color: v.$color-primary;
+                font-size: 36px;
+                font-weight: v.$font-weight-black;
+                margin-top: v.$spacing-xs;
+            }
+        }
+    }
+}
+
+// 7. Grid principal
+.grid {
+    max-width: v.$layout-max-width;
+    margin: v.$spacing-lg auto 0; 
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: v.$spacing-md;
+
+    @include m.breakpoint-down(1100px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// 8. Panel de Lista
+.panel {
+    padding: v.$spacing-lg;
+
+    .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        h2 {
+            font-size: 20px;
+            font-weight: v.$font-weight-black;
+            color: v.$color-text-light;
+        }
+
+        .link {
+            border: none;
+            background: transparent;
+            color: v.$color-primary;
+            font-weight: v.$font-weight-bold;
+            cursor: pointer;
+            font-size: v.$font-size-sm;
+            &:hover { text-decoration: underline; }
+        }
+    }
+
+    .list {
+        margin-top: v.$spacing-md;
+        display: flex;
+        flex-direction: column;
+        gap: v.$border-radius-md;
+
+        .list-item {
+            width: 100%;
+            text-align: left;
+            background: v.$color-bg-panel;
+            border: 1px solid v.$color-border-light;
+            border-radius: v.$border-radius-md;
+            padding: v.$spacing-sm v.$spacing-md;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: .2s ease border, .2s ease background;
+
+            &:hover {
+                background: v.$color-bg-hover;
+                border-color: v.$color-border-light;
+            }
+
+            .li-title {
+                font-weight: v.$font-weight-bold;
+                color: v.$color-text-light;
+            }
+            .li-sub {
+                color: v.$color-text-muted; 
+                font-size: v.$font-size-sm;
+                margin-top: v.$spacing-xs;
+            }
+            .arrow {
+                display: inline-block;
+                padding: v.$spacing-sm;
+                border: 1px solid v.$color-border-light;
+                border-radius: v.$border-radius-pill;
+                background-color: v.$color-primary;
+            }
+        }
+    }
+}
+
+// 9. Panel de Acciones Rápidas
+.quick {
+    padding: v.$spacing-lg;
+
+    h3 {
+        font-size: 18px;
+        font-weight: v.$font-weight-black;
+        color: v.$color-text-light;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        @include m.button-base(
+            $padding: v.$spacing-md,
+            $radius: v.$border-radius-md
+        );
+        width: 100%;
+        gap: v.$spacing-sm;
+        font-weight: v.$font-weight-black;
+        margin-top: v.$spacing-md;
+    }
+
+    .btn-primary {
+        @include m.button-variant(
+            $bg: v.$color-primary,
+            $text: v.$color-bg-dark,
+            $bg-hover: v.$color-primary-light
+        );
+        border: none;
+
+        .plus { font-size: 20px; }
+        .btn-text { line-height: 1.1; text-align: center; }
+    }
+
+    .btn-secondary {
+        background: v.$color-bg-panel-alt;
+        color: v.$color-text-light;
+        border: 1px solid v.$color-border-light;
+
+        &:hover { border-color: v.$color-border-light; }
+    }
+}

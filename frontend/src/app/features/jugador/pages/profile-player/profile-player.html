@@ -1,0 +1,85 @@
+<div class="perfil-container" *ngIf="!isLoading; else loadingTemplate">
+
+  <div class="player-header">
+    <div class="profile-avatar">
+      <img *ngIf="f['fotoPerfil'].value; else defaultAvatar" [src]="f['fotoPerfil'].value" alt="Foto de perfil">
+      <ng-template #defaultAvatar>
+        <fa-icon [icon]="faUserCircle"></fa-icon>
+      </ng-template>
+    </div>
+    <div class="profile-info">
+      <h2>{{ f['nombreJugador'].value || 'Nombre de Jugador' }}</h2>
+      <p class="email-display">{{ f['email'].value }}</p>
+      <app-calificacion-estrellas [maxPuntuacion]="5" [puntuacion]="puntuacion" [editable]="false">
+      </app-calificacion-estrellas>
+    </div>
+    <button class="edit-btn" *ngIf="!isEditMode" (click)="toggleEditMode()">
+      <fa-icon [icon]="faPencilAlt"></fa-icon>
+      <span>Editar Perfil</span>
+    </button>
+  </div>
+
+  <form [formGroup]="playerForm" (ngSubmit)="onSubmit()">
+    <fieldset [disabled]="!isEditMode">
+
+      <div class="form-section">
+        <h3>Información Personal</h3>
+        <div class="form-row">
+          <div class="form-group form-group-half">
+            <label for="nombreJugador">Nombre Completo</label>
+            <input type="text" id="nombreJugador" formControlName="nombreJugador" placeholder="Ej: Juan Pérez">
+            <div *ngIf="f['nombreJugador'].touched && f['nombreJugador'].errors" class="validation-message">
+              <span *ngIf="f['nombreJugador'].errors?.['required']">El nombre es obligatorio.</span>
+              <span *ngIf="f['nombreJugador'].errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+            </div>
+          </div>
+          <div class="form-group form-group-half">
+            <label for="telefonoJugador">Teléfono</label>
+            <input type="tel" id="telefonoJugador" formControlName="telefonoJugador" placeholder="+54 351 1234567">
+            <div *ngIf="f['telefonoJugador'].touched && f['telefonoJugador'].errors" class="validation-message">
+              <span *ngIf="f['telefonoJugador'].errors?.['pattern']">Formato de teléfono no válido.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Información de Juego</h3>
+        <div class="form-row">
+          <div class="form-group form-group-half">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" formControlName="categoria">
+              <option value="" disabled>Selecciona tu categoría</option>
+              <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+          <div class="form-group form-group-half">
+            <label for="posicion">Posición Preferida</label>
+            <select id="posicion" formControlName="posicion">
+              <option value="" disabled>Selecciona tu posición</option>
+              <option *ngFor="let pos of posiciones" [value]="pos">{{ pos }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="action-buttons" *ngIf="isEditMode">
+      <button type="button" class="cancel-btn" (click)="cancelEdit()">
+        <fa-icon [icon]="faTimes"></fa-icon>
+        <span>Cancelar</span>
+      </button>
+      <button type="submit" class="submit-btn" [disabled]="playerForm.invalid || isLoading">
+        <fa-icon [icon]="isLoading ? faSpinner : faSave" [class.fa-spin]="isLoading"></fa-icon>
+        <span>{{ isLoading ? 'Guardando...' : 'Guardar Cambios' }}</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <fa-icon [icon]="faSpinner" class="fa-spin" size="3x"></fa-icon>
+    <p>Cargando perfil...</p>
+  </div>
+</ng-template>

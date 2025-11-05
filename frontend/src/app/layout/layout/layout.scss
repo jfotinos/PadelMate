@@ -1,0 +1,34 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+
+.app-layout-wrapper {
+  min-height: 100vh;
+  padding-left: v.$layout-sidebar-width;
+  background-color: v.$color-bg-dark;
+}
+
+// Contenedor principal de la página (MAIN)
+.main-content {
+  flex-grow: 1;
+  width: 100%;
+  padding: v.$spacing-lg;
+  padding-bottom: 0;
+  padding-top: 1rem;
+}
+
+
+// =========================================================================
+// RESPONSIVE: Adaptación a Móviles (Menor a 768px)
+// =========================================================================
+@include m.breakpoint-down(m.$bp-md) {
+  .app-layout-wrapper {
+    padding-left: 0;
+    padding-top: 4rem;
+  }
+
+  .main-content {
+    padding: v.$spacing-md;
+    padding-bottom: 0;
+  }
+}

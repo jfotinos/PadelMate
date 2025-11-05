@@ -1,0 +1,82 @@
+<div class="container">
+  <h2>Gestión de Canchas</h2>
+
+  <!-- Formulario Crear Cancha -->
+  <form [formGroup]="formCancha" (ngSubmit)="createCancha()">
+
+    <!-- Nombre -->
+    <div class="form-group">
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" type="text" formControlName="nombre" placeholder="Ej: Cancha 1" />
+      <small *ngIf="formCancha.get('nombre')?.invalid && formCancha.get('nombre')?.touched" class="error">
+        El nombre es obligatorio y debe tener como máximo 100 caracteres.
+      </small>
+    </div>
+
+    <!-- Tipo -->
+    <div class="form-group">
+      <label for="tipo">Tipo:</label>
+      <select id="tipo" formControlName="tipo">
+        <option value="">Seleccioná el tipo de cancha</option>
+        <option value="Césped sintético verde">Césped sintético verde</option>
+        <option value="Césped sintético azul">Césped sintético azul</option>
+        <option value="Césped monofilamento">Césped monofilamento</option>
+        <option value="Cemento">Cemento</option>
+        <option value="Hormigón pulido">Hormigón pulido</option>
+        <option value="Panorámica">Panorámica</option>
+        <option value="Semi panorámica">Semi panorámica</option>
+        <option value="Muro">Muro</option>
+        <option value="Mixta">Mixta</option>
+        <option value="Indoor">Indoor</option>
+        <option value="Outdoor">Outdoor</option>
+      </select>
+      <small *ngIf="formCancha.get('tipo')?.invalid && formCancha.get('tipo')?.touched" class="error">
+        Seleccioná un tipo de cancha válido.
+      </small>
+    </div>
+
+    <!-- Botón Crear -->
+    <button type="submit" [disabled]="formCancha.invalid || loading">
+      {{ loading ? 'Creando...' : 'Crear Cancha' }}
+    </button>
+  </form>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <hr />
+
+  <!-- Listado de canchas -->
+  <h3>Listado de Canchas</h3>
+
+  <!-- Debug: mostrar datos crudos -->
+  <!-- <pre>{{ canchas | json }}</pre> -->
+
+  <table>
+    <thead>
+      <tr>
+        <th>N° Cancha</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cancha of canchas; trackBy: trackById">
+        <td>{{ cancha.id }}</td>
+        <td>{{ cancha.nombre }}</td>
+        <td>{{ cancha.tipo || '-' }}</td>
+        <td>
+          <button type="button" (click)="deleteCancha(cancha.id)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+
+      <!-- Mensaje si no hay canchas -->
+      <tr *ngIf="canchas.length === 0">
+        <td colspan="4" class="no-data">No hay canchas registradas</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,68 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.cancha-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.cancha-card {
+    display: flex;
+    align-items: flex-start;
+    background-color: v.$color-bg-panel;
+    border-radius: v.$border-radius-md;
+    box-shadow: v.$box-shadow-soft;
+    color: v.$color-text-alt;
+    padding: 25px 25px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.cancha-img {
+    border-radius: v.$border-radius-md;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.cancha-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.cancha-info h3 {
+    font-weight: v.$font-weight-bold;
+    color: v.$color-text-light;
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+}
+
+.cancha-info .direccion {
+    color: v.$color-text-muted;
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+}
+
+.reservar-btn {
+    @include m.button-base(
+        $padding: 5px 12px,
+        $radius: v.$border-radius-xl
+    );
+    @include m.button-variant(
+        $bg: v.$color-primary,
+        $text: v.$color-bg-dark,
+        $bg-hover: v.$color-primary-light
+    );
+    
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75em;
+    align-self: flex-start;
+}

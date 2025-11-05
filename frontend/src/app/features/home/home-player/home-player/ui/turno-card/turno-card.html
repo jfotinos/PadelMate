@@ -1,0 +1,53 @@
+<div class="turno-card" [class.compact]="compact">
+  <div class="header">
+    <div class="club-info">
+      @if (turno.club.imagen) {
+        <img [src]="turno.club.imagen" [alt]="turno.club.nombreClub" class="club-logo" />
+      } @else {
+        <div class="club-logo placeholder">🎾</div>
+      }
+      <div class="club-details">
+        <h4 class="club-name">{{ turno.club.nombreClub }}</h4>
+        <p class="club-address">{{ turno.club.direccion }}</p>
+      </div>
+    </div>
+    
+    <div class="slots-badge" [class.full]="slotsDisponibles === 0" [class.almost-full]="slotsDisponibles === 1">
+      <span class="slots-number">{{ slotsDisponibles }}</span>
+      <span class="slots-label">{{ slotsDisponibles === 1 ? 'lugar' : 'lugares' }}</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="info-row">
+      <div class="info-item">
+        <span class="icon">📅</span>
+        <span class="label">{{ fechaFormateada }}</span>
+      </div>
+      <div class="info-item">
+        <span class="icon">⏰</span>
+        <span class="label">{{ horaFormateada }}</span>
+      </div>
+      <div class="info-item">
+        <span class="icon">🏟️</span>
+        <span class="label">{{ turno.cancha.nombre }}</span>
+      </div>
+    </div>
+
+    @if (!compact) {
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="porcentajeOcupacion"></div>
+      </div>
+      <p class="progress-text">{{ slotsOcupadosDisplay }} de {{ slotsTotalDisplay }} jugadores confirmados</p>
+    }
+  </div>
+
+  <div class="footer">
+    <button 
+      class="btn-unirse" 
+      [disabled]="slotsDisponibles === 0"
+      (click)="onUnirse()">
+      {{ slotsDisponibles === 0 ? 'Completo' : 'Solicitar Unirse' }}
+    </button>
+  </div>
+</div>

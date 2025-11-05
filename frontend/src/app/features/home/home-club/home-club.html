@@ -1,0 +1,60 @@
+<div class="layout">
+    <main class="main">
+        <section class="hero card">
+            <div class="hero-title">
+                <h1>{{ clubNombre }}</h1>
+                <p class="muted">Resumen del día</p>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat card elev">
+                    <span class="stat-label">Reservas de Hoy</span>
+                    <span class="stat-value">{{ reservasHoy }}</span>
+                </div>
+
+                <div class="stat card elev">
+                    <span class="stat-label">Canchas Disponibles</span>
+                    <span class="stat-value">{{ canchasDisponibles }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="panel card">
+                <div class="panel-head">
+                    <h2>Próximas Reservas</h2>
+                    <button class="link" (click)="verTodas()">Ver Todas las Reservas</button>
+                </div>
+
+                <div class="list">
+                    <button class="list-item" *ngFor="let r of proximasReservas">
+                        <div class="li-left">
+                            <div class="li-title">{{ r.hora }} - {{ r.nombre }}</div>
+                            <div class="li-sub"> {{ r.cancha }} </div>
+                        </div>
+                        <div class="li-right">
+                            <span class="arrow">➜</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <aside class="quick card">
+                <h3>Acciones Rápidas</h3>
+
+                <button class="btn-primary" (click)="cargarTurnoManual()">
+                    <span class="plus">＋</span>
+                    <span class="btn-text">
+                        Cargar Nuevo Turno <br />
+                        Manualmente
+                    </span>
+                </button>
+
+                <button class="btn-secondary" (click)="cargaMasiva()">
+                    <span class="cal">🗓️</span>
+                    <span class="btn-text">Carga de Turnos Masiva</span>
+                </button>
+            </aside>
+        </section>
+    </main>
+</div>

@@ -1,0 +1,12 @@
+<div class="container py-4 px-4">
+    <!-- Título -->
+    <div class="cancha-title fs-4 fw-bold mb-4">
+        Clubes Disponibles
+    </div>
+
+    <!-- Lista de clubes adaptativa -->
+    <div class="cancha-list d-flex flex-column gap-4 w-100">
+        <app-cancha-card *ngFor="let club of clubs" [club]="club">
+        </app-cancha-card>
+    </div>
+</div>

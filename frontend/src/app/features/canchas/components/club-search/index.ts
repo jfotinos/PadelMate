@@ -1,0 +1,1 @@
+export * from './club-search.component';

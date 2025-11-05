@@ -1,0 +1,37 @@
+<div class="gestion-turnos-container">
+
+  <div *ngIf="isLoading; else content" class="loading-container">
+    <fa-icon [icon]="faSpinner" class="fa-spin" size="3x"></fa-icon>
+    <p>Cargando turnos...</p>
+  </div>
+
+  <ng-template #content>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row">
+      <h1 class="title mb-3 mb-md-0">Gestión de Turnos</h1>
+
+      <div class="filtro-fecha me-3">
+        <label for="filtroFechaInput" class="form-label me-2">Seleccionar Fecha:</label>
+        <input
+          type="date"
+          class="form-control"
+          id="filtroFechaInput"
+          [(ngModel)]="fechaFiltro"
+          (change)="cargarTurnos()"
+        >
+      </div>
+
+      <div class="button-group d-flex flex-column flex-sm-row">
+        <button class="btn btn-primary-custom" (click)="navigateToNewTurno()">Cargar nuevo turno manual</button>
+      </div>
+    </div>
+
+    <app-tabla-turnos
+      [turnos]="turnos"
+      (onToggleDetalle)="toggleDetalle($event)"
+      (onCancelarTurno)="cancelarTurno($event)">
+    </app-tabla-turnos>
+
+  </ng-template>
+
+</div>

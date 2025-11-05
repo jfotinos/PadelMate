@@ -1,0 +1,202 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+$home-glow-shadow: 0 6px 16px rgba(v.$color-accent, 0.4);
+
+.page {
+  width: 100%;
+  max-width: v.$layout-max-width;
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  background: v.$color-bg-dark;
+  color: v.$spacing-lg;
+  border: none;
+  padding: v.$spacing-xl v.$spacing-xl 0 v.$spacing-xl;
+}
+
+.navbar-toggler {
+  border: none;
+  background: transparent;
+}
+
+.navbar-toggler-icon {
+  $icon-color: #{v.$color-text-muted};
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-collapse {
+  background: v.$color-bg-dark;
+  border-radius: v.$border-radius-xl;
+}
+
+// Responsive del Navbar
+@include m.breakpoint-down(991px) {
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: v.$box-shadow-medium;
+  }
+}
+
+.navbar-nav {
+  padding: v.$spacing-sm;
+}
+
+.brand {
+  @include m.flex-center($justify: 'flex-start');
+  gap: v.$spacing-sm;
+  text-decoration: none;
+  font-weight: v.$font-weight-bold;
+  color: v.$color-text-light;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: v.$border-radius-circle;
+  object-fit: cover;
+}
+
+.header-actions {
+  display: flex;
+  gap: v.$spacing-md;
+}
+
+.btn {
+  @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-pill);
+  font-weight: v.$font-weight-medium;
+}
+
+.btn-light {
+  background: rgba(v.$color-text-light, 0.06);
+  color: v.$color-text-light;
+  box-shadow: v.$box-shadow-soft;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $home-glow-shadow;
+  }
+}
+
+.btn-primary {
+  @include m.button-variant($bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-accent );
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $home-glow-shadow;
+  }
+}
+
+// Contenido Principal
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 v.$spacing-xl;
+}
+
+.hero {
+  position: relative;
+  border-radius: v.$border-radius-xl;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  padding: (v.$spacing-xl * 1.5);
+  background-image: url("/hero.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+}
+
+.hero h1 {
+  margin: 0 0 v.$spacing-md 0;
+  font-size: 4rem;
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+  padding-bottom: v.$spacing-sm;
+}
+
+.hero .lead {
+  margin: 0 0 v.$spacing-lg 0;
+  max-width: 720px;
+  color: v.$color-text-light;
+  font-size: v.$font-size-base;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.reserva-row {
+  display: flex;
+  gap: v.$spacing-md;
+}
+
+.reserva-btn {
+  @include m.button-base($padding: 14px 22px, $radius: v.$border-radius-md);
+  @include m.button-variant($bg: v.$color-accent,
+    $text: v.$color-bg-dark,
+    $bg-hover: v.$color-accent );
+  text-transform: uppercase;
+  font-weight: v.$font-weight-bold;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $home-glow-shadow;
+  }
+}
+
+
+footer {
+  width: 100%;
+  max-width: v.$layout-max-width;
+  margin: auto;
+  padding: v.$spacing-lg v.$spacing-xl v.$spacing-xl;
+  background: v.$color-bg-dark;
+  border-top: 1px solid v.$color-border-light;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: v.$color-text-muted;
+}
+
+/* Responsive */
+@include m.breakpoint-down(900px) {
+  .hero h1 {
+    font-size: 2.75rem;
+  }
+
+  .hero {
+    padding: v.$spacing-xl;
+  }
+}
+
+
+@include m.breakpoint-down(600px) {
+  .hero h1 {
+    font-size: 2.125rem;
+  }
+
+  .hero {
+    padding: v.$spacing-lg;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: v.$spacing-md;
+    text-align: center;
+  }
+}

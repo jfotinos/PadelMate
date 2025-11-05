@@ -1,0 +1,175 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+
+
+section {
+  margin-bottom: v.$spacing-xl;
+}
+
+h2 {
+  font-weight: v.$font-weight-bold;
+  font-size: 1.25rem;
+  border-bottom: 1px solid v.$color-border;
+  padding-bottom: v.$spacing-sm;
+  margin-bottom: v.$spacing-md;
+  display: flex;
+  align-items: center;
+}
+
+// Scroll custom
+.scroll-container {
+  max-height: 400px;
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #4caf50;
+    border-radius: 10px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #45a049;
+  }
+}
+
+.reserva {
+  @include m.panel-base($padding: v.$spacing-md, $radius: v.$border-radius-sm);
+  background-color: v.$color-bg-panel-alt;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.acciones {
+  display: flex;
+  gap: v.$spacing-md;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-ver-solicitudes {
+  background: transparent;
+  border: none;
+  padding: v.$spacing-sm v.$spacing-md;
+  color: v.$color-accent;
+  font-weight: v.$font-weight-medium;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-xs;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  .arrow {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: lighten(v.$color-accent, 10%);
+    
+    .arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 200px;
+  > *:not(:last-child) {
+    margin-bottom: v.$spacing-sm;
+  }
+}
+
+.status {
+  padding: v.$spacing-xs v.$spacing-sm;
+  border-radius: v.$border-radius-pill;
+  font-size: 0.75rem;
+  font-weight: v.$font-weight-medium;
+  color: v.$color-text-light;
+  margin-bottom: v.$spacing-sm;
+  white-space: nowrap;
+  max-width: 140px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status.confirmada { background-color: v.$color-success; }
+.status.cancelada { background-color: v.$color-danger; }
+.status.abierto { background-color: v.$color-success; } // Para turno abierto
+.status.cerrado { background-color: #4A9FDC; } // Para turno cerrado
+
+.reserva p {
+  color: v.$color-text-icons;
+  margin: 0;
+}
+
+.btn-cancelar {
+  @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-sm);
+  @include m.button-variant(
+    $bg: v.$color-danger,
+    $text: v.$color-text-light,
+    $bg-hover: lighten(v.$color-danger, 10%)
+  );
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.empty-section-info {
+  padding: v.$spacing-md;
+  text-align: center;
+  color: v.$color-text-icons;
+  font-style: italic;
+  background-color: rgba(v.$color-bg-panel-alt, 0.5);
+  border-radius: v.$border-radius-sm;
+}
+
+// --- RESPONSIVE ---
+@include m.breakpoint-down(m.$bp-md) {
+  .reserva {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .info {
+    align-items: center;
+  }
+
+  .reserva p {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .acciones {
+    width: 100%;
+    flex-direction: column;
+    gap: v.$spacing-sm;
+  }
+
+  .btn-ver-solicitudes,
+  .btn-cancelar {
+    margin-top: v.$spacing-sm;
+    width: 100%;
+    justify-content: center;
+  }
+}

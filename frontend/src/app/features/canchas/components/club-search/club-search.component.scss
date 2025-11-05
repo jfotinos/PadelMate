@@ -1,0 +1,79 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.club-search {
+    display: flex;
+    flex-direction: column;
+    gap: v.$border-radius-md;
+}
+
+.input-icon,
+.select-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon i,
+.select-icon i {
+    position: absolute;
+    left: v.$border-radius-md;
+    top: 50%;
+    transform: translateY(-50%);
+    color: v.$color-text-light;
+    pointer-events: none;
+}
+
+.search-input,
+.city-select {
+    @include m.form-input-base(
+        $padding: v.$spacing-sm v.$spacing-sm v.$spacing-sm 35px
+    );
+
+    background-color: v.$color-bg-panel;
+    border: none;
+    border-radius: v.$border-radius-sm;
+    font-size: 0.875rem;
+    appearance: none;
+
+    &::placeholder {
+        color: v.$color-text-placeholder;
+    }
+}
+
+.city-select:invalid {
+    color: v.$color-text-placeholder;
+}
+
+.filters {
+    display: flex;
+    gap: v.$border-radius-md;
+    align-items: center;
+}
+
+.search-btn {
+    @include m.button-base(
+        $padding: v.$spacing-sm v.$spacing-md,
+        $radius: v.$border-radius-sm
+    );
+    @include m.button-variant(
+        $bg: darken(v.$color-primary, 15%),
+        $text: v.$color-text-light,
+        $bg-hover: darken(v.$color-primary, 25%),
+    );
+    
+    font-size: 0.875rem;
+    font-weight: v.$font-weight-medium;
+}
+
+/* Responsive */
+@include m.breakpoint-down(m.$bp-sm) {
+    .filters {
+        flex-direction: column;
+        gap: v.$border-radius-sm;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+}

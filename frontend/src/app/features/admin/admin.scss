@@ -1,0 +1,133 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+.admin-container {
+    padding: v.$spacing-xxl v.$spacing-lg;
+    max-width: v.$layout-max-width;
+    margin: 0 auto;
+
+    @include m.breakpoint-down(m.$bp-sm) {
+        padding: v.$spacing-lg v.$spacing-md;
+    }
+}
+
+.button-group {
+    .btn {
+        @include m.button-base($padding: v.$spacing-sm v.$spacing-md, $radius: v.$border-radius-xl);
+        box-shadow: v.$box-shadow-soft;
+        font-weight: v.$font-weight-medium;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: v.$box-shadow-medium;
+        }
+
+        @include m.breakpoint-down(m.$bp-sm) {
+            width: 100%;
+        }
+    }
+
+    .btn-primary-custom {
+        @include m.button-variant($bg: v.$color-accent,
+            $text: v.$color-bg-dark,
+            $bg-hover: v.$color-primary-light );
+        font-weight: v.$font-weight-bold;
+    }
+
+    .btn-secondary-custom {
+        background-color: rgb(146, 1, 1);
+        color: v.$color-text-light;
+        &:hover {
+            background-color: rgb(179, 3, 3);
+            border-color: v.$color-border;
+        }
+    }
+
+    .btn-pagination-custom {
+        @include m.button-variant($bg: v.$color-bg-dark,
+            $text: v.$color-text-light,
+            $bg-hover: v.$color-bg-hover );
+        font-weight: v.$font-weight-medium;
+    }
+}
+
+// 6. Panel de la Tabla
+.table-responsive-wrapper {
+    @include m.panel-base($padding: v.$spacing-lg,
+        $radius: v.$border-radius-xl );
+    box-shadow: v.$box-shadow-medium;
+    overflow-x: auto;
+    padding-top: 0;
+    margin-top: 2rem;
+}
+
+// 7. Tabla
+.table-dark-custom {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    th,
+    td {
+        border: none;
+        padding: v.$spacing-md v.$spacing-lg;
+        vertical-align: middle;
+        color: v.$color-text-light;
+        background-color: transparent !important;
+    }
+
+    th {
+        color: v.$color-text-muted;
+        font-weight: v.$font-weight-medium;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        border-bottom: 1px solid v.$color-border-light;
+    }
+
+    tbody tr {
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: v.$color-bg-hover !important;
+        }
+    }
+}
+
+/* Centrar la columna de acciones */
+.actions-center,
+.table-dark-custom td:last-child {
+    text-align: center;
+}
+
+/* Asegura salto de línea en Usuario */
+.usercell .txt .name {
+    display: block;
+}
+
+.usercell .txt .email {
+    display: block;
+}
+
+
+// 8. Badges de Estado
+.badge {
+    padding: v.$spacing-xs v.$spacing-md;
+    border-radius: v.$border-radius-pill;
+    font-weight: v.$font-weight-bold;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 75px;
+}
+
+.badge-libre {
+    background-color: rgba(v.$color-accent, 0.2);
+    color: v.$color-accent;
+}
+
+.badge-ocupado {
+    background-color: rgba(v.$color-danger, 0.2);
+    color: v.$color-danger;
+}

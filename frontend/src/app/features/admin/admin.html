@@ -1,0 +1,101 @@
+<div class="admin-container">
+  @if (!cargando()) {
+  <header>
+    <h1>Panel de Administración</h1>
+  </header>
+
+  <div class="table-responsive-wrapper">
+    @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+    @if (data(); as d) {
+    <table class="table-dark-custom">
+      <thead>
+        <tr>
+          <th style="width:72px;">Nº</th>
+
+          <th>Usuario</th>
+
+          <th>Rol</th>
+
+          <th>Registro</th>
+
+          <th>Ultimo Inicio de Sesion</th>
+
+          <th>Estado</th>
+
+          <th style="text-align:center;">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (u of d.items; let i = $index; track u.id) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+
+          <td>
+            <div class="usercell" style="display:flex; align-items:center; gap:.6rem;">
+              <div class="txt">
+                <div class="email" style="color: var(--pm-muted); line-height:1.2;">
+                  {{ u.email }}
+                </div>
+              </div>
+            </div>
+          </td>
+
+          <td class="caps">{{ u.rol }}</td>
+
+          <td>
+            {{ getDate(u.fechaRegistro || u.fechaRegistro || u.fechaRegistro) | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td>
+            {{ u.lastLogin ? (u.lastLogin | date:'dd/MM/yyyy HH:mm') : '—' }}
+          </td>
+
+          <td>
+            <span class="badge" [ngClass]="u.isBanned ? 'badge-ocupado' : 'badge-libre'">
+              {{ u.isBanned ? 'Deshabilitado' : 'Habilitado' }}
+            </span>
+          </td>
+
+          <td class="actions actions-center">
+            <div class="button-group" style="display:flex; gap:.5rem; justify-content:center;">
+              <button class="btn btn-primary-custom" type="button" (click)="ban(u)" *ngIf="!u.isBanned">
+                Deshabilitar
+              </button>
+              <button class="btn btn-primary-custom" type="button" (click)="unban(u)" *ngIf="u.isBanned">
+                Habilitar
+              </button>
+
+              <button class="btn btn-secondary-custom" type="button" (click)="deleteUser(u)">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+
+        @if (d.items.length === 0) {
+        <tr>
+          <td colspan="8" style="text-align:center; padding: 24px;">No hay resultados</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+
+    <!-- Paginador -->
+    <footer style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center;">
+      <span>Mostrando {{ d.items.length }} de {{ d.total }}</span>
+      <div class="button-group" style="display:flex; gap:.5rem;">
+        <button class="btn btn-pagination-custom" (click)="prevPage()" [disabled]="page() <= 1">Anterior</button>
+        <span>Página {{ page() }} / {{ totalPages() }}</span>
+        <button class="btn btn-pagination-custom" (click)="nextPage()"
+          [disabled]="page() >= totalPages()">Siguiente</button>
+      </div>
+    </footer>
+    }
+  </div>
+  } @else {
+  <div class="loading">Cargando panel de administración…</div>
+  }
+</div>

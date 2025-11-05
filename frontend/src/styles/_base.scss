@@ -1,0 +1,47 @@
+// =========================================================================
+// ARCHIVO DE ESTILOS BASE (_base.scss) (Reset y estilos globales)
+// =========================================================================
+
+@use 'variables' as v;
+
+// 1. Reseteo de Box-model
+// (Reemplaza al '*' en styles.scss)
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// 2. Estilos del Body
+// (Establece la apariencia por defecto de toda la pagina)
+body {
+  background-color: v.$color-bg-dark;
+  color: v.$color-text-light;
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-base;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 3. Estilos de Links por Defecto
+a {
+  color: v.$color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    color: v.$color-primary-light;
+  }
+}
+
+// 4. Imágenes responsivas por defecto
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

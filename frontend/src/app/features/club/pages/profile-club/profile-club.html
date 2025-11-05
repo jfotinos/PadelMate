@@ -1,0 +1,91 @@
+<div class="perfil-container" *ngIf="!isLoading; else loadingTemplate">
+
+  <div class="club-header">
+    <div class="profile-avatar">
+      <img *ngIf="f['imagenClub'].value; else defaultAvatar" [src]="f['imagenClub'].value" alt="Imagen del Club">
+      <ng-template #defaultAvatar>
+        <fa-icon [icon]="faBuilding"></fa-icon>
+      </ng-template>
+    </div>
+    <div class="profile-info">
+      <h2>{{ f['nombreClub'].value || 'Nombre del Club' }}</h2>
+      <p class="email-display">{{ f['email'].value }}</p>
+    </div>
+    <button class="edit-btn" *ngIf="!isEditMode" (click)="toggleEditMode()">
+      <fa-icon [icon]="faPencilAlt"></fa-icon>
+      <span>Editar Perfil</span>
+    </button>
+  </div>
+
+  <form [formGroup]="clubForm" (ngSubmit)="onSubmit()">
+    <fieldset [disabled]="!isEditMode">
+
+      <div class="form-section">
+        <h3>Información del Club</h3>
+        <div class="form-row">
+          <div class="form-group form-group-half">
+            <label for="nombreClub">Nombre del Club</label>
+            <input type="text" id="nombreClub" formControlName="nombreClub" placeholder="Ej: Padel Center">
+            <div *ngIf="f['nombreClub'].touched && f['nombreClub'].errors" class="validation-message">
+              <span *ngIf="f['nombreClub'].errors?.['required']">El nombre es obligatorio.</span>
+              <span *ngIf="f['nombreClub'].errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+            </div>
+          </div>
+          <div class="form-group form-group-half">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" formControlName="direccion" placeholder="Ej: Av. Principal 123">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Contacto y Precios</h3>
+        <div class="form-row">
+          <div class="form-group form-group-third">
+            <label for="telefono">Teléfono de Contacto</label>
+            <input type="tel" id="telefono" formControlName="telefono" placeholder="+54 351 1234567">
+            <div *ngIf="f['telefono'].touched && f['telefono'].errors" class="validation-message">
+              <span *ngIf="f['telefono'].errors?.['pattern']">Formato de teléfono no válido.</span>
+            </div>
+          </div>
+          <div class="form-group form-group-third">
+            <label for="precioBase">Precio Base por Turno</label>
+            <input type="number" id="precioBase" formControlName="precioBase" placeholder="Ej: 5000" min="0">
+            <div *ngIf="f['precioBase'].touched && f['precioBase'].errors" class="validation-message">
+              <span *ngIf="f['precioBase'].errors?.['min']">El precio no puede ser negativo.</span>
+              <span *ngIf="f['precioBase'].errors?.['required']">El precio es requerido.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Reglas y Políticas</h3>
+        <div class="form-group">
+          <label for="reglasBasicas">Políticas de Cancelación y Admisión</label>
+          <textarea id="reglasBasicas" formControlName="reglasBasicas" rows="4"
+            placeholder="Describe las reglas para cancelar turnos, políticas de seña, etc."></textarea>
+        </div>
+      </div>
+
+    </fieldset>
+
+    <div class="action-buttons" *ngIf="isEditMode">
+      <button type="button" class="cancel-btn" (click)="cancelEdit()">
+        <fa-icon [icon]="faTimes"></fa-icon>
+        <span>Cancelar</span>
+      </button>
+      <button type="submit" class="submit-btn" [disabled]="clubForm.invalid || isLoading">
+        <fa-icon [icon]="isLoading ? faSpinner : faSave" [class.fa-spin]="isLoading"></fa-icon>
+        <span>{{ isLoading ? 'Guardando...' : 'Guardar Cambios' }}</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <fa-icon [icon]="faSpinner" class="fa-spin" size="3x"></fa-icon>
+    <p>Cargando perfil del club...</p>
+  </div>
+</ng-template>
